@@ -2,7 +2,7 @@
 
 usage: python -I solve3.py START.dat [beam] [max_depth_per_stage]
 env  PLAN="mattock47,f37,wing,shield,lucky,dk,f49"   milestone order (see STAGES)
-     FLAGS=..., STAFF=n, W=..., LIFE45=once|repeat, IMMUNE=2|1, GATE48=serg|none, K=8 (chains per floor)
+     FLAGS=..., STAFF=n, W=..., LIFE45=once|repeat, IMMUNE=2|1, LATEFREE=1|0, K=8 (chains per floor)
      OUT=file (default ../solve3_best.txt)
 Each stage: beam search where the value = solve2.val + a large bonus once the milestone holds + shaping toward it.
 States that reach the milestone are collected; the best BEAM of them (diverse) seed the next stage.
@@ -22,7 +22,8 @@ STAGES = {  # name: (done(g), shaping(g))
     'f37':       (lambda g: 8 not in g.maps[37], lambda g: 0),
     'wing':      (lambda g: g.wingup > 0 or g.immune > 0, lambda g: 800 * g.r),
     'shield':    (lambda g: g.immune > 0, lambda g: 0),
-    'lucky':     (lambda g: g.gmul > 1, lambda g: -400 * S.f41left(g) + 3000 * g.wingdown),
+    'lucky':     (lambda g: g.gmul > 1, lambda g: 3000 * g.wingdown + 1500 * ('wing41' in g.flags)
+                  + 800 * ('mirror41' in g.flags) + 400 * (g.maps[41][model.LEFT41] not in MON)),
     'dk':        (lambda g: g.maps[42][1 * 11 + 5] != 0x1e, lambda g: 100 * min(g.a, 211)),
     'f49':       (lambda g: g.top >= 49, lambda g: 1500 * g.top),
     'r49':       (lambda g: g.maps[49][10 * 11 + 2] != 3, lambda g: 1500 * g.top + 800 * g.r),

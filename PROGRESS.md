@@ -508,3 +508,11 @@ early merchants; validate with check.py), floor 1 only if the F12 start also fai
   HP+ATK+DEF+key points. Player's entries: F25 rank 1 (5051 points); F49 rank 2 (3100 points, registered at HP2384,
   before the F49 loot); F40 552 points.
 - FINAL: bumping into the F50 Zeno does NOT fight - he is a special character that triggers the outro. GAME COMPLETED 2026-11-30.
+
+## 2026-11-30 evening - model corrected to match real play (repo commit 2)
+- model.py: F48 gate = `event 1,1` spawns a Magic Sergeant on (1,1), killing it opens (8,8) (old GATE48 guesses removed);
+  F41 mirror event = `mirror41` (after MagA 2,2 dead) spawns MagA at (2,10), killing it closes (6,5..7), opens (7,5),(7,7),
+  wing 0x2d at (5,6); Ball kills pay base gold (F44 +400 observed); events inferred from saves; F35 tunnel map from data/.
+- solve2: LATEFREE default on; macros for mirror41 and the F48 event; F41/F48 heuristics follow the real triggers.
+- Verified: mirror41 from 1130-1254 -> HP685 (real); routes/r44_as_played.txt from saves/10 -> F48 4386/273/571 and
+  F49 4136/273/1331 (real); Ball gold G491 (real).

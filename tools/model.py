@@ -12,10 +12,14 @@ Extra route commands (on top of sim.py's):
   wingup        use the Wing to fly up on F43 -> land on F44 on the same square
   ball R,C      walk to square R,C and use the Destructible Ball (kills the monsters on all 4 sides)
   smattock      use the Super Magic Mattock: every wall on this floor falls
+  mirror41      F41: touch the hidden wall (2,10) -> a Magician A appears there (kill it for the Wing to fly down)
 Late-game rules (from TSW.exe strings; unknowns are switches, env vars):
   Lucky Gold x2 gold. Sacred Shield (F44) = immune to magic: IMMUNE=2 (default) also blocks Sergeant halving, IMMUNE=1 only Magicians.
-  Wing to fly down appears when every F41 monster except the Magic Sergeants is dead (granted directly).
-  Gates (04) open when their guards die: F44 (8,6) <- GK A (9,5),(9,7); F48 (8,8) <- the 4 Sergeants (GATE48=serg) [UNVERIFIED].
+  Wing to fly down: `mirror41` (after the F41 Magician A (2,2) is dead) spawns a Magician A at (2,10); killing it
+  puts the wing at (5,6), reachable only through (4,6) between the Sergeants (arrive from F40 to enter at the top).
+  Gates (04) open when their guards die: F32 (9,2), F44 (8,6) <- GK A (9,5),(9,7). F48 (8,8): `event 1,1` summons a
+  Magic Sergeant on (1,1); killing it opens the gate (all verified in play).
+  Destructible Ball kills pay their base gold (not doubled by the Lucky Gold), as observed on F44.
   F45 life merchant +2000 HP / 1000g: LIFE45=once (default) | repeat. F47 Super Mattock 4000g (once).
 Events applied automatically: F32 forced Golden Knight on first arrival, F2 prison gates when both Gate-Keeper B die
 (+thief tunnel on F35), F39 riddle (doors (2,4)+(4,6) open -> Warp Staff 3 uses), F43 shield trap.
@@ -26,7 +30,8 @@ import sim
 from sim import Dead, pos, MON, M
 
 ROOT = os.path.dirname(D)
-F35T = bytearray(open(os.path.join(ROOT, '1120-1144_save1_F2_HP692_A142_D90_G1242_Y6.dat'), 'rb').read()[2 + 35 * 123:2 + 35 * 123 + 121])
+# F35 as it looks after the thief has dug his tunnel (taken from a real save)
+F35T = bytearray(open(os.path.join(ROOT, 'data', 'f35_after_thief_tunnel.dat'), 'rb').read()[2 + 35 * 123:2 + 35 * 123 + 121])
 AMBUSH = ['Golden Knight'] + ['Ghost Soldier'] * 3 + ['Soldier'] * 3 + ['Swordsman'] * 3 + ['Knight'] * 3
 OCTO = set(range(0x61, 0x6a))
 SHOPS = {  # name: (floor, merchant square, once)
@@ -35,9 +40,12 @@ SHOPS = {  # name: (floor, merchant square, once)
     'life45': (45, 2 * 11 + 8, os.environ.get('LIFE45', 'once') == 'once'), 'mattock47': (47, 1 * 11 + 4, True)}
 IMMUNE = int(os.environ.get('IMMUNE', '2'))
 GATES = {44: ([7 * 11 + 5], [8 * 11 + 4, 8 * 11 + 6]), 32: ([8 * 11 + 1], [9 * 11 + 0, 9 * 11 + 2])}
-if os.environ.get('GATE48', 'serg') == 'serg': GATES[48] = ([7 * 11 + 7], [2 * 11 + 6, 2 * 11 + 8, 4 * 11 + 6, 4 * 11 + 8])
-if os.environ.get('GATE48') == 'mag': GATES[48] = ([7 * 11 + 7], [6 * 11 + 3, 6 * 11 + 9])   # hypothesis: both Magicians (7,4),(7,10)
-if os.environ.get('GATE48') == 'dk': GATES[48] = ([7 * 11 + 7], [9 * 11 + 3])
+# F48 gate (8,8): its keeper is a Magic Sergeant that appears when you touch the event square (1,1)
+# (verified 2026-11-30; killing the 4 Sergeants, both Magicians or the Dark Knight does NOT open it) -> see after().
+GATE48, EVENT48 = 7 * 11 + 7, 0
+# F41 mirror event (verified): after the left Magician A (2,2) is dead, touching the hidden wall (2,10) spawns a
+# Magician A there; killing it closes (6,5..7), opens (7,5),(7,7) and puts the Wing to fly down at (5,6).
+MIRROR41, LEFT41 = 1 * 11 + 9, 1 * 11 + 1
 
 def rc(t): return (int(t.split(',')[0]) - 1) * 11 + int(t.split(',')[1]) - 1
 
@@ -55,6 +63,9 @@ class G(sim.G):
         if s.maps[46][7 * 11 + 2] != 0x30 and 1 in s.maps[41]: s.magickey = 1   # F46 Magic Key taken, not used yet
         if s.maps[37][4 * 11 + 4] != 0x2a and s.maps[44][8 * 11 + 4] in MON: s.ball = 1   # Ball taken, F44 not used yet
         if s.maps[44][5 * 11 + 5] != 0x3c: s.immune = IMMUNE   # Sacred Shield already taken
+        if s.maps[48][EVENT48] != 7: s.flags.add('serg48')     # F48 event already touched
+        if s.maps[41][MIRROR41] == 0x97: s.flags.add('mirror41')
+        if s.maps[41][5 * 11 + 5] == 8: s.flags.update(('mirror41', 'wing41'))   # mirror event already finished
     def clone(s):
         n = super().clone(); n.flags = set(s.flags); return n
     def fcost(s, name, first=False):
@@ -92,8 +103,15 @@ class G(sim.G):
             if all(m[q] not in MON for q in guards) and any(m[q] == 4 for q in gates):
                 for q in gates: m[q] = 6
                 s.log(f'  F{f} gate opens {", ".join(pos(q) for q in gates)}')
-        # Wing to fly down: kill left F41 Magician A (2,2), touch hidden wall (2,10) -> Magician A appears; kill it ->
-        # walls (6,5..7) close and the wing (0x2d) appears at (5,6), reachable only via (4,6) between the Sergeants.
+        m48 = s.maps[48]
+        if 'serg48' in s.flags and m48[EVENT48] not in MON and m48[GATE48] == 4:
+            m48[GATE48] = 6; s.log(f'  F48 gate opens {pos(GATE48)}')
+        m41 = s.maps[41]
+        if 'mirror41' in s.flags and 'wing41' not in s.flags and m41[MIRROR41] not in MON:
+            s.flags.add('wing41')
+            for c in (4, 5, 6): m41[5 * 11 + c] = 8
+            m41[6 * 11 + 4] = 6; m41[6 * 11 + 6] = 6; m41[4 * 11 + 5] = 0x2d
+            s.log('  F41 walls close (6,5..7); Wing to fly down appears at (5,6)')
         if 'wingdown' not in s.flags and 'Wing to fly down' in s.items:
             s.flags.add('wingdown'); s.wingdown += 1; s.log('  got Wing to fly down')
     def adj_of(s, p):
@@ -107,6 +125,9 @@ class G(sim.G):
                 q = rc(w[1]); m = s.m()
                 if m[q] != 7: raise Dead(f'no event tile at {pos(q)}')
                 s.walk(s.adj_of(q), f'event {pos(q)}')
+                if s.f == 48 and q == EVENT48:          # touching it summons the gate's keeper on the square itself
+                    m[q] = sim.SERG; s.flags.add('serg48'); s.log('event (1,1): a Magic Sergeant appears (gate keeper)')
+                    s.after(); continue
                 m[q] = 6; s.enter(q)
                 if s.f == 33 and q == 4 * 11 + 9:      # sword trap: 2 Ghost Soldiers + 2 Soldiers forced
                     tot = 0
@@ -134,10 +155,16 @@ class G(sim.G):
                 q = rc(w[1])
                 if s.ball <= 0: raise Dead('no ball')
                 s.walk({q}, 'ball square'); s.ball -= 1; m = s.m(); n = 0
-                for p2 in s.nb(q):
-                    if m[p2] in MON: m[p2] = 6; n += 1      # assumption: no gold
+                for p2 in s.nb(q):   # observed: the 2 F44 Gate-Keepers paid 400 = their base gold, not doubled
+                    if m[p2] in MON: s.g += M[MON[m[p2]]][3]; m[p2] = 6; n += 1
                 if not n: raise Dead('ball hits nothing')
                 s.log(f'Destructible Ball at {pos(q)}: {n} monsters die')
+            elif cmd == 'mirror41':
+                if s.f != 41 or 'mirror41' in s.flags: raise Dead('mirror41 not possible')
+                if s.maps[41][LEFT41] in MON: raise Dead('kill the F41 Magician A (2,2) first')
+                s.walk(s.adj_of(MIRROR41), 'hidden wall (2,10)')
+                s.m()[MIRROR41] = 0x97; s.flags.add('mirror41')
+                s.log('touch (2,10): a Magician A appears there')
             elif cmd == 'smattock':
                 if s.smattock <= 0: raise Dead('no super mattock')
                 s.smattock -= 1; m = s.m()

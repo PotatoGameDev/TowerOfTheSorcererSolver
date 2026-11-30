@@ -14,6 +14,7 @@ simulator. The run was completed on 2026-11-30.
 | `tools/` | Python tools (see below). |
 | `routes/` | Route files that replayed exactly against real saves. |
 | `saves/` | 17 milestone saves, from the oldest backup (F3) to just before the ending. |
+| `data/` | A save the model needs for the F35 map after the thief's tunnel. |
 | `backup.py` | Copies every game slot here with the stats in the file name. Run it after each in-game save. |
 
 ## Tools
@@ -22,8 +23,9 @@ All tools run with plain Python 3 (`python -I`). The ones that matter:
 
 - `tools/tsw.py` – `stats SLOT`, `grid SLOT FLOOR`, `plan SLOT FLOOR`, `calc HP ATK DEF` (fight costs vs. every monster).
 - `tools/sim.py` – exact simulator on real save maps: magic tolls, Sergeant halving, Magician A retreat (F47).
-- `tools/model.py` – `sim` plus all events: altars, merchants, Lucky Gold, wings, Ball, Super Mattock, gates.
-  It infers items already held from the save (Magic Key, Ball, Sacred Shield).
+- `tools/model.py` – `sim` plus all events: altars, merchants, Lucky Gold, the F41 mirror event and wings, the F48
+  gate-keeper event, Ball, Super Mattock, gates. It infers items and events already done from the save.
+  It reads `data/f35_after_thief_tunnel.dat` for the F35 map after the thief's tunnel.
 - `tools/solve2.py` / `tools/solve3.py` – beam search; `solve3` drives it through milestones (`PLAN=lucky,mattock47,...`).
 - `tools/polish.py` – local search over a route's macro order (`OBJ=hp`); also repairs a failing route.
 - `tools/trace.py SAVE ROUTE [n]` – per-macro log of a route; `tools/why.py` – why a route fails.
@@ -31,11 +33,16 @@ All tools run with plain Python 3 (`python -I`). The ones that matter:
 Typical environment for the late game, as used in the run:
 
 ```
-LATEFREE=1 STAFF=0 FLAGS=red12,m38,m31,gifts2,boss40,gk32,life45 LIFE45=once \
-  python -I tools/trace.py saves/10_F44_sacred_shield.dat routes/r44p.txt
+STAFF=0 FLAGS=red12,m38,m31,gifts2,boss40,gk32,life45 LIFE45=once \
+  python -I tools/trace.py saves/10_F44_sacred_shield.dat routes/r44_as_played.txt
 ```
 
-Route files skip their first two lines (a header). `FLAGS` lists one-time events already used in the save.
+Route files skip their first two lines (a header). `FLAGS` lists one-time merchants and events already used in the
+save. Zero-damage kills wait for the Lucky Gold by default (`LATEFREE=0` turns that off).
+
+What the solver does not model: the F49 Zeno fight and everything after it (Dragon, Sacred Sword, Great Magic Master,
+F26/F24 gate to F50). Those steps are in the walkthrough. `tools/bench.py` and `tools/check.py` need the raw
+backups from the original run, which are not published.
 
 ## Saves
 

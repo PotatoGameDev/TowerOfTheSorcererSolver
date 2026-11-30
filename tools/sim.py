@@ -114,7 +114,7 @@ class G:
         elif x == 0x21: s.hp += bp; e = f'blue potion +{bp}'
         elif x == 0x22: s.a += t; e = f'red crystal +{t}'
         elif x == 0x23: s.d += t; e = f'blue crystal +{t}'
-        elif x in SWORD: s.a += SWORD[x]; e = f'SWORD +{SWORD[x]} (assumed)'
+        elif x in SWORD: s.a += SWORD[x]; e = f'SWORD +{SWORD[x]}'
         elif x in SHIELD: s.d += SHIELD[x]; e = f'SHIELD +{SHIELD[x]}'
         elif x in SPECIAL:
             s.items.append(SPECIAL[x]); e = SPECIAL[x]

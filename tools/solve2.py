@@ -112,8 +112,8 @@ def chains(g, f, K=int(os.environ.get('K', '8'))):
             continue
         if x == 0x0b and f == g.top: v = W['top'] * (2 if f == 43 else 1)
         elif x in MON and q != start:
-            if x == sim.SERG and f == 48 and 48 in model.GATES: v = W['gate48']
-            elif f == 41 and 'wingdown' not in g.flags and x != sim.SERG: v = W['clear41'] + (W['wingdown'] if f41left(g) == 1 else 0)
+            if x == sim.SERG and f == 48 and q == model.EVENT48: v = W['gate48']   # the F48 gate keeper
+            elif f == 41 and 'wingdown' not in g.flags and q in (model.LEFT41, model.MIRROR41): v = W['wingdown']
             else:
                 v = 0.5 * W['g'] * M[MON[x]][3] * g.gmul
                 nm = MON[x]   # removing a toll source is worth the future hits it would cause
@@ -176,7 +176,13 @@ def specials(g):
         if g.staff > 0: L.append('fly 40;go 9,6;warp;boss40')
     if vis(41) and g.staff > 0: L.append('fly 40;fly 41;go 2,6;warp')
     if g.f == 43 and g.staff > 0: L.append('go 1,8;warp')
+    if vis(41) and 'mirror41' not in g.flags and g.maps[41][model.LEFT41] not in MON:
+        L.append('fly 41;mirror41;kill 2,10')                                   # F41 mirror event -> wing at (5,6)
     if 0x2d in g.maps[41] and g.gmul == 1: L.append('fly 40;fly 41;go 5,6')   # Wing to fly down behind the Sergeants
+    m48 = g.maps[48]
+    if vis(48) and m48[model.EVENT48] == 7:                                     # F48 gate keeper event
+        pre = (['open 4,2'] if m48[3 * 11 + 1] == 2 else []) + (['kill 3,2'] if m48[2 * 11 + 1] in MON else [])
+        L.append(';'.join(['fly 48'] + pre + ['event 1,1', 'kill 1,1']))
     if g.wingdown > 0 and g.gmul == 1: L.append('lucky')
     if g.wingup > 0 and vis(43): L.append('fly 43;wingup')
     if g.f == 44 and g.ball > 0 and g.maps[44][8 * 11 + 4] in MON: L.append('ball 9,6')
@@ -246,7 +252,7 @@ def closure(g):
                 elif x in MON:
                     cc = g.fcost(MON[x])
                     if cc is None or cc[0] > 0: continue
-                    if os.environ.get('LATEFREE') and g.gmul == 1 and g.maps[0][5 * 11 + 5] == 0x32: continue   # wait for Lucky Gold
+                    if os.environ.get('LATEFREE', '1') == '1' and g.gmul == 1 and g.maps[0][5 * 11 + 5] == 0x32: continue   # wait for Lucky Gold
                     g.g += cc[1]; m[p] = 6; changed = True
                     g.out.append(f'F{f:<2d} FREE (0 damage, anytime): kill {MON[x]} {sim.pos(p)} +{cc[1]}g'.ljust(56) + g.st())
                 else: continue
