@@ -1,0 +1,35 @@
+PLANNED (solve3 + polish OBJ=score) from saves/12_F49_after_zeno.dat to the ending: HP5348 A398 D378 (real play: 4115/398/373). FLAGS=red12,m38,m31,gifts2,boss40,gk32,life45,mattock47,m39
+-
+fly 32 ; altar life
+fly 45 ; kill 6,3 ; go 5,1
+fly 34 ; fly 35 ; dragon
+fly 33 ; open 11,4 ; go 10,5
+fly 32 ; altar life
+fly 13 ; snow ; open 10,6 ; go 5,6
+fly 45 ; kill 4,3 ; go 3,1
+fly 25 ; open 10,6 ; event 9,6 ; kill 6,6
+fly 32 ; altar life
+fly 12 ; shop keys12
+fly 48 ; open 9,4 ; kill 10,4 ; go 11,5
+fly 43 ; kill 4,7 ; kill 3,6 ; kill 1,5 ; kill 4,4 ; kill 9,6 ; kill 10,10
+fly 48 ; go 11,3
+fly 45 ; kill 3,7 ; kill 5,7
+fly 46 ; kill 1,2
+fly 47 ; kill 1,8
+kill 4,5
+fly 46 ; kill 9,10
+fly 47 ; kill 11,5
+kill 5,6
+kill 5,3
+fly 12 ; shop keys12
+fly 41 ; kill 4,5 ; kill 4,7
+fly 46 ; open 6,9 ; go 6,7
+kill 7,8
+fly 12 ; shop keys12
+fly 45 ; open 10,9 ; kill 9,8
+fly 32 ; altar life
+fly 48 ; open 2,5 ; go 1,9
+fly 45 ; kill 11,8
+fly 26 ; open 10,6 ; open 9,6 ; open 8,6 ; open 7,6 ; princess
+fly 24 ; open 8,6 ; ending
+

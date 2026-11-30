@@ -13,7 +13,7 @@ simulator. The run was completed on 2026-11-30.
 | `PLAN_F31_to_F49.md` | An older generated step-by-step plan (superseded by the routes below). |
 | `tools/` | Python tools (see below). |
 | `routes/` | Route files that replayed exactly against real saves. |
-| `saves/` | 17 milestone saves, from the oldest backup (F3) to just before the ending. |
+| `saves/` | 19 milestone saves, from the oldest backup (F3) to just before the ending. |
 | `data/` | A save the model needs for the F35 map after the thief's tunnel. |
 | `backup.py` | Copies every game slot here with the stats in the file name. Run it after each in-game save. |
 
@@ -40,9 +40,16 @@ STAFF=0 FLAGS=red12,m38,m31,gifts2,boss40,gk32,life45 LIFE45=once \
 Route files skip their first two lines (a header). `FLAGS` lists one-time merchants and events already used in the
 save. Zero-damage kills wait for the Lucky Gold by default (`LATEFREE=0` turns that off).
 
-What the solver does not model: the F49 Zeno fight and everything after it (Dragon, Sacred Sword, Great Magic Master,
-F26/F24 gate to F50). Those steps are in the walkthrough. `tools/bench.py` and `tools/check.py` need the raw
-backups from the original run, which are not published.
+The model covers the whole game from F31 to the ending: the F49 Zeno fight (dice-5 seal), the Dragon, the Snow Crystal
+and Sacred Sword, the Great Magic Master, the princess and the gate of time and space. Every one of those events was
+checked against before/after saves from the real run (`routes/check_*.txt`). `solve3.py` stages for the endgame are
+`zeno49, dragon, sacred, gmm, end`, and `polish.py` with `OBJ=score` optimizes the game's final score (HP + ATK + DEF).
+Floors 1–30 are only partly modelled (see "Open work").
+
+`FLAGS` must list every one-time merchant already used, because the saves don't record purchases:
+`red12 m31 m38 m39 life45 mattock47 gifts2` (plus event flags `boss40 gk32`).
+`tools/bench.py` and `tools/check.py` need the raw backups from the original run, which are not published.
+`tools/savediff.py OLD NEW [floors]` shows every stat, inventory and tile change between two saves.
 
 ## Saves
 
@@ -56,3 +63,6 @@ HP, ATK, DEF, gold, floor, highest floor, col, row, yellow, red, blue keys, alta
 
 - Floors 1–30 were played before the simulator existed. A fresh new-game save would let the solver
   produce a verified route for the whole game (option A in the session notes).
+- Magician A retreat: only seen on F47 (one even stepped back on approach); on F41 and F46 they stood still.
+- Unexplored events: the F23 field of ~45 event squares and the F30 event (6,6).
+- The key part of the fairy score is not decoded yet (the high-score files hold the entries if needed).

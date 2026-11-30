@@ -1,0 +1,5 @@
+CHECK from saves/12_F49_after_zeno.dat: Dragon + Sacred Sword; real: F35 HP6836 G6011, then ATK388 G6161
+-
+fly 34 ; fly 35 ; dragon
+fly 33 ; open 11,4 ; go 10,5
+fly 13 ; snow ; open 10,6 ; go 5,6

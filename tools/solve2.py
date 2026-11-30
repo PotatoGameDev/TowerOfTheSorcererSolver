@@ -179,6 +179,27 @@ def specials(g):
     if vis(41) and 'mirror41' not in g.flags and g.maps[41][model.LEFT41] not in MON:
         L.append('fly 41;mirror41;kill 2,10')                                   # F41 mirror event -> wing at (5,6)
     if 0x2d in g.maps[41] and g.gmul == 1: L.append('fly 40;fly 41;go 5,6')   # Wing to fly down behind the Sergeants
+    # ---- endgame ----
+    m49 = g.maps[49]
+    if vis(49) and m49[model.EVENT49] == 7 and m49[8 * 11 + 5] == 6:            # F49 Zeno (dice-5 seal)
+        base = ['fly 49'] + [f'kill {q // 11 + 1},{q % 11 + 1}' for q in model.DK49 if m49[q] in MON]
+        base += ['event 6,6', 'kill 4,6', 'kill 3,5', 'kill 3,7', 'kill 2,6']
+        L.append(';'.join(base + ['kill 3,6']))
+        L.append(';'.join(base + ['kill 2,5', 'kill 2,7', 'kill 4,5', 'kill 4,7', 'kill 3,6']))
+    if vis(35) and g.slayer and any(x in model.DRAGON for x in g.maps[35]):
+        L.append('fly 34;fly 35;dragon' if vis(34) else 'fly 35;dragon')
+    if vis(13) and g.snow:
+        L.append('fly 13;snow;open 10,6;go 5,6' if g.y > 0 or g.maps[13][9 * 11 + 5] != 1 else 'fly 13;snow')
+    m25 = g.maps[25]
+    if vis(25) and m25[model.GMM25] == 0x91 and S_gmm_ok(g):
+        L.append(';'.join(['fly 25'] + (['open 10,6'] if m25[9 * 11 + 5] == 3 else [])
+                          + (['event 9,6'] if m25[8 * 11 + 5] == 7 else []) + ['kill 6,6']))
+    m26 = g.maps[26]
+    if 'gmm' in g.flags and 'princess' not in g.flags and vis(26):
+        doors = [f'open {r},6' for r in (10, 9, 8, 7) if m26[(r - 1) * 11 + 5] == 3]
+        L.append(';'.join(['fly 26'] + doors + ['princess']))
+    if 'princess' in g.flags and 'ending' not in g.flags:
+        L.append(';'.join(['fly 24'] + (['open 8,6'] if g.maps[24][7 * 11 + 5] == 3 else []) + ['ending']))
     m48 = g.maps[48]
     if vis(48) and m48[model.EVENT48] == 7:                                     # F48 gate keeper event
         pre = (['open 4,2'] if m48[3 * 11 + 1] == 2 else []) + (['kill 3,2'] if m48[2 * 11 + 1] in MON else [])
@@ -275,6 +296,14 @@ def threat(a, d):
 
 def remgold(g, lo=42):
     return sum(M[MON[x]][3] for f in range(lo, 50) for x in g.maps[f] if x in MON and MON[x] != 'Gate-Keeper A')
+
+def gmmcost(g):
+    """HP cost of the F25 Great Magic Master (4500/560/310) at the current stats; 10**7 if he cannot be hurt."""
+    mh, ma, md, _ = M['Great Magic Master']
+    return 10 ** 7 if g.a <= md else (-(-mh // (g.a - md)) - 1) * max(0, ma - g.d)
+
+def S_gmm_ok(g):
+    return gmmcost(g) < g.hp
 
 def f41left(g):
     return sum(1 for x in g.maps[41] if x in MON and x != sim.SERG)

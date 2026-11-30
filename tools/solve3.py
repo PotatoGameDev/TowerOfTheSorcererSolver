@@ -31,7 +31,14 @@ STAGES = {  # name: (done(g), shaping(g))
     'mk41':      (lambda g: 1 not in g.maps[41], lambda g: 0),
     'sword48':   (lambda g: g.maps[48][9 * 11 + 7] != 0x36, lambda g: 1000 * g.y + 1500 * g.b),
     'life45':    (lambda g: 'life45' in g.flags, lambda g: 1.0 * min(g.g, 1000)),
+    # endgame (model.py): F49 Zeno -> F35 Dragon -> F13 Sacred Sword -> F25 Great Magic Master -> F26/F24 -> F50
+    'zeno49':    (lambda g: 'zeno49' in g.flags and ZENO_GONE(g), lambda g: 1500 * g.top + 800 * g.r),
+    'dragon':    (lambda g: 'dragon' in g.flags, lambda g: 2000 * g.slayer),
+    'sacred':    (lambda g: g.maps[13][4 * 11 + 5] != 0x37, lambda g: 2000 * g.snow + 1000 * min(g.y, 1)),
+    'gmm':       (lambda g: 'gmm' in g.flags, lambda g: 2.0 * min(g.hp, S.gmmcost(g)) - 50 * max(0, 311 - g.a)),
+    'end':       (lambda g: 'ending' in g.flags, lambda g: 2000 * ('princess' in g.flags) + 500 * g.r),
 }
+ZENO_GONE = lambda g: model.ZENO not in g.maps[49]
 BONUS = 1e6
 WPINFO = {}
 WPTH = float(os.environ.get('WPTH', '0.9'))

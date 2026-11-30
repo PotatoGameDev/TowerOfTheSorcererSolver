@@ -13,8 +13,14 @@ Extra route commands (on top of sim.py's):
   ball R,C      walk to square R,C and use the Destructible Ball (kills the monsters on all 4 sides)
   smattock      use the Super Magic Mattock: every wall on this floor falls
   mirror41      F41: touch the hidden wall (2,10) -> a Magician A appears there (kill it for the Wing to fly down)
-Late-game rules (from TSW.exe strings; unknowns are switches, env vars):
-  Lucky Gold x2 gold. Sacred Shield (F44) = immune to magic: IMMUNE=2 (default) also blocks Sergeant halving, IMMUNE=1 only Magicians.
+  event 6,6     F49 (after the Dark Knights): Zeno + 8 clones appear; `kill` the 4 orthogonal clones, then `kill 3,6`
+  dragon        F35: fight the Dragon (ATK x2 with the Dragon Slayer) -> Snow Crystal, 3 blue potions, gate (3,6)
+  snow          F13: use the Snow Crystal, all lava turns to floor
+  princess      F26 (after its 4 red doors): talk to the princess -> F26 lava clears, F24 corridor opens
+  ending        F24 (after its red door (8,6)): walk the corridor to the gate of time and space -> F50, game over
+Late-game rules (all verified against before/after save pairs from the 2026-11-30 run):
+  Lucky Gold x2 gold. Sacred Shield (F44) = immune to magic and Sergeant halving (IMMUNE=2, verified; IMMUNE=1 = magic only).
+  F25 Great Magic Master (4500/560/310) behind red door (10,6) + event (9,6): his death gives 5 red keys.
   Wing to fly down: `mirror41` (after the F41 Magician A (2,2) is dead) spawns a Magician A at (2,10); killing it
   puts the wing at (5,6), reachable only through (4,6) between the Sergeants (arrive from F40 to enter at the top).
   Gates (04) open when their guards die: F32 (9,2), F44 (8,6) <- GK A (9,5),(9,7). F48 (8,8): `event 1,1` summons a
@@ -24,7 +30,7 @@ Late-game rules (from TSW.exe strings; unknowns are switches, env vars):
 Events applied automatically: F32 forced Golden Knight on first arrival, F2 prison gates when both Gate-Keeper B die
 (+thief tunnel on F35), F39 riddle (doors (2,4)+(4,6) open -> Warp Staff 3 uses), F43 shield trap.
 """
-import os, sys
+import os, struct, sys
 D = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, D)
 import sim
 from sim import Dead, pos, MON, M
@@ -47,6 +53,28 @@ GATE48, EVENT48 = 7 * 11 + 7, 0
 # Magician A there; killing it closes (6,5..7), opens (7,5),(7,7) and puts the Wing to fly down at (5,6).
 MIRROR41, LEFT41 = 1 * 11 + 9, 1 * 11 + 1
 
+# ---- endgame (all from before/after save pairs of the 2026-11-30 run) ----
+# F49: gate (9,6) <- Magician A (10,5),(10,7); gate (7,6) <- Dark Knights (8,5),(8,7), but it closes again while Zeno lives.
+GATES[49] = ([8 * 11 + 5], [9 * 11 + 4, 9 * 11 + 6])
+GATE49B, DK49, EVENT49 = 6 * 11 + 5, (7 * 11 + 4, 7 * 11 + 6), 5 * 11 + 5
+# Stepping on (6,6) summons Zeno (tile 0x5b) at (3,6) with 8 clones (Magic Sergeants, 230/450/100) around him.
+# He cannot be hurt until the 4 orthogonal clones are dead (dice-5 seal); then he has 1/10 stats (800/500/100) and pays
+# his full 500 gold. His death removes the remaining clones (no gold), reopens (7,6) and drops the loot below.
+ZENO, ZENO49 = 0x5b, 2 * 11 + 5
+RING49 = [ZENO49 + d for d in (-12, -11, -10, -1, 1, 10, 11, 12)]
+ORTHO49 = [ZENO49 - 11, ZENO49 - 1, ZENO49 + 1, ZENO49 + 11]
+LOOT49 = {1 * 11 + 4: 0x1e, 1 * 11 + 6: 0x2e, 3 * 11 + 1: 0x22, 3 * 11 + 2: 0x22, 3 * 11 + 3: 0x22,
+          3 * 11 + 7: 0x23, 3 * 11 + 8: 0x23, 3 * 11 + 9: 0x23, 4 * 11 + 4: 0x21, 4 * 11 + 5: 0x21, 4 * 11 + 6: 0x21}
+# F35 Dragon: 3x3 monster (tiles 0x73..0x7b, rows 5-7, cols 5-7), 1500/600/250; the Dragon Slayer doubles ATK against it.
+# Death: tiles cleared, gate (3,6) opens, Snow Crystal, 3 blue potions (taken at once, +3 x 800), 800 gold.
+DRAGON, GATE35 = set(range(0x73, 0x7c)), 2 * 11 + 5
+# F13: the Snow Crystal turns every lava square to floor (Sacred Sword (5,6), +100, behind yellow door (10,6)).
+# F25: Great Magic Master (6,6) behind red door (10,6) + event (9,6); his death gives 5 red keys.
+GMM25 = 5 * 11 + 5
+# F26: 4 red doors (10..7,6) to the princess (0x1b) at (6,6). Talking to her clears F26's lava and opens the F24 corridor:
+# F24 walls (2,6),(3,6),(4,6) -> floor, (1,5),(1,7) -> wall; F24 red door (8,6) -> corridor -> (1,6) = gate to F50.
+PRINCESS26, F24GATE = 5 * 11 + 5, 0 * 11 + 5
+
 def rc(t): return (int(t.split(',')[0]) - 1) * 11 + int(t.split(',')[1]) - 1
 
 class G(sim.G):
@@ -66,8 +94,39 @@ class G(sim.G):
         if s.maps[48][EVENT48] != 7: s.flags.add('serg48')     # F48 event already touched
         if s.maps[41][MIRROR41] == 0x97: s.flags.add('mirror41')
         if s.maps[41][5 * 11 + 5] == 8: s.flags.update(('mirror41', 'wing41'))   # mirror event already finished
+        inv = struct.unpack('<48i', open(path, 'rb').read()[6273 + 48:6273 + 48 + 192])
+        s.slayer = inv[15] > 0                                  # Dragon Slayer held
+        s.snow = inv[16] > 0 and 0x0d in s.maps[13]             # Snow Crystal held, F13 lava still there
+        if s.maps[49][EVENT49] != 7: s.flags.add('zeno49')
+        if not any(x in DRAGON for x in s.maps[35]) and inv[16] > 0: s.flags.add('dragon')
+        if s.maps[25][GMM25] != 0x91: s.flags.add('gmm')
+        if s.maps[24][1 * 11 + 5] == 6: s.flags.add('princess')
+        if s.f == 50: s.flags.add('ending')
     def clone(s):
         n = super().clone(); n.flags = set(s.flags); return n
+    def arrive(s, f, code):
+        super().arrive(f, code)
+        # After the princess event the F24 corridor walls split the floor; the player reached the red door (8,6),
+        # so the game must put you on the bottom-row side of the stairs (11,2) (exact landing square not recorded).
+        if f == 24 and 'princess' in s.flags and s.m()[10 * 11 + 1] == 6: s.p = 10 * 11 + 1
+    def fight(s, p):
+        """Zeno on F49 is special: sealed (unhittable) until the 4 orthogonal clones die, then 1/10 stats."""
+        m = s.m()
+        if m[p] != ZENO: return super().fight(p)
+        if s.f != 49: raise Dead('this Zeno ends the game: use `ending`')
+        if any(m[q] in MON for q in ORTHO49): raise Dead('Zeno is unhittable until the 4 orthogonal clones die')
+        s.walk(s.adj_targets(p) | ({s.p} if p in set(s.nb(s.p)) else set()), 'Zeno')
+        z = M['The Magic Sergeant, Zeno']; mh, ma, md, g = z[0] // 10, z[1] // 10, z[2] // 10, z[3]
+        if s.a <= md: raise Dead('cannot hurt Zeno')
+        dmg = (-(-mh // (s.a - md)) - 1) * max(0, ma - s.d)
+        if dmg >= s.hp: raise Dead(f'Zeno costs {dmg} >= HP {s.hp}')
+        s.hp -= dmg; s.g += g * s.gmul
+        for q in RING49:
+            if m[q] in MON: m[q] = 6                                 # remaining clones vanish, no gold
+        m[p] = 6
+        for q, item in LOOT49.items(): m[q] = item
+        m[GATE49B] = 6
+        s.log(f'kill Zeno (sealed, 1/10 stats) -{dmg} +{g}g; loot appears, gate (7,6) opens')
     def fcost(s, name, first=False):
         mh, ma, md, g = M[name]
         a = s.a * (2 if name in ('Zombie', 'Zombie Knight', 'Vampire') else 1)
@@ -82,6 +141,7 @@ class G(sim.G):
         elif x == 0x2d: s.wingdown += 1
         elif x == 0x32: s.gmul = 2
         elif x == 0x3c: s.immune = IMMUNE
+        elif x == 0x2e: s.slayer = True
         super().pick(q)
     def trap(s, q):
         super().trap(q)
@@ -103,6 +163,11 @@ class G(sim.G):
             if all(m[q] not in MON for q in guards) and any(m[q] == 4 for q in gates):
                 for q in gates: m[q] = 6
                 s.log(f'  F{f} gate opens {", ".join(pos(q) for q in gates)}')
+        m49 = s.maps[49]
+        if m49[GATE49B] == 4 and all(m49[q] not in MON for q in DK49) and ZENO not in m49 and 'zeno49' not in s.flags:
+            m49[GATE49B] = 6; s.log(f'  F49 gate opens {pos(GATE49B)}')
+        if 'gmm' not in s.flags and s.maps[25][GMM25] != 0x91:
+            s.flags.add('gmm'); s.r += 5; s.log('  Great Magic Master defeated: 5 red keys')
         m48 = s.maps[48]
         if 'serg48' in s.flags and m48[EVENT48] not in MON and m48[GATE48] == 4:
             m48[GATE48] = 6; s.log(f'  F48 gate opens {pos(GATE48)}')
@@ -129,6 +194,10 @@ class G(sim.G):
                     m[q] = sim.SERG; s.flags.add('serg48'); s.log('event (1,1): a Magic Sergeant appears (gate keeper)')
                     s.after(); continue
                 m[q] = 6; s.enter(q)
+                if s.f == 49 and q == EVENT49:          # Zeno and his 8 clones appear, the gate behind you closes
+                    for r in RING49: m[r] = sim.SERG
+                    m[ZENO49] = ZENO; m[GATE49B] = 4; s.flags.add('zeno49')
+                    s.log('F49 event (6,6): Zeno appears at (3,6) with 8 clones; gate (7,6) closes'); s.after(); continue
                 if s.f == 33 and q == 4 * 11 + 9:      # sword trap: 2 Ghost Soldiers + 2 Soldiers forced
                     tot = 0
                     for p2 in (4 * 11 + 8, 4 * 11 + 10, 6 * 11 + 8, 6 * 11 + 10):
@@ -159,6 +228,42 @@ class G(sim.G):
                     if m[p2] in MON: s.g += M[MON[m[p2]]][3]; m[p2] = 6; n += 1
                 if not n: raise Dead('ball hits nothing')
                 s.log(f'Destructible Ball at {pos(q)}: {n} monsters die')
+            elif cmd == 'dragon':
+                if s.f != 35: raise Dead('the Dragon is on F35')
+                m = s.m(); ps = [p for p in range(121) if m[p] in DRAGON]
+                if not ps: raise Dead('no dragon')
+                t = set()
+                for p in ps: t |= s.adj_of(p)
+                s.walk(t - set(ps), 'Dragon')
+                mh, ma, md, g = M['Dragon']; a = s.a * (2 if s.slayer else 1)
+                if a <= md: raise Dead('cannot hurt the Dragon (Dragon Slayer?)')
+                dmg = (-(-mh // (a - md)) - 1) * max(0, ma - s.d)
+                if dmg >= s.hp: raise Dead(f'Dragon costs {dmg} >= HP {s.hp}')
+                for p in ps: m[p] = 6
+                m[GATE35] = 6; s.hp -= dmg; s.g += g * s.gmul; s.flags.add('dragon')
+                s.snow = True; s.hp += 3 * sim.potv(35)[1]
+                s.log(f'kill Dragon -{dmg} +{g}g; Snow Crystal, 3 blue potions (+{3 * sim.potv(35)[1]}), gate (3,6) opens')
+            elif cmd == 'snow':
+                if s.f != 13 or not s.snow: raise Dead('snow: needs the Snow Crystal, on F13')
+                m = s.m()
+                for p in range(121):
+                    if m[p] == 0x0d: m[p] = 6
+                s.snow = False; s.log('Snow Crystal: the lava cooled and turned to stone')
+            elif cmd == 'princess':
+                m = s.m()
+                if s.f != 26 or m[PRINCESS26] != 0x1b: raise Dead('princess: F26, (6,6)')
+                s.walk(s.adj_of(PRINCESS26), 'princess')
+                for p in range(121):
+                    if m[p] == 0x0d: m[p] = 6
+                m24 = s.maps[24]
+                for p in (1 * 11 + 5, 2 * 11 + 5, 3 * 11 + 5): m24[p] = 6
+                m24[0 * 11 + 4] = 8; m24[0 * 11 + 6] = 8; s.flags.add('princess')
+                s.log('talk to the princess: F26 lava clears, F24 corridor opens')
+            elif cmd == 'ending':
+                if s.f != 24 or 'princess' not in s.flags: raise Dead('ending: F24 after the princess')
+                s.walk({F24GATE}, 'gate of time and space')
+                s.f = 50; s.p = 6 * 11 + 5; s.top = 50; s.flags.add('ending')
+                s.log('gate of time and space -> F50: bump Zeno to see the ending')
             elif cmd == 'mirror41':
                 if s.f != 41 or 'mirror41' in s.flags: raise Dead('mirror41 not possible')
                 if s.maps[41][LEFT41] in MON: raise Dead('kill the F41 Magician A (2,2) first')

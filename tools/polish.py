@@ -49,6 +49,8 @@ def obj(g):
     if g is None: return -1e18
     if os.environ.get('OBJ') == 'hp':   # final HP; gold only as tie-break; must keep the F49 red door progress
         return g.hp + 0.01 * g.g + 300 * g.y + 50 * (g.a + g.d) + 2000 * g.top + 20000 * (g.maps[49][10 * 11 + 2] != 3)
+    if os.environ.get('OBJ') == 'score':  # the game's final score (HP + ATK + DEF + keys); the ending must be reached
+        return g.hp + g.a + g.d + 0.001 * g.g + 1e6 * ('ending' in g.flags)
     if os.environ.get('OBJ', 'val') == 'hpg': return g.hp + 2 * g.g + 300 * g.y + 800 * g.b + 50 * (g.a + g.d) + 2000 * g.top
     return S.val(g)
 

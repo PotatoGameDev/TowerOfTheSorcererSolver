@@ -1,0 +1,5 @@
+CHECK from saves/11b_F49_before_zeno.dat: Zeno event; real: HP3400 G2611 after 4 clones, HP2384 G4411 after Zeno, HP5384 A288 D363 after loot
+-
+fly 49 ; kill 8,5 ; kill 8,7 ; event 6,6 ; kill 4,6 ; kill 3,5 ; kill 3,7 ; kill 2,6
+kill 2,5 ; kill 2,7 ; kill 4,5 ; kill 4,7 ; kill 3,6
+go 2,5 ; go 2,7 ; go 4,2 ; go 4,3 ; go 4,4 ; go 4,8 ; go 4,9 ; go 4,10 ; go 5,5 ; go 5,6 ; go 5,7

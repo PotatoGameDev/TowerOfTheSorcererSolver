@@ -16,9 +16,11 @@ Stats are HP / ATK / DEF / gold.
 | 09_F39_lucky_gold.dat | Wing used, Lucky Gold taken, free Knights killed | 1471 / 201 / 231 / 1431 |
 | 10_F44_sacred_shield.dat | Sacred Shield taken | 4282 / 218 / 348 / 491 |
 | 11_F48_holy_sword.dat | Holy Sword taken (gate opened by the event Sergeant) | 4386 / 273 / 348 / 571 |
+| 11b_F49_before_zeno.dat | F49 gate (9,6) open, Dark Knights and Zeno still ahead | 4136 / 273 / 348 / 1331 |
 | 12_F49_after_zeno.dat | F49 Zeno beaten (dice-5), loot collected | 5384 / 288 / 363 / 4411 |
 | 13_F35_after_dragon.dat | Dragon beaten, Snow Crystal held | 6836 / 288 / 363 / 6011 |
 | 14_F25_sacred_sword.dat | Sacred Sword taken | 6836 / 388 / 363 / 6161 |
 | 15_F32_before_4_altars.dat | Before 4 × altar LIFE | 7452 / 398 / 373 / 9401 |
+| 15b_F25_before_great_magic_master.dat | After 4 × altar LIFE, on F25 before the boss | 13652 / 398 / 373 / 281 |
 | 16_F25_after_great_magic_master.dat | Great Magic Master beaten, 5 red keys | 4115 / 398 / 373 / 2281 |
 | 17_F50_before_ending.dat | F50 after the dialogue; bump Zeno to see the ending | 4115 / 398 / 373 / 2281 |

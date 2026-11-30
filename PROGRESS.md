@@ -516,3 +516,17 @@ early merchants; validate with check.py), floor 1 only if the F12 start also fai
 - solve2: LATEFREE default on; macros for mirror41 and the F48 event; F41/F48 heuristics follow the real triggers.
 - Verified: mirror41 from 1130-1254 -> HP685 (real); routes/r44_as_played.txt from saves/10 -> F48 4386/273/571 and
   F49 4136/273/1331 (real); Ball gold G491 (real).
+
+## 2026-11-30 night - endgame modelled (part 1 of "complete model")
+- New tools/savediff.py (stats / inventory / tile changes between two saves). Endgame rules read from save pairs:
+  F49 event (6,6): Zeno (0x5b) at (3,6) + 8 clones = Magic Sergeants (230/450/100) in the 3x3; gate (7,6) closes. Zeno
+  unhittable until the 4 orthogonal clones die, then 800/500/100, pays 500 (x gmul); death clears clones (no gold), drops
+  Rkey (2,5), Dragon Slayer (2,7), 3 red crystals (4,2-4), 3 blue crystals (4,8-10), 3 blue pots (5,5-7), reopens (7,6).
+  F35 Dragon tiles 0x73-0x7b: Slayer doubles ATK; death -> gate (3,6), Snow Crystal (inv 16), +3 blue pots, 800 gold.
+  F13 Snow Crystal: all lava -> floor. F25 GMM death: +5 red keys. F26 princess (0x1b at 6,6) after 4 red doors: F26 lava
+  clears, F24 (2..4,6) open + (1,5),(1,7) walls; F24 red door (8,6) -> (1,6) gate -> F50 Zeno = ending.
+- model.py commands: event 6,6 (F49), dragon, snow, princess, ending; solve3 stages zeno49, dragon, sacred, gmm, end;
+  polish OBJ=score. FLAGS must include every used one-time merchant (mattock47, m39 were missing -> phantom purchases).
+- Verified: routes/check_zeno49 (5384), check_dragon_sword (6836, A388), check_gmm_ending (4115) = real saves.
+- Planned: routes/r49_to_ending.txt from saves/12 -> HP5348 A398 D378 (real 4115); routes/r44_to_ending.txt from saves/10
+  same result. Direct solve3 from saves/10 with all 8 stages only got 2460 (too many stages for the beam).

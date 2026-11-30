@@ -1,0 +1,5 @@
+CHECK from saves/15b_F25_before_great_magic_master.dat: GMM -> F50; real: HP4115 G2281 R5, then F50
+-
+fly 25 ; open 10,6 ; event 9,6 ; kill 6,6
+fly 26 ; open 10,6 ; open 9,6 ; open 8,6 ; open 7,6 ; princess
+fly 24 ; open 8,6 ; ending
