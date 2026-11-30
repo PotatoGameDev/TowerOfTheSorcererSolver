@@ -1,0 +1,14 @@
+# Raw slot backups made by backup.py (curated copies live in saves/)
+/*.dat
+
+# Solver/polisher scratch output (curated routes live in routes/)
+/*.txt
+/*.log
+*.pkl
+bench_*
+
+# Old tool copies and caches
+tools_bak_*/
+tools/*.bak*
+tools/*.png
+__pycache__/

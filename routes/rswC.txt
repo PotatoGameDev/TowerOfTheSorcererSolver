@@ -1,0 +1,12 @@
+h
+-
+fly 12 ; shop keys12
+fly 48 ; open 6,4 ; kill 7,4 ; go 8,3
+go 8,5
+fly 48 ; go 10,8
+fly 45 ; kill 3,5 ; kill 5,5
+fly 42 ; kill 4,9 ; kill 6,11 ; kill 4,11 ; kill 8,9 ; kill 8,11
+fly 43 ; kill 7,9
+fly 42 ; kill 4,6 ; go 2,6
+fly 49 ; open 11,3 ; kill 10,5 ; kill 10,7
+fly 32 ; altar life
