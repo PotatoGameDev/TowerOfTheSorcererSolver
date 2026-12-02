@@ -45,8 +45,13 @@ def sim_route(start, route, k=0, prev=None):
         g = n
     return g, states
 
+REF = []
 def obj(g):
     if g is None: return -1e18
+    if os.environ.get('OBJ') == 'same':   # HP, but every tile must end as in the original route (pure reordering)
+        if not REF: REF.append([bytes(m) for m in g.maps])
+        diff = sum(1 for f in range(1, 50) for a, b in zip(REF[0][f], g.maps[f]) if a != b and not (a in (6, 9) and b in (6, 9)))
+        return g.hp + 0.5 * g.g + 300 * g.y + 800 * g.b + 50 * (g.a + g.d) - 5000 * diff
     if os.environ.get('OBJ') == 'hp':   # final HP; gold only as tie-break; must keep the F49 red door progress
         return g.hp + 0.01 * g.g + 300 * g.y + 50 * (g.a + g.d) + 2000 * g.top + 20000 * (g.maps[49][10 * 11 + 2] != 3)
     if os.environ.get('OBJ') == 'score':  # the game's final score (HP + ATK + DEF + keys); the ending must be reached

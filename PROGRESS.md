@@ -530,3 +530,92 @@ early merchants; validate with check.py), floor 1 only if the F12 start also fai
 - Verified: routes/check_zeno49 (5384), check_dragon_sword (6836, A388), check_gmm_ending (4115) = real saves.
 - Planned: routes/r49_to_ending.txt from saves/12 -> HP5348 A398 D378 (real 4115); routes/r44_to_ending.txt from saves/10
   same result. Direct solve3 from saves/10 with all 8 stages only got 2460 (too many stages for the beam).
+
+## 2026-11-30 late - part 2 started: new game + floors 1-30 modelled
+- New game: intro is forced (beaten, prison, wise man), first save possible on F3. saves/00_newgame_F3_after_intro.dat
+  (HP976 A10 D10 G5 Y5 B1; F3 key/potion room already taken). All other floors equal the 2026-11-19 run's start, so
+  that run's saves (2157 .. 1120-0257) were used as before/after pairs for F1-F30.
+- Inventory slots (int32 after the 12 stats): [2] areas cleared, [3]/[4] sword/shield level, [5] Orb of Flying (start),
+  [6] Wisdom, [7] Hero, [8] Cross, [9] Elixir, [15] Dragon Slayer, [16] Snow Crystal, [19] Lucky Gold; one-time deals:
+  [30] F2 gifts, [31] F6, [32] F7, [33] F12 red key, [35] F15, [37] F31, [38] F38 -> model infers these flags now.
+- Verified rules (model.py): F10 boss = event (5,6) behind red door (9,6): 9 skeletons, normal fights (real 396/82g);
+  loot + gates (4,4),(4,8), walls (6,5),(6,7), upstairs (11,6). F20 boss = event (8,6) behind red door: Vampire, normal
+  fight, Cross x2 (real 615/144g); Big Bats vanish; loot, gate (3,6), upstairs (1,6). F30 event (6,6): 6 slimes, upstairs
+  (1,6) (real +22g). Gates: F8 (4,10) <- GK C (5,9),(5,11); F11 (4,2) <- Superion Priests (5,1),(5,3); F17 both columns
+  <- their 4 guards. Thieves: F15 opens (1,8), F29 digs (3,6). Hidden 0a: F12 (1,11) key merchant, F16 (11,11) Elixir
+  old man, F19 (3,6) Cross. F23 event tiles = invisible walls. Altars: life +100*uses; ATK/DEF +2/+4 (F4), +4/+8 (F12),
+  +8/+16 (F32), +10/+20 (F46). F2 old man = +3% ATK/DEF (floor). Merchants F6 Bkey 50, F7 5Y 50, F15 Bkey 200 (once).
+- Cross now matters: x2 vs Zombies/Vampire only when held (sim.cross from inv[8]).
+- OPEN: Elixir formula (ASSUMED ELIXIR_K*(ATK+DEF), K=10) -> save before/after drinking it. Only one Elixir exists
+  (the two exe texts are two translations). Fairy score formula still open.
+- solve2: early altars/merchants/boss events/hidden items as moves; THREATF=lo-hi picks the floors whose monsters drive
+  the ATK/DEF value (use 3-20 early). Late regression unchanged (check_* routes and r44_to_ending 5348).
+
+## 2026-12-01 - part 2: new run played to F10, replay F10->F31 rebuilt
+- New run (user): followed the replayed first-run route to the F10 red door; save 1201-1839_save8 matches the model exactly
+  (HP 743 A28 D34 G124 Y3 R1; only 3 free green slimes left).
+- Model fixes found by replaying the first run's saves (replaydiff now matches F10->F31 exactly in ATK/DEF/gold/keys, HP -48):
+  * closure: the top floor's upstairs is no entry point (it grabbed F9 (10,2) too early).
+  * F15 thief digs (1,8) when you come next to him from the right ((1,10)/(2,9)), not only from the left.
+  * F17 gates: each opens when the 2 guards right below it die: (7,2)<-(8,1),(8,3); (4,2)<-(5,1),(5,3); same on the right.
+  * F14 top-left pocket (blue door (4,2), 3 Zombie Knights): when they die, wall (3,1) opens and you get a RED key (for F20).
+  * Magic Elixir = +10*ATK + 5*DEF (first run 0140->0145: F16 Slime Man -396, HP 844->1498 at A68 D74). One data point.
+  * Keys: tile 0x1e = red key (v[9]), 0x1f = blue key (v[10]); door 02 = blue, 03 = red (checked over all first-run saves).
+  * First-run main line F10->F31: 2322,2325,2343,2350,2355,0000,0005,0007,0016,0029,0039,0042,0046,0051,0119,0128,0134,0151,
+    0154,0232,0249,0255,0257 (0225 = abandoned F14-pocket branch; 0056-0113 and 0140/0145, 0201-0223 = abandoned branches).
+- replaydiff: altar uses wait for the best altar the real save had reached; altar choice from the real stat gap; look-ahead
+  (LOOKAHEAD=8 rollouts) so a greedy step doesn't strand later targets; drinks the Elixir when the real save no longer has it.
+- ng2_replay.txt (from save8, F31 HP 1594) -> polish -> ng2_polished.txt: F31 HP 1805 A80 D82 G511 Y6 (first run: 1642).
+
+## 2026-12-02 - part 2: new run F10 -> F31 played, F31 -> ending planned
+- User played parts 1-4 (F10 -> F31) from ng3/ng4/ng5 routes; every save matched the model exactly (part 1: -52 HP from a
+  skipped blue crystal F10 (6,2)). New F31 = 1202-0110_save8 (HP1753 A80 D82 G511 Y6) = first-run F31 +111 HP -74 gold.
+- Magic Elixir CONFIRMED a 2nd time: +10*ATK + 5*DEF (HP 107 -> 1197 at A72 D74; saves 1202-0059 save2/save3).
+- Model fix: F33 sword trap walls (10,8) (not (10,9)); (10,9) event clears (real 1129-0353 -> 0356).
+- F31 -> F44: plain solve3 (named stages / loose waypoints) kept failing (keys spent early, F41 doors opened by hand
+  before the Magic Key, gold for the 4000g Super Mattock). Imitation tools added to solve3:
+  * waypoints: ignore F23 invisible walls and monsters that are free at the waypoint's stats; require the waypoint's
+    one-time merchants (WPFLAGS) and every key (WPITEMS=1: + potions/crystals) the real run had picked up;
+    WPMUST="name:f/r.c+..." tiles that must change; WPFULL=name -> 100%.
+  * STRICT=final.dat + STRICTMODE=stage + STRICTWHAT=doors: a door may only be opened once the real run had opened it by
+    the next waypoint; NONWP=k lets named stages look k waypoints ahead; ALTARCAP=1 (altar uses <= real count at the
+    next waypoint) / ALTARMAXFIX=n; ALTARSEQ="7:atk,atk,life,..." (solve2) fixes the altar choices; MKFIRST=1 (no F41
+    door by hand before the Magic Key); NOSHOP=m39,keys12.
+  * SAVEALL=prefix (seeds after every stage), PRE=route + PRESKIP=n (start from a fixed prefix), LATEFREE_AFTER=stage.
+  * 'latefree 0|1' route command (state attribute g.latefree, overrides env LATEFREE in solve2.closure).
+  * polish.py OBJ=same: maximise HP but every tile must end as in the original route (pure reordering).
+- Result: ng6_pre0216_pol.txt (F31 -> before F40 boss, HP 3045 > real 2954) = parts 5a/5b. Then solver to the F31
+  revisit (seeds/c_07), then the FIRST RUN'S OWN macros: r31p[0:5] + F41 items + r41q[0:10] + F41 (1,1),(1,11) potions
+  + mirror41 + rw40p[0:38] (one sell28 fewer) + r45p[0:7] -> ng6_full_a.txt (F44 shield HP3528 A218 D348 G441), then
+  + F44 potions + routes/r44_to_ending.txt -> ng6_full_b.txt (fails at F25 Great Magic Master by 206 HP) -> polish.
+- ng6_full_b fixes by hand (-> ng6_full_c): altar life #16 (2420g) before the Great Magic Master instead of after;
+  F47 Magician A is at (2,8) in this run, MagB (11,5) already dead; F45 Sergeant (11,8) kill before the last altar.
+  Then polish OBJ=score from F41 -> ng6_full_d.txt = routes/newrun_F31_to_ending.txt: ENDING HP 5549 A398 D378
+  (first run 4115/398/373). Macros 0-69 (to the F40 boss) unchanged. Tight spots: F34 Soldier (11,2) HP 5,
+  F33 (1,4) HP 69, F41 SlimeLord (7,8) HP 26. Replay: LATEFREE=0 python -I tools/trace.py SAVE ROUTE (route has 'latefree 1').
+- Part 5a played: 1202-0957_save7_F19_HP453_A142_D88_G562_Y6 = route macro 20 exactly (stats + map). Only diff was the
+  thief: F29 (2,7) -> F2 (11,11) on first reaching F32 (same in the first run, 1129-0330). model.after() now moves him and
+  removes him once top>=36 after the prison opened (first run 1130-0111: still there with the F35 tunnel; gone by 0125).
+  Full route trace unchanged (ending HP5549). Given next: part 5b = macros [20..39] (to the F15 Magic Mattock, HP435 A162 D90
+  G107 Y12 R1), then 5c = [40..66] (to before the F40 boss).
+- Part 5b played: 1202-1141_save7_F15_HP435_A162_D90_G107_Y12 (R1) = route macro 40 exactly. Only diffs: 33 F36 0x09
+  "secret" tiles shown as floor in the real save (0x09 is passable in sim, cosmetic). Given next: 5c = macros [40..66].
+- Part 5c played: user missed F33 Ghost (7,6) (35g short at the 1340 altar), fixed it; 1202-1239_save8_F32_HP3045_A174_D150
+  = route macro 67 exactly. New fact: solving the F39 riddle also opens the door (4,4) by itself (now in model.after()).
+  Given next: part 6 = macros [67..82] (F40 boss ambush -> F43 shield -> F31, ends HP4077 A186 D216 G587 Y16 B1).
+- Part 6 played: 1202-1314_save7_F31_HP4077_A186_D216_G587_Y16 = macro 83 exactly (cosmetic: F35 (10,5) thief gone,
+  F40 (7,6) boss event tile cleared). Given next: part 7 = macros [83..99] (F46/F47/F42/F41, ends F41 HP1117 A196 D231).
+- Part 7 played: 1202-1327_save5_F41_HP1117_A196_D231_G1275_Y20 = macro 100 exactly. Given next: part 8 = [100..115]
+  (F41 rest, wing, F32 altar life, Lucky Gold + 4 free Knights; ends HP1450 A201 D231 G785 Y23 B1).
+- Part 8 played: 1202-1350_save4_F39_HP1450_A201_D231_G785_Y23 = macro 116 exactly. Given next: part 9 = [116..141]
+  (x2-gold free kills, sell 17 keys, Super Mattock, F37 warehouse; ends HP3525 A218 D243 G31 Y6 R1 + Ball).
+- Part 9 played: 1202-1404_save3_F37_HP3525_A218_D243_G31_Y6 = macro 142 (cosmetic: F38 (9,2) wall shows as 0x09 secret).
+  Given next: part 10 = [142..158] (F47/F48/F45 life, wing up, F44 Sacred Shield, F48 Sergeants, F12 keys; ends HP3839 D348 G331 Y1).
+- Part 10: user sold 4 keys (skipped F48 bat) -> reloaded F37 save, replayed in own order: 1202-1428_save4_F12_HP4139 =
+  macro 159 with +300 HP (F47 Magician A retreated (2,8)->(1,8) when approached; killed later for 0 HP anyway).
+  Given next: part 11 = [159..176] (F48 Holy Sword, Zeno F49, Dragon F35; expected HP8643 A288 D373 G4601 Y1 B1 R1).
+- Part 11: 1202-1441_save6_F35_HP8643 = macro 176 (+300 HP); user killed F45 Magician A (3,7) instead of (5,5).
+  Final part = [176..203] with kill 5,5 on F45 and kill 1,8 on F47 -> simulated ending HP5849 A398 D378.
+- 2026-12-02: SECOND RUN FINISHED (ending reached, HP 5849 A398 D378 G161 as simulated; first run 4115).
+  After the ending the game offers a new game with a RED background: starts on the early floors with the endgame stats,
+  but monsters are much stronger (green slime hits hard, red slime killed the user) -> a New Game+ mode. Not modelled.

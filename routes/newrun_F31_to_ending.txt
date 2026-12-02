@@ -1,0 +1,1131 @@
+polished from ng6_full_c.txt
+best: HP 5549 A398 D378 G 161 Y0 B0 R0 top50 staff0
+fly 31 ; kill 8,6 ; kill 9,6 ; up
+up
+fly 32 ; kill 11,8 ; altar atk
+fly 31 ; kill 6,2 ; open 5,1 ; open 4,3 ; go 4,4
+fly 32 ; open 1,3 ; go 2,2
+open 3,7 ; kill 4,8 ; open 5,9 ; go 4,11
+fly 33 ; open 2,8 ; go 3,11
+fly 31 ; kill 6,10 ; open 7,11 ; open 8,9 ; go 8,8
+fly 33 ; event 5,10 ; go 10,10
+fly 31 ; kill 9,10 ; go 10,9
+fly 33 ; open 1,7 ; kill 1,6 ; kill 1,4 ; open 1,3 ; up
+fly 14 ; kill 4,10 ; open 3,10 ; go 1,10
+fly 32 ; altar atk
+fly 12 ; open 5,4 ; kill 5,2 ; open 4,1 ; kill 2,3
+fly 34 ; kill 3,2 ; open 4,2 ; open 8,2 ; kill 9,3 ; kill 11,2 ; go 11,1
+fly 32 ; kill 10,1 ; kill 10,3
+fly 18 ; open 6,6 ; kill 7,2 ; open 8,1 ; kill 9,1 ; go 10,2
+open 8,11 ; kill 9,11 ; go 10,10
+fly 31 ; open 5,11 ; kill 3,10 ; go 1,10
+fly 19 ; kill 3,8 ; kill 9,6 ; kill 8,8
+fly 34 ; open 10,4 ; up
+fly 34 ; open 10,8 ; kill 10,9 ; go 11,10
+fly 31 ; kill 3,2 ; go 2,3
+fly 18 ; open 8,4 ; kill 9,4 ; kill 9,5 ; kill 10,5 ; go 11,5
+open 8,8 ; kill 9,8 ; kill 9,7 ; kill 10,7 ; go 11,7
+fly 14 ; kill 2,7
+fly 15 ; kill 1,2
+fly 17 ; kill 3,5
+fly 28 ; shop sell28
+fly 4 ; altar life
+fly 32 ; kill 7,8 ; open 8,9 ; go 7,11
+fly 2 ; open 1,3 ; kill 2,6 ; kill 2,8
+fly 2 ; talk2
+fly 35 ; up
+kill 3,11 ; kill 1,7 ; kill 5,1 ; kill 11,7 ; up
+fly 32 ; altar atk
+fly 31 ; kill 2,8 ; open 3,8 ; go 4,8
+fly 37 ; kill 9,11 ; kill 6,11 ; kill 3,11 ; go 1,11
+fly 12 ; shop red12
+fly 15 ; event 8,6 ; octo ; go 5,6
+fly 37 ; kill 11,9
+fly 37 ; mattock 10,4
+kill 1,9 ; open 1,3 ; up
+open 1,3 ; kill 1,4 ; shop m38
+kill 1,8 ; open 1,9 ; up
+open 4,10 ; kill 6,9 ; open 8,10 ; kill 9,10 ; up
+fly 39 ; open 10,8 ; kill 11,6 ; kill 9,5 ; go 9,6
+fly 40 ; open 11,8 ; open 11,4 ; kill 11,3 ; go 10,1
+fly 37 ; kill 11,3 ; kill 9,1 ; go 6,1
+fly 39 ; open 10,4 ; kill 10,2 ; open 8,2 ; open 2,4 ; open 4,6
+fly 38 ; open 3,11 ; kill 6,11 ; open 8,11 ; kill 9,11 ; go 11,11
+kill 3,1
+fly 38 ; event 6,2 ; go 7,2 ; go 6,1 ; warp
+fly 38 ; open 3,7 ; kill 6,7 ; kill 7,7 ; go 8,6
+fly 39 ; kill 9,3
+kill 7,11 ; go 6,11
+fly 33 ; open 4,5 ; kill 6,4 ; kill 7,6
+open 7,3 ; kill 7,2 ; open 8,1 ; kill 9,3 ; kill 11,2 ; go 11,1
+fly 38 ; kill 4,3 ; kill 4,4
+kill 7,10 ; go 6,9
+fly 31 ; kill 3,11
+fly 4 ; altar life
+fly 34 ; open 2,4 ; kill 2,5 ; go 1,6
+kill 2,7 ; open 2,8 ; go 1,9
+fly 36 ; kill 11,3
+fly 31 ; open 7,1 ; kill 9,1
+fly 32 ; open 3,5 ; kill 4,3 ; go 5,2
+kill 4,1
+fly 40 ; go 9,6 ; warp ; boss40
+up
+fly 31 ; shop m31
+fly 40 ; fly 41 ; go 2,6 ; warp
+up
+open 5,4 ; kill 5,3 ; open 3,3 ; kill 2,3 ; up
+fly 42 ; open 5,8 ; go 1,9
+go 2,11
+go 2,9
+fly 43 ; open 4,1 ; open 8,1 ; up
+up
+fly 43 ; kill 5,2 ; open 6,3 ; kill 7,5 ; open 6,8 ; go 8,10
+open 5,11 ; kill 1,9 ; go 4,9
+open 9,11 ; open 10,8 ; open 11,6 ; go 9,4
+fly 31 ; kill 10,4 ; open 9,4 ; go 8,4
+fly 46 ; open 3,11 ; open 5,11 ; open 8,11 ; up
+fly 8 ; open 3,1 ; go 5,1
+fly 47 ; open 11,7 ; kill 11,5
+open 11,3 ; kill 9,1
+go 10,6
+fly 47 ; open 6,2 ; open 8,4 ; go 7,6
+go 8,6
+fly 42 ; open 6,1 ; kill 8,3 ; kill 10,1 ; go 11,3
+fly 47 ; up
+fly 46 ; open 11,9 ; open 11,6 ; kill 11,4 ; kill 11,2 ; kill 10,1 ; kill 8,1 ; kill 6,1 ; kill 6,3 ; kill 6,5 ; kill 8,5 ; kill 9,4 ; go 8,3
+latefree 1
+fly 42 ; go 11,9
+go 11,11
+fly 41 ; magickey
+open 6,7 ; kill 7,8 ; go 9,9
+fly 41 ; go 10,8 ; go 10,9 ; go 11,9 ; go 11,8
+kill 7,10 ; go 11,11
+kill 5,9 ; go 1,8
+kill 6,11
+open 6,5 ; kill 7,4 ; go 11,4
+kill 7,2 ; go 11,1
+go 11,3
+kill 6,1
+go 11,9
+kill 2,2
+kill 5,3 ; go 1,4
+go 1,1 ; go 1,11
+go 10,8
+fly 47 ; kill 9,8
+fly 41 ; mirror41 ; kill 2,10
+fly 40 ; fly 41 ; go 5,6
+fly 32 ; altar life
+lucky
+fly 38 ; open 11,8 ; kill 11,7 ; kill 11,5 ; open 11,4 ; kill 10,3
+fly 36 ; open 2,6 ; kill 5,6 ; kill 7,6
+fly 46 ; kill 4,9 ; open 4,3 ; kill 4,2 ; go 2,1
+kill 6,10
+fly 34 ; open 7,9 ; kill 8,9
+open 5,7 ; kill 4,7
+fly 43 ; kill 9,2
+fly 28 ; shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+fly 47 ; open 1,3 ; shop mattock47
+fly 37 ; smattock
+fly 47 ; open 7,11 ; kill 6,11 ; go 6,8
+kill 5,9
+open 4,8 ; kill 3,9 ; go 1,11
+fly 48 ; kill 5,11
+fly 28 ; shop sell28
+shop sell28
+shop sell28
+fly 45 ; open 2,6 ; open 6,6 ; kill 7,7 ; kill 8,10
+open 5,11 ; kill 4,11 ; shop life45
+open 9,11 ; go 11,11
+open 7,4 ; open 8,2 ; go 10,2
+fly 43 ; wingup
+ball 9,6
+go 5,6
+go 6,5 ; go 6,7
+fly 48 ; kill 3,7 ; kill 3,9 ; kill 5,7 ; kill 5,9
+fly 12 ; shop keys12
+fly 48 ; open 6,4 ; kill 7,4 ; go 8,3
+fly 48 ; kill 7,10
+go 8,5
+fly 48 ; kill 5,3 ; kill 7,1 ; kill 9,1 ; up
+fly 45 ; kill 3,5 ; kill 5,5
+fly 42 ; kill 4,9 ; kill 6,11 ; kill 4,11 ; kill 8,9 ; kill 8,11
+fly 39 ; shop m39
+fly 48 ; open 4,2 ; kill 3,2 ; go 1,2 ; event 1,1 ; kill 1,1 ; go 10,8
+fly 45 ; kill 6,3 ; go 5,1
+fly 42 ; kill 4,6 ; go 2,6
+fly 49 ; open 11,3 ; kill 10,5 ; kill 10,7
+fly 49 ; kill 8,5 ; kill 8,7 ; event 6,6 ; kill 4,6 ; kill 3,5 ; kill 3,7 ; kill 2,6
+kill 2,5 ; kill 2,7 ; kill 4,5 ; kill 4,7 ; kill 3,6
+go 2,5 ; go 2,7 ; go 4,2 ; go 4,3 ; go 4,4 ; go 4,8 ; go 4,9 ; go 4,10 ; go 5,5 ; go 5,6 ; go 5,7
+fly 32 ; altar life
+fly 43 ; kill 7,9
+fly 34 ; fly 35 ; dragon
+fly 33 ; open 11,4 ; go 10,5
+fly 32 ; altar life
+fly 13 ; snow ; open 10,6 ; go 5,6
+fly 45 ; kill 4,3 ; go 3,1
+fly 32 ; altar life
+fly 25 ; open 10,6 ; event 9,6 ; kill 6,6
+fly 12 ; shop keys12
+fly 48 ; open 9,4 ; kill 10,4 ; go 11,5
+fly 43 ; kill 4,7 ; kill 3,6 ; kill 1,5 ; kill 4,4 ; kill 9,6 ; kill 10,10
+fly 48 ; go 11,3
+fly 45 ; kill 3,7 ; kill 5,7
+fly 46 ; kill 1,2
+fly 47 ; kill 2,8
+kill 4,5
+fly 46 ; kill 9,10
+fly 47 ; kill 5,6
+kill 5,3
+fly 12 ; shop keys12
+fly 41 ; kill 4,5 ; kill 4,7
+fly 46 ; open 6,9 ; go 6,7
+kill 7,8
+fly 12 ; shop keys12
+fly 45 ; open 10,9 ; kill 9,8
+fly 45 ; kill 11,8
+fly 32 ; altar life
+fly 48 ; open 2,5 ; go 1,9
+fly 26 ; open 10,6 ; open 9,6 ; open 8,6 ; open 7,6 ; princess
+fly 24 ; open 8,6 ; ending
+
+--- log ---
+F31 kill Zombie Knight (8,6) -76 +30g                    HP 1677 A80 D82 G 541 Y6 B0 R0
+F31 kill Zombie Knight (9,6) -76 +30g                    HP 1601 A80 D82 G 571 Y6 B0 R0
+F32 == up, arrive (10,6)                                 HP 1601 A80 D82 G 571 Y6 B0 R0
+F32 F32 forced Golden Knight -272                        HP 1329 A80 D82 G 671 Y6 B0 R0
+F33 == up, arrive (1,10)                                 HP 1329 A80 D82 G 671 Y6 B0 R0
+F32 == fly, arrive (2,11)                                HP 1329 A80 D82 G 671 Y6 B0 R0
+F32 kill Ghost Soldier (11,8) -392 +35g                  HP  937 A80 D82 G 706 Y6 B0 R0
+F32 altar atk (-580g)                                    HP  937 A88 D82 G 126 Y6 B0 R0
+F14 FREE (0 damage, anytime): kill Rock (5,6) +28g      HP  937 A88 D82 G 154 Y6 B0 R0
+F16 FREE (0 damage, anytime): kill Rock (6,3) +28g      HP  937 A88 D82 G 182 Y6 B0 R0
+F18 FREE (0 damage, anytime): kill Rock (5,3) +28g      HP  937 A88 D82 G 210 Y6 B0 R0
+F18 FREE (0 damage, anytime): kill Rock (5,1) +28g      HP  937 A88 D82 G 238 Y6 B0 R0
+F19 FREE (0 damage, anytime): kill Rock (6,7) +28g      HP  937 A88 D82 G 266 Y6 B0 R0
+F20 FREE (0 damage, anytime): kill Rock (10,10) +28g    HP  937 A88 D82 G 294 Y6 B0 R0
+F20 FREE (0 damage, anytime): kill Rock (10,2) +28g     HP  937 A88 D82 G 322 Y6 B0 R0
+F31 == fly, arrive (10,6)                                HP  937 A88 D82 G 322 Y6 B0 R0
+F31 kill Ghost Soldier (6,2) -294 +35g                   HP  643 A88 D82 G 357 Y6 B0 R0
+F31 open yellow door (5,1)                               HP  643 A88 D82 G 357 Y5 B0 R0
+F31 open yellow door (4,3)                               HP  643 A88 D82 G 357 Y4 B0 R0
+F31   take Bkey (4,4)                                    HP  643 A88 D82 G 357 Y4 B1 R0
+F31 at (4,4)                                             HP  643 A88 D82 G 357 Y4 B1 R0
+F32 == fly, arrive (10,6)                                HP  643 A88 D82 G 357 Y4 B1 R0
+F32 open blue door (1,3)                                 HP  643 A88 D82 G 357 Y4 B0 R0
+F32   take red crystal +4 (2,2)                          HP  643 A92 D82 G 357 Y4 B0 R0
+F32 at (2,2)                                             HP  643 A92 D82 G 357 Y4 B0 R0
+F32   take blue crystal +4 (1,1)                         HP  643 A92 D86 G 357 Y4 B0 R0
+F11 FREE (0 damage, anytime): kill Zombie (5,5) +18g    HP  643 A92 D86 G 375 Y4 B0 R0
+F18 FREE (0 damage, anytime): kill Zombie (4,9) +18g    HP  643 A92 D86 G 393 Y4 B0 R0
+F32 open yellow door (3,7)                               HP  643 A92 D86 G 393 Y3 B0 R0
+F32 kill Ghost Soldier (4,8) -282 +35g                   HP  361 A92 D86 G 428 Y3 B0 R0
+F32 open yellow door (5,9)                               HP  361 A92 D86 G 428 Y2 B0 R0
+F32   take Ykey (4,10)                                   HP  361 A92 D86 G 428 Y3 B0 R0
+F32   take blue potion +800 (4,11)                       HP 1161 A92 D86 G 428 Y3 B0 R0
+F32 at (4,11)                                            HP 1161 A92 D86 G 428 Y3 B0 R0
+F32   take Ykey (5,11)                                   HP 1161 A92 D86 G 428 Y4 B0 R0
+F33 == fly, arrive (1,10)                                HP 1161 A92 D86 G 428 Y4 B0 R0
+F33 open yellow door (2,8)                               HP 1161 A92 D86 G 428 Y3 B0 R0
+F33   take blue potion +800 (3,11)                       HP 1961 A92 D86 G 428 Y3 B0 R0
+F33 at (3,11)                                            HP 1961 A92 D86 G 428 Y3 B0 R0
+F31 == fly, arrive (10,6)                                HP 1961 A92 D86 G 428 Y3 B0 R0
+F31 kill Ghost Soldier (6,10) -282 +35g                  HP 1679 A92 D86 G 463 Y3 B0 R0
+F31 open yellow door (7,11)                              HP 1679 A92 D86 G 463 Y2 B0 R0
+F31 open yellow door (8,9)                               HP 1679 A92 D86 G 463 Y1 B0 R0
+F31   take blue potion +800 (8,8)                        HP 2479 A92 D86 G 463 Y1 B0 R0
+F31 at (8,8)                                             HP 2479 A92 D86 G 463 Y1 B0 R0
+F33 == fly, arrive (1,10)                                HP 2479 A92 D86 G 463 Y1 B0 R0
+F33 F33 sword trap: 2 Ghost Soldiers + 2 Soldiers -2160  HP  319 A92 D86 G 623 Y1 B0 R0
+F33   take SWORD +40 (10,10)                             HP  319 A132 D86 G 623 Y1 B0 R0
+F33 at (10,10)                                           HP  319 A132 D86 G 623 Y1 B0 R0
+F31 == fly, arrive (10,6)                                HP  319 A132 D86 G 623 Y1 B0 R0
+F31 kill Slime Man (9,10) -108 +30g                      HP  211 A132 D86 G 653 Y1 B0 R0
+F31   take Ykey (10,9)                                   HP  211 A132 D86 G 653 Y2 B0 R0
+F31 at (10,9)                                            HP  211 A132 D86 G 653 Y2 B0 R0
+F31   take Ykey (10,8)                                   HP  211 A132 D86 G 653 Y3 B0 R0
+F31   take Ykey (11,8)                                   HP  211 A132 D86 G 653 Y4 B0 R0
+F31   take Ykey (11,9)                                   HP  211 A132 D86 G 653 Y5 B0 R0
+F33 == fly, arrive (1,10)                                HP  211 A132 D86 G 653 Y5 B0 R0
+F33 open yellow door (1,7)                               HP  211 A132 D86 G 653 Y4 B0 R0
+F33 kill Slime Man (1,6) -108 +30g                       HP  103 A132 D86 G 683 Y4 B0 R0
+F33 kill Zombie Knight (1,4) -34 +30g                    HP   69 A132 D86 G 713 Y4 B0 R0
+F33 open yellow door (1,3)                               HP   69 A132 D86 G 713 Y3 B0 R0
+F34 == up, arrive (2,1)                                  HP   69 A132 D86 G 713 Y3 B0 R0
+F33   take red potion +200 (2,5)                         HP  269 A132 D86 G 713 Y3 B0 R0
+F33   take Ykey (3,6)                                    HP  269 A132 D86 G 713 Y4 B0 R0
+F34   take red potion +200 (1,3)                         HP  469 A132 D86 G 713 Y4 B0 R0
+F14 == fly, arrive (10,6)                                HP  469 A132 D86 G 713 Y4 B0 R0
+F14 kill Zombie Knight (4,10) -34 +30g                   HP  435 A132 D86 G 743 Y4 B0 R0
+F14 open yellow door (3,10)                              HP  435 A132 D86 G 743 Y3 B0 R0
+F14   take Ykey (1,10)                                   HP  435 A132 D86 G 743 Y4 B0 R0
+F14 at (1,10)                                            HP  435 A132 D86 G 743 Y4 B0 R0
+F14   take Ykey (2,11)                                   HP  435 A132 D86 G 743 Y5 B0 R0
+F14   take Ykey (1,11)                                   HP  435 A132 D86 G 743 Y6 B0 R0
+F14   take Ykey (1,9)                                    HP  435 A132 D86 G 743 Y7 B0 R0
+F32 == fly, arrive (10,6)                                HP  435 A132 D86 G 743 Y7 B0 R0
+F32 altar atk (-740g)                                    HP  435 A140 D86 G   3 Y7 B0 R0
+F12 == fly, arrive (11,2)                                HP  435 A140 D86 G   3 Y7 B0 R0
+F12 open yellow door (5,4)                               HP  435 A140 D86 G   3 Y6 B0 R0
+F12 kill Superion Priest (5,2) -0 +22g                   HP  435 A140 D86 G  25 Y6 B0 R0
+F12 open yellow door (4,1)                               HP  435 A140 D86 G  25 Y5 B0 R0
+F12 kill Big Bat (2,3) -0 +12g                           HP  435 A140 D86 G  37 Y5 B0 R0
+F34 == fly, arrive (2,1)                                 HP  435 A140 D86 G  37 Y5 B0 R0
+F34 kill Slime Man (3,2) -108 +30g                       HP  327 A140 D86 G  67 Y5 B0 R0
+F34 open yellow door (4,2)                               HP  327 A140 D86 G  67 Y4 B0 R0
+F34 open yellow door (8,2)                               HP  327 A140 D86 G  67 Y3 B0 R0
+F34 kill Ghost Soldier (9,3) -94 +35g                    HP  233 A140 D86 G 102 Y3 B0 R0
+F34 kill Soldier (11,2) -228 +45g                        HP    5 A140 D86 G 147 Y3 B0 R0
+F34   take blue potion +800 (11,1)                       HP  805 A140 D86 G 147 Y3 B0 R0
+F34 at (11,1)                                            HP  805 A140 D86 G 147 Y3 B0 R0
+F32 == fly, arrive (2,11)                                HP  805 A140 D86 G 147 Y3 B0 R0
+F32 kill Gate-Keeper B (10,1) -282 +100g                 HP  523 A140 D86 G 247 Y3 B0 R0
+F32 kill Gate-Keeper B (10,3) -282 +100g                 HP  241 A140 D86 G 347 Y3 B0 R0
+F32   F32 gate opens (9,2)                               HP  241 A140 D86 G 347 Y3 B0 R0
+F32   take Bkey (8,4)                                    HP  241 A140 D86 G 347 Y3 B1 R0
+F32   take Ykey (7,4)                                    HP  241 A140 D86 G 347 Y4 B1 R0
+F32   take Ykey (7,3)                                    HP  241 A140 D86 G 347 Y5 B1 R0
+F32   take Ykey (7,1)                                    HP  241 A140 D86 G 347 Y6 B1 R0
+F32   take Ykey (7,2)                                    HP  241 A140 D86 G 347 Y7 B1 R0
+F18 == fly, arrive (2,1)                                 HP  241 A140 D86 G 347 Y7 B1 R0
+F18 open blue door (6,6)                                 HP  241 A140 D86 G 347 Y7 B0 R0
+F18 kill Zombie (7,2) -0 +18g                            HP  241 A140 D86 G 365 Y7 B0 R0
+F18 open yellow door (8,1)                               HP  241 A140 D86 G 365 Y6 B0 R0
+F18 kill Superion Priest (9,1) -0 +22g                   HP  241 A140 D86 G 387 Y6 B0 R0
+F18   take Ykey (10,2)                                   HP  241 A140 D86 G 387 Y7 B0 R0
+F18 at (10,2)                                            HP  241 A140 D86 G 387 Y7 B0 R0
+F18 FREE (0 damage, anytime): kill Rock (7,10) +28g     HP  241 A140 D86 G 415 Y7 B0 R0
+F18   take red crystal +2 (11,2)                         HP  241 A142 D86 G 415 Y7 B0 R0
+F18   take red potion +100 (11,1)                        HP  341 A142 D86 G 415 Y7 B0 R0
+F18 open yellow door (8,11)                              HP  341 A142 D86 G 415 Y6 B0 R0
+F18 kill Superion Priest (9,11) -0 +22g                  HP  341 A142 D86 G 437 Y6 B0 R0
+F18   take Ykey (10,10)                                  HP  341 A142 D86 G 437 Y7 B0 R0
+F18 at (10,10)                                           HP  341 A142 D86 G 437 Y7 B0 R0
+F18   take blue crystal +2 (11,10)                       HP  341 A142 D88 G 437 Y7 B0 R0
+F18   take red potion +100 (11,11)                       HP  441 A142 D88 G 437 Y7 B0 R0
+F31 == fly, arrive (2,6)                                 HP  441 A142 D88 G 437 Y7 B0 R0
+F31 open yellow door (5,11)                              HP  441 A142 D88 G 437 Y6 B0 R0
+F31 kill Ghost Soldier (3,10) -92 +35g                   HP  349 A142 D88 G 472 Y6 B0 R0
+F31   take red potion +200 (1,10)                        HP  549 A142 D88 G 472 Y6 B0 R0
+F31 at (1,10)                                            HP  549 A142 D88 G 472 Y6 B0 R0
+F19 == fly, arrive (10,6)                                HP  549 A142 D88 G 472 Y6 B0 R0
+F19 kill Zombie Knight (3,8) -32 +30g                    HP  517 A142 D88 G 502 Y6 B0 R0
+F19 kill Zombie Knight (9,6) -32 +30g                    HP  485 A142 D88 G 532 Y6 B0 R0
+F19 kill Zombie Knight (8,8) -32 +30g                    HP  453 A142 D88 G 562 Y6 B0 R0
+F34 == fly, arrive (2,1)                                 HP  453 A142 D88 G 562 Y6 B0 R0
+F34 open yellow door (10,4)                              HP  453 A142 D88 G 562 Y5 B0 R0
+F35 == up, arrive (10,6)                                 HP  453 A142 D88 G 562 Y5 B0 R0
+F34 == fly, arrive (10,6)                                HP  453 A142 D88 G 562 Y5 B0 R0
+F34 open yellow door (10,8)                              HP  453 A142 D88 G 562 Y4 B0 R0
+F34 kill Soldier (10,9) -224 +45g                        HP  229 A142 D88 G 607 Y4 B0 R0
+F34   take Ykey (11,10)                                  HP  229 A142 D88 G 607 Y5 B0 R0
+F34 at (11,10)                                           HP  229 A142 D88 G 607 Y5 B0 R0
+F34   take red potion +200 (10,11)                       HP  429 A142 D88 G 607 Y5 B0 R0
+F34   take red crystal +4 (11,11)                        HP  429 A146 D88 G 607 Y5 B0 R0
+F31 == fly, arrive (10,6)                                HP  429 A146 D88 G 607 Y5 B0 R0
+F31 kill Soldier (3,2) -224 +45g                         HP  205 A146 D88 G 652 Y5 B0 R0
+F31   take Ykey (2,3)                                    HP  205 A146 D88 G 652 Y6 B0 R0
+F31 at (2,3)                                             HP  205 A146 D88 G 652 Y6 B0 R0
+F31   take Ykey (2,4)                                    HP  205 A146 D88 G 652 Y7 B0 R0
+F31   take Ykey (1,4)                                    HP  205 A146 D88 G 652 Y8 B0 R0
+F31   take Ykey (1,3)                                    HP  205 A146 D88 G 652 Y9 B0 R0
+F18 == fly, arrive (2,1)                                 HP  205 A146 D88 G 652 Y9 B0 R0
+F18 open yellow door (8,4)                               HP  205 A146 D88 G 652 Y8 B0 R0
+F18 kill Big Bat (9,4) -0 +12g                           HP  205 A146 D88 G 664 Y8 B0 R0
+F18 kill Big Bat (9,5) -0 +12g                           HP  205 A146 D88 G 676 Y8 B0 R0
+F18 kill Big Bat (10,5) -0 +12g                          HP  205 A146 D88 G 688 Y8 B0 R0
+F18   take Ykey (11,5)                                   HP  205 A146 D88 G 688 Y9 B0 R0
+F18 at (11,5)                                            HP  205 A146 D88 G 688 Y9 B0 R0
+F18 FREE (0 damage, anytime): kill Big Bat (10,4) +12g  HP  205 A146 D88 G 700 Y9 B0 R0
+F18 open yellow door (8,8)                               HP  205 A146 D88 G 700 Y8 B0 R0
+F18 kill Big Slime (9,8) -0 +8g                          HP  205 A146 D88 G 708 Y8 B0 R0
+F18 kill Big Slime (9,7) -0 +8g                          HP  205 A146 D88 G 716 Y8 B0 R0
+F18 kill Big Slime (10,7) -0 +8g                         HP  205 A146 D88 G 724 Y8 B0 R0
+F18   take Ykey (11,7)                                   HP  205 A146 D88 G 724 Y9 B0 R0
+F18 at (11,7)                                            HP  205 A146 D88 G 724 Y9 B0 R0
+F18 FREE (0 damage, anytime): kill Big Slime (10,8) +8g HP  205 A146 D88 G 732 Y9 B0 R0
+F14 == fly, arrive (10,6)                                HP  205 A146 D88 G 732 Y9 B0 R0
+F14 kill Zombie Knight (2,7) -32 +30g                    HP  173 A146 D88 G 762 Y9 B0 R0
+F15 == fly, arrive (10,6)                                HP  173 A146 D88 G 762 Y9 B0 R0
+F15 kill Zombie Knight (1,2) -32 +30g                    HP  141 A146 D88 G 792 Y9 B0 R0
+F17 == fly, arrive (10,6)                                HP  141 A146 D88 G 792 Y9 B0 R0
+F17 kill Zombie Knight (3,5) -32 +30g                    HP  109 A146 D88 G 822 Y9 B0 R0
+F28 == fly, arrive (10,11)                               HP  109 A146 D88 G 822 Y9 B0 R0
+F28 shop sell28                                          HP  109 A146 D88 G 922 Y8 B0 R0
+F4  == fly, arrive (10,1)                                HP  109 A146 D88 G 922 Y8 B0 R0
+F4  altar life (-920g)                                   HP 1109 A146 D88 G   2 Y8 B0 R0
+F32 == fly, arrive (10,6)                                HP 1109 A146 D88 G   2 Y8 B0 R0
+F32 kill Knight (7,8) -426 +65g                          HP  683 A146 D88 G  67 Y8 B0 R0
+F32 open yellow door (8,9)                               HP  683 A146 D88 G  67 Y7 B0 R0
+F32   take Ykey (7,10)                                   HP  683 A146 D88 G  67 Y8 B0 R0
+F32   take Bkey (7,11)                                   HP  683 A146 D88 G  67 Y8 B1 R0
+F32 at (7,11)                                            HP  683 A146 D88 G  67 Y8 B1 R0
+F32   take Ykey (8,11)                                   HP  683 A146 D88 G  67 Y9 B1 R0
+F2  == fly, arrive (10,1)                                HP  683 A146 D88 G  67 Y9 B1 R0
+F2  open blue door (1,3)                                 HP  683 A146 D88 G  67 Y9 B0 R0
+F2  kill Gate-Keeper B (2,6) -184 +100g                  HP  499 A146 D88 G 167 Y9 B0 R0
+F2  kill Gate-Keeper B (2,8) -184 +100g                  HP  315 A146 D88 G 267 Y9 B0 R0
+F2    F2 prison opens -> thief digs the F35 tunnel       HP  315 A146 D88 G 267 Y9 B0 R0
+F2    take blue potion +200 (11,3)                       HP  515 A146 D88 G 267 Y9 B0 R0
+F2    take blue potion +200 (10,3)                       HP  715 A146 D88 G 267 Y9 B0 R0
+F2    take blue potion +200 (10,4)                       HP  915 A146 D88 G 267 Y9 B0 R0
+F2    take Ykey (5,3)                                    HP  915 A146 D88 G 267 Y10 B0 R0
+F2    take Ykey (4,3)                                    HP  915 A146 D88 G 267 Y11 B0 R0
+F2    take Ykey (4,4)                                    HP  915 A146 D88 G 267 Y12 B0 R0
+F2  F2 merchant +1000g, old man +4 ATK +2 DEF            HP  915 A150 D90 G1267 Y12 B0 R0
+F31 FREE (0 damage, anytime): kill Swordsman (2,1) +55g HP  915 A150 D90 G1322 Y12 B0 R0
+F34 FREE (0 damage, anytime): kill Swordsman (10,1) +55gHP  915 A150 D90 G1377 Y12 B0 R0
+F35 == fly, arrive (10,6)                                HP  915 A150 D90 G1377 Y12 B0 R0
+F36 == up, arrive (2,11)                                 HP  915 A150 D90 G1377 Y12 B0 R0
+F36 kill Slime Man (3,11) -100 +30g                      HP  815 A150 D90 G1407 Y12 B0 R0
+F36 kill Zombie Knight (1,7) -30 +30g                    HP  785 A150 D90 G1437 Y12 B0 R0
+F36 kill Knight (5,1) -420 +65g                          HP  365 A150 D90 G1502 Y12 B0 R0
+F36   take Ykey (11,5)                                   HP  365 A150 D90 G1502 Y13 B0 R0
+F36 kill Zombie Knight (11,7) -30 +30g                   HP  335 A150 D90 G1532 Y13 B0 R0
+F37 == up, arrive (10,11)                                HP  335 A150 D90 G1532 Y13 B0 R0
+F36 FREE (0 damage, anytime): kill Swordsman (11,9) +55gHP  335 A150 D90 G1587 Y13 B0 R0
+F36 FREE (0 damage, anytime): kill Swordsman (9,1) +55g HP  335 A150 D90 G1642 Y13 B0 R0
+F36   take blue potion +800 (11,1)                       HP 1135 A150 D90 G1642 Y13 B0 R0
+F36 FREE (0 damage, anytime): kill Swordsman (5,11) +55gHP 1135 A150 D90 G1697 Y13 B0 R0
+F32 == fly, arrive (2,11)                                HP 1135 A150 D90 G1697 Y13 B0 R0
+F32 altar atk (-1120g)                                   HP 1135 A158 D90 G 577 Y13 B0 R0
+F31 == fly, arrive (10,6)                                HP 1135 A158 D90 G 577 Y13 B0 R0
+F31 kill Soldier (2,8) -220 +45g                         HP  915 A158 D90 G 622 Y13 B0 R0
+F31 open yellow door (3,8)                               HP  915 A158 D90 G 622 Y12 B0 R0
+F31   take red crystal +4 (4,8)                          HP  915 A162 D90 G 622 Y12 B0 R0
+F31 at (4,8)                                             HP  915 A162 D90 G 622 Y12 B0 R0
+F37 == fly, arrive (10,11)                               HP  915 A162 D90 G 622 Y12 B0 R0
+F37 kill Knight (9,11) -280 +65g                         HP  635 A162 D90 G 687 Y12 B0 R0
+F37 kill Swordsman (6,11) -0 +55g                        HP  635 A162 D90 G 742 Y12 B0 R0
+F37 kill Knight (3,11) -280 +65g                         HP  355 A162 D90 G 807 Y12 B0 R0
+F37   take blue potion +800 (1,11)                       HP 1155 A162 D90 G 807 Y12 B0 R0
+F37 at (1,11)                                            HP 1155 A162 D90 G 807 Y12 B0 R0
+F12 == fly, arrive (11,2)                                HP 1155 A162 D90 G 807 Y12 B0 R0
+F12 shop red12                                           HP 1155 A162 D90 G   7 Y12 B0 R1
+F15 == fly, arrive (10,6)                                HP 1155 A162 D90 G   7 Y12 B0 R1
+F15 event (8,6)                                          HP 1155 A162 D90 G   7 Y12 B0 R1
+F15 kill Giant Octopus -720                              HP  435 A162 D90 G 107 Y12 B0 R1
+F15   take Magic Mattock (5,6)                           HP  435 A162 D90 G 107 Y12 B0 R1
+F15 at (5,6)                                             HP  435 A162 D90 G 107 Y12 B0 R1
+F37 == fly, arrive (10,11)                               HP  435 A162 D90 G 107 Y12 B0 R1
+F37 kill Ghost Soldier (11,9) -90 +35g                   HP  345 A162 D90 G 142 Y12 B0 R1
+F37 mattock on wall (10,4)                               HP  345 A162 D90 G 142 Y12 B0 R1
+F37   take Bkey (9,4)                                    HP  345 A162 D90 G 142 Y12 B1 R1
+F37   take Bkey (9,5)                                    HP  345 A162 D90 G 142 Y12 B2 R1
+F37   take Ykey (8,5)                                    HP  345 A162 D90 G 142 Y13 B2 R1
+F37   take blue potion +800 (7,5)                        HP 1145 A162 D90 G 142 Y13 B2 R1
+F37   take red crystal +4 (7,4)                          HP 1145 A166 D90 G 142 Y13 B2 R1
+F37   take blue crystal +4 (7,3)                         HP 1145 A166 D94 G 142 Y13 B2 R1
+F37   take Ykey (8,3)                                    HP 1145 A166 D94 G 142 Y14 B2 R1
+F37   take Ykey (8,4)                                    HP 1145 A166 D94 G 142 Y15 B2 R1
+F37 kill Soldier (1,9) -212 +45g                         HP  933 A166 D94 G 187 Y15 B2 R1
+F37 open yellow door (1,3)                               HP  933 A166 D94 G 187 Y14 B2 R1
+F38 == up, arrive (2,1)                                  HP  933 A166 D94 G 187 Y14 B2 R1
+F38 open red door (1,3)                                  HP  933 A166 D94 G 187 Y14 B2 R0
+F38 kill Slime Man (1,4) -92 +30g                        HP  841 A166 D94 G 217 Y14 B2 R0
+F38 shop m38                                             HP  841 A166 D94 G  17 Y17 B2 R0
+F38   take Ykey (2,6)                                    HP  841 A166 D94 G  17 Y18 B2 R0
+F38 kill Slime Man (1,8) -92 +30g                        HP  749 A166 D94 G  47 Y18 B2 R0
+F38 open yellow door (1,9)                               HP  749 A166 D94 G  47 Y17 B2 R0
+F39 == up, arrive (2,11)                                 HP  749 A166 D94 G  47 Y17 B2 R0
+F39   take Ykey (3,11)                                   HP  749 A166 D94 G  47 Y18 B2 R0
+F39 open yellow door (4,10)                              HP  749 A166 D94 G  47 Y17 B2 R0
+F39 kill Slime Man (6,9) -92 +30g                        HP  657 A166 D94 G  77 Y17 B2 R0
+F39 open yellow door (8,10)                              HP  657 A166 D94 G  77 Y16 B2 R0
+F39 kill Knight (9,10) -272 +65g                         HP  385 A166 D94 G 142 Y16 B2 R0
+F40 == up, arrive (10,11)                                HP  385 A166 D94 G 142 Y16 B2 R0
+F39   take red potion +200 (11,9)                        HP  585 A166 D94 G 142 Y16 B2 R0
+F40 FREE (0 damage, anytime): kill Swordsman (9,10) +55gHP  585 A166 D94 G 197 Y16 B2 R0
+F40   take red potion +200 (9,9)                         HP  785 A166 D94 G 197 Y16 B2 R0
+F39 == fly, arrive (10,11)                               HP  785 A166 D94 G 197 Y16 B2 R0
+F39 open yellow door (10,8)                              HP  785 A166 D94 G 197 Y15 B2 R0
+F39 kill Slime Man (11,6) -92 +30g                       HP  693 A166 D94 G 227 Y15 B2 R0
+F39 kill Swordsman (9,5) -0 +55g                         HP  693 A166 D94 G 282 Y15 B2 R0
+F39   take blue crystal +4 (9,6)                         HP  693 A166 D98 G 282 Y15 B2 R0
+F39 at (9,6)                                             HP  693 A166 D98 G 282 Y15 B2 R0
+F40 == fly, arrive (10,11)                               HP  693 A166 D98 G 282 Y15 B2 R0
+F40 open yellow door (11,8)                              HP  693 A166 D98 G 282 Y14 B2 R0
+F40 open blue door (11,4)                                HP  693 A166 D98 G 282 Y14 B1 R0
+F40 kill Knight (11,3) -264 +65g                         HP  429 A166 D98 G 347 Y14 B1 R0
+F40   take blue potion +800 (10,1)                       HP 1229 A166 D98 G 347 Y14 B1 R0
+F40 at (10,1)                                            HP 1229 A166 D98 G 347 Y14 B1 R0
+F40   take red crystal +4 (11,1)                         HP 1229 A170 D98 G 347 Y14 B1 R0
+F40   take blue crystal +4 (9,1)                         HP 1229 A170 D102 G 347 Y14 B1 R0
+F40   take Ykey (9,2)                                    HP 1229 A170 D102 G 347 Y15 B1 R0
+F16 FREE (0 damage, anytime): kill Zombie Knight (6,6) +30gHP 1229 A170 D102 G 377 Y15 B1 R0
+F18 FREE (0 damage, anytime): kill Zombie Knight (4,7) +30gHP 1229 A170 D102 G 407 Y15 B1 R0
+F18 FREE (0 damage, anytime): kill Zombie Knight (4,5) +30gHP 1229 A170 D102 G 437 Y15 B1 R0
+F37 == fly, arrive (2,1)                                 HP 1229 A170 D102 G 437 Y15 B1 R0
+F37 kill Slime Man (11,3) -76 +30g                       HP 1153 A170 D102 G 467 Y15 B1 R0
+F37 kill Soldier (9,1) -98 +45g                          HP 1055 A170 D102 G 512 Y15 B1 R0
+F37   take red potion +200 (6,1)                         HP 1255 A170 D102 G 512 Y15 B1 R0
+F37 at (6,1)                                             HP 1255 A170 D102 G 512 Y15 B1 R0
+F39 == fly, arrive (2,11)                                HP 1255 A170 D102 G 512 Y15 B1 R0
+F39 open yellow door (10,4)                              HP 1255 A170 D102 G 512 Y14 B1 R0
+F39 kill Ghost Soldier (10,2) -78 +35g                   HP 1177 A170 D102 G 547 Y14 B1 R0
+F39 open blue door (8,2)                                 HP 1177 A170 D102 G 547 Y14 B0 R0
+F39 open yellow door (2,4)                               HP 1177 A170 D102 G 547 Y13 B0 R0
+F39 open yellow door (4,6)                               HP 1177 A170 D102 G 547 Y12 B0 R0
+F39   F39 riddle solved -> Warp Staff (3 uses)           HP 1177 A170 D102 G 547 Y12 B0 R0
+F39   take Ykey (11,3)                                   HP 1177 A170 D102 G 547 Y13 B0 R0
+F38 == fly, arrive (2,11)                                HP 1177 A170 D102 G 547 Y13 B0 R0
+F38 open yellow door (3,11)                              HP 1177 A170 D102 G 547 Y12 B0 R0
+F38 kill Ghost Soldier (6,11) -78 +35g                   HP 1099 A170 D102 G 582 Y12 B0 R0
+F38 open yellow door (8,11)                              HP 1099 A170 D102 G 582 Y11 B0 R0
+F38 kill Ghost Soldier (9,11) -78 +35g                   HP 1021 A170 D102 G 617 Y11 B0 R0
+F38   take blue potion +800 (11,11)                      HP 1821 A170 D102 G 617 Y11 B0 R0
+F38 at (11,11)                                           HP 1821 A170 D102 G 617 Y11 B0 R0
+F38   take Ykey (9,9)                                    HP 1821 A170 D102 G 617 Y12 B0 R0
+F38 kill Ghost Soldier (3,1) -78 +35g                    HP 1743 A170 D102 G 652 Y12 B0 R0
+F38 F38 shield trap: walls close (5,1),(5,2)             HP 1743 A170 D102 G 652 Y12 B0 R0
+F38   take SHIELD +40 (7,2)                              HP 1743 A170 D142 G 652 Y12 B0 R0
+F38 at (7,2)                                             HP 1743 A170 D142 G 652 Y12 B0 R0
+F38 at (6,1)                                             HP 1743 A170 D142 G 652 Y12 B0 R0
+F38 warp -> (6,11)                                       HP 1743 A170 D142 G 652 Y12 B0 R0
+F31 FREE (0 damage, anytime): kill Slime Man (10,11) +30gHP 1743 A170 D142 G 682 Y12 B0 R0
+F36 FREE (0 damage, anytime): kill Slime Man (3,1) +30g HP 1743 A170 D142 G 712 Y12 B0 R0
+F40 FREE (0 damage, anytime): kill Slime Man (9,5) +30g HP 1743 A170 D142 G 742 Y12 B0 R0
+F40 FREE (0 damage, anytime): kill Slime Man (9,7) +30g HP 1743 A170 D142 G 772 Y12 B0 R0
+F38 open yellow door (3,7)                               HP 1743 A170 D142 G 772 Y11 B0 R0
+F38 kill Ghost Soldier (6,7) -38 +35g                    HP 1705 A170 D142 G 807 Y11 B0 R0
+F38 kill Swordsman (7,7) -0 +55g                         HP 1705 A170 D142 G 862 Y11 B0 R0
+F38   take red potion +200 (8,6)                         HP 1905 A170 D142 G 862 Y11 B0 R0
+F38 at (8,6)                                             HP 1905 A170 D142 G 862 Y11 B0 R0
+F38   take blue crystal +4 (8,5)                         HP 1905 A170 D146 G 862 Y11 B0 R0
+F39 == fly, arrive (2,11)                                HP 1905 A170 D146 G 862 Y11 B0 R0
+F39 kill Ghost Soldier (9,3) -34 +35g                    HP 1871 A170 D146 G 897 Y11 B0 R0
+F39 kill Ghost Soldier (7,11) -34 +35g                   HP 1837 A170 D146 G 932 Y11 B0 R0
+F39   take red crystal +4 (6,11)                         HP 1837 A174 D146 G 932 Y11 B0 R0
+F39 at (6,11)                                            HP 1837 A174 D146 G 932 Y11 B0 R0
+F33 == fly, arrive (2,1)                                 HP 1837 A174 D146 G 932 Y11 B0 R0
+F33 open yellow door (4,5)                               HP 1837 A174 D146 G 932 Y10 B0 R0
+F33 kill Swordsman (6,4) -0 +55g                         HP 1837 A174 D146 G 987 Y10 B0 R0
+F33 kill Ghost Soldier (7,6) -34 +35g                    HP 1803 A174 D146 G1022 Y10 B0 R0
+F33 FREE (0 damage, anytime): kill Zombie Knight (5,6) +30gHP 1803 A174 D146 G1052 Y10 B0 R0
+F33 open yellow door (7,3)                               HP 1803 A174 D146 G1052 Y9 B0 R0
+F33 kill Slime Man (7,2) -0 +30g                         HP 1803 A174 D146 G1082 Y9 B0 R0
+F33 open yellow door (8,1)                               HP 1803 A174 D146 G1082 Y8 B0 R0
+F33 kill Zombie Knight (9,3) -0 +30g                     HP 1803 A174 D146 G1112 Y8 B0 R0
+F33 kill Slime Man (11,2) -0 +30g                        HP 1803 A174 D146 G1142 Y8 B0 R0
+F33   take Ykey (11,1)                                   HP 1803 A174 D146 G1142 Y9 B0 R0
+F33 at (11,1)                                            HP 1803 A174 D146 G1142 Y9 B0 R0
+F33 FREE (0 damage, anytime): kill Slime Man (5,1) +30g HP 1803 A174 D146 G1172 Y9 B0 R0
+F33   take red potion +200 (4,2)                         HP 2003 A174 D146 G1172 Y9 B0 R0
+F38 == fly, arrive (2,1)                                 HP 2003 A174 D146 G1172 Y9 B0 R0
+F38 kill Soldier (4,3) -54 +45g                          HP 1949 A174 D146 G1217 Y9 B0 R0
+F38 kill Soldier (4,4) -54 +45g                          HP 1895 A174 D146 G1262 Y9 B0 R0
+F38 kill Knight (7,10) -168 +65g                         HP 1727 A174 D146 G1327 Y9 B0 R0
+F38   take Ykey (6,9)                                    HP 1727 A174 D146 G1327 Y10 B0 R0
+F38 at (6,9)                                             HP 1727 A174 D146 G1327 Y10 B0 R0
+F38   take Ykey (5,9)                                    HP 1727 A174 D146 G1327 Y11 B0 R0
+F38   take Ykey (4,9)                                    HP 1727 A174 D146 G1327 Y12 B0 R0
+F31 == fly, arrive (10,6)                                HP 1727 A174 D146 G1327 Y12 B0 R0
+F31 kill Ghost Soldier (3,11) -34 +35g                   HP 1693 A174 D146 G1362 Y12 B0 R0
+F4  == fly, arrive (10,1)                                HP 1693 A174 D146 G1362 Y12 B0 R0
+F4  altar life (-1340g)                                  HP 2893 A174 D146 G  22 Y12 B0 R0
+F34 == fly, arrive (2,1)                                 HP 2893 A174 D146 G  22 Y12 B0 R0
+F34 open yellow door (2,4)                               HP 2893 A174 D146 G  22 Y11 B0 R0
+F34 kill Slime Man (2,5) -0 +30g                         HP 2893 A174 D146 G  52 Y11 B0 R0
+F34   take Ykey (1,6)                                    HP 2893 A174 D146 G  52 Y12 B0 R0
+F34 at (1,6)                                             HP 2893 A174 D146 G  52 Y12 B0 R0
+F34 kill Knight (2,7) -168 +65g                          HP 2725 A174 D146 G 117 Y12 B0 R0
+F34 open yellow door (2,8)                               HP 2725 A174 D146 G 117 Y11 B0 R0
+F34   take Ykey (1,9)                                    HP 2725 A174 D146 G 117 Y12 B0 R0
+F34 at (1,9)                                             HP 2725 A174 D146 G 117 Y12 B0 R0
+F34   take Ykey (2,10)                                   HP 2725 A174 D146 G 117 Y13 B0 R0
+F34   take red potion +200 (2,11)                        HP 2925 A174 D146 G 117 Y13 B0 R0
+F34   take blue crystal +4 (1,11)                        HP 2925 A174 D150 G 117 Y13 B0 R0
+F34   take Ykey (1,10)                                   HP 2925 A174 D150 G 117 Y14 B0 R0
+F36 == fly, arrive (2,11)                                HP 2925 A174 D150 G 117 Y14 B0 R0
+F36 kill Soldier (11,3) -50 +45g                         HP 2875 A174 D150 G 162 Y14 B0 R0
+F31 == fly, arrive (10,6)                                HP 2875 A174 D150 G 162 Y14 B0 R0
+F31 open yellow door (7,1)                               HP 2875 A174 D150 G 162 Y13 B0 R0
+F31 kill Ghost Soldier (9,1) -30 +35g                    HP 2845 A174 D150 G 197 Y13 B0 R0
+F31   take red potion +200 (11,2)                        HP 3045 A174 D150 G 197 Y13 B0 R0
+F32 == fly, arrive (10,6)                                HP 3045 A174 D150 G 197 Y13 B0 R0
+F32 open yellow door (3,5)                               HP 3045 A174 D150 G 197 Y12 B0 R0
+F32 kill Slime Man (4,3) -0 +30g                         HP 3045 A174 D150 G 227 Y12 B0 R0
+F32   take Ykey (5,2)                                    HP 3045 A174 D150 G 227 Y13 B0 R0
+F32 at (5,2)                                             HP 3045 A174 D150 G 227 Y13 B0 R0
+F32 FREE (0 damage, anytime): kill Slime Man (5,4) +30g HP 3045 A174 D150 G 257 Y13 B0 R0
+F32 kill Soldier (4,1) -50 +45g                          HP 2995 A174 D150 G 302 Y13 B0 R0
+F40 == fly, arrive (10,11)                               HP 2995 A174 D150 G 302 Y13 B0 R0
+F40 at (9,6)                                             HP 2995 A174 D150 G 302 Y13 B0 R0
+F40 warp -> (3,6)                                        HP 2995 A174 D150 G 302 Y13 B0 R0
+F40 F40 boss ambush (monsters first) -2790               HP  205 A174 D150 G1002 Y13 B0 R0
+F41 == up, arrive (2,6)                                  HP  205 A174 D150 G1002 Y13 B0 R0
+F40   take red crystal +4 (2,2)                          HP  205 A178 D150 G1002 Y13 B0 R0
+F40   take blue potion +800 (4,3)                        HP 1005 A178 D150 G1002 Y13 B0 R0
+F40   take red crystal +4 (2,3)                          HP 1005 A182 D150 G1002 Y13 B0 R0
+F40   take blue potion +800 (4,4)                        HP 1805 A182 D150 G1002 Y13 B0 R0
+F40   take red crystal +4 (2,4)                          HP 1805 A186 D150 G1002 Y13 B0 R0
+F40   take blue potion +800 (4,5)                        HP 2605 A186 D150 G1002 Y13 B0 R0
+F40   take Ykey (4,7)                                    HP 2605 A186 D150 G1002 Y14 B0 R0
+F40   take Ykey (4,8)                                    HP 2605 A186 D150 G1002 Y15 B0 R0
+F40   take Ykey (4,9)                                    HP 2605 A186 D150 G1002 Y16 B0 R0
+F40   take blue crystal +4 (2,10)                        HP 2605 A186 D154 G1002 Y16 B0 R0
+F40   take blue crystal +4 (2,9)                         HP 2605 A186 D158 G1002 Y16 B0 R0
+F40   take blue crystal +4 (2,8)                         HP 2605 A186 D162 G1002 Y16 B0 R0
+F31 == fly, arrive (10,6)                                HP 2605 A186 D162 G1002 Y16 B0 R0
+F31 shop m31                                             HP 2605 A186 D162 G   2 Y20 B1 R0
+F40 == fly, arrive (10,11)                               HP 2605 A186 D162 G   2 Y20 B1 R0
+F41 == fly, arrive (2,6)                                 HP 2605 A186 D162 G   2 Y20 B1 R0
+F41 at (2,6)                                             HP 2605 A186 D162 G   2 Y20 B1 R0
+F41 warp -> (10,6)                                       HP 2605 A186 D162 G   2 Y20 B1 R0
+F42 == up, arrive (10,6)                                 HP 2605 A186 D162 G   2 Y20 B1 R0
+F42   F42 Zeno kills the Golden Knight                   HP 2605 A186 D162 G   2 Y20 B1 R0
+F42 open yellow door (5,4)                               HP 2605 A186 D162 G   2 Y19 B1 R0
+F42 kill SlimeLord (5,3) -296 +40g                       HP 2309 A186 D162 G  42 Y19 B1 R0
+F42 open yellow door (3,3)                               HP 2309 A186 D162 G  42 Y18 B1 R0
+F42 kill SlimeLord (2,3) -296 +40g                       HP 2013 A186 D162 G  82 Y18 B1 R0
+F43 == up, arrive (2,1)                                  HP 2013 A186 D162 G  82 Y18 B1 R0
+F42 == fly, arrive (2,1)                                 HP 2013 A186 D162 G  82 Y18 B1 R0
+F42 open yellow door (5,8)                               HP 2013 A186 D162 G  82 Y17 B1 R0
+F42   magic hit at (5,9) -100                            HP 1913 A186 D162 G  82 Y17 B1 R0
+F42   magic hit at (4,10) -300                           HP 1613 A186 D162 G  82 Y17 B1 R0
+F42   take Ykey (2,10)                                   HP 1613 A186 D162 G  82 Y18 B1 R0
+F42   take Bkey (1,10)                                   HP 1613 A186 D162 G  82 Y18 B2 R0
+F42   take Ykey (1,9)                                    HP 1613 A186 D162 G  82 Y19 B2 R0
+F42 at (1,9)                                             HP 1613 A186 D162 G  82 Y19 B2 R0
+F42   take Ykey (1,11)                                   HP 1613 A186 D162 G  82 Y20 B2 R0
+F42   take Ykey (2,11)                                   HP 1613 A186 D162 G  82 Y21 B2 R0
+F42 at (2,11)                                            HP 1613 A186 D162 G  82 Y21 B2 R0
+F42   take Ykey (2,9)                                    HP 1613 A186 D162 G  82 Y22 B2 R0
+F42 at (2,9)                                             HP 1613 A186 D162 G  82 Y22 B2 R0
+F42   magic hit at (4,10) -300                           HP 1313 A186 D162 G  82 Y22 B2 R0
+F42   magic hit at (5,9) -100                            HP 1213 A186 D162 G  82 Y22 B2 R0
+F43 == fly, arrive (2,1)                                 HP 1213 A186 D162 G  82 Y22 B2 R0
+F43 open blue door (4,1)                                 HP 1213 A186 D162 G  82 Y22 B1 R0
+F43 open yellow door (8,1)                               HP 1213 A186 D162 G  82 Y21 B1 R0
+F45 == up, arrive (1,2)                                  HP 1213 A186 D162 G  82 Y21 B1 R0
+F46 == up, arrive (2,11)                                 HP 1213 A186 D162 G  82 Y21 B1 R0
+F43 == fly, arrive (10,1)                                HP 1213 A186 D162 G  82 Y21 B1 R0
+F43 kill SlimeLord (5,2) -296 +40g                       HP  917 A186 D162 G 122 Y21 B1 R0
+F43 open yellow door (6,3)                               HP  917 A186 D162 G 122 Y20 B1 R0
+F43 kill SlimeLord (7,5) -296 +40g                       HP  621 A186 D162 G 162 Y20 B1 R0
+F43   take blue potion +1000 (6,6)                       HP 1621 A186 D162 G 162 Y20 B1 R0
+F43 open yellow door (6,8)                               HP 1621 A186 D162 G 162 Y19 B1 R0
+F43   magic hit at (6,9) -100                            HP 1521 A186 D162 G 162 Y19 B1 R0
+F43   take red potion +250 (7,11)                        HP 1771 A186 D162 G 162 Y19 B1 R0
+F43   take Ykey (8,10)                                   HP 1771 A186 D162 G 162 Y20 B1 R0
+F43 at (8,10)                                            HP 1771 A186 D162 G 162 Y20 B1 R0
+F43 open yellow door (5,11)                              HP 1771 A186 D162 G 162 Y19 B1 R0
+F43 kill The Magic Sergeant (1,9) -576 +100g             HP 1195 A186 D162 G 262 Y19 B1 R0
+F43   take SHIELD +50 (4,9)                              HP 1195 A186 D212 G 262 Y19 B1 R0
+F43 at (4,9)                                             HP 1195 A186 D212 G 262 Y19 B1 R0
+F31 FREE (0 damage, anytime): kill Ghost Soldier (9,2) +35gHP 1195 A186 D212 G 297 Y19 B1 R0
+F33 FREE (0 damage, anytime): kill Soldier (10,1) +45g  HP 1195 A186 D212 G 342 Y19 B1 R0
+F36 FREE (0 damage, anytime): kill Soldier (1,3) +45g   HP 1195 A186 D212 G 387 Y19 B1 R0
+F38 FREE (0 damage, anytime): kill Soldier (11,9) +45g  HP 1195 A186 D212 G 432 Y19 B1 R0
+F39 FREE (0 damage, anytime): kill Soldier (5,11) +45g  HP 1195 A186 D212 G 477 Y19 B1 R0
+F40 FREE (0 damage, anytime): kill Soldier (10,9) +45g  HP 1195 A186 D212 G 522 Y19 B1 R0
+F43 open yellow door (9,11)                              HP 1195 A186 D212 G 522 Y18 B1 R0
+F43   take Bkey (11,11)                                  HP 1195 A186 D212 G 522 Y18 B2 R0
+F43 open yellow door (10,8)                              HP 1195 A186 D212 G 522 Y17 B2 R0
+F43 open blue door (11,6)                                HP 1195 A186 D212 G 522 Y17 B1 R0
+F43   take blue potion +1000 (11,4)                      HP 2195 A186 D212 G 522 Y17 B1 R0
+F43   take blue potion +1000 (10,4)                      HP 3195 A186 D212 G 522 Y17 B1 R0
+F43   take blue potion +1000 (9,4)                       HP 4195 A186 D212 G 522 Y17 B1 R0
+F43 at (9,4)                                             HP 4195 A186 D212 G 522 Y17 B1 R0
+F43   magic hit at (6,9) -100                            HP 4095 A186 D212 G 522 Y17 B1 R0
+F31 == fly, arrive (10,6)                                HP 4095 A186 D212 G 522 Y17 B1 R0
+F31 kill Knight (10,4) -18 +65g                          HP 4077 A186 D212 G 587 Y17 B1 R0
+F31 open yellow door (9,4)                               HP 4077 A186 D212 G 587 Y16 B1 R0
+F31   take blue crystal +4 (8,4)                         HP 4077 A186 D216 G 587 Y16 B1 R0
+F31 at (8,4)                                             HP 4077 A186 D216 G 587 Y16 B1 R0
+F46 == fly, arrive (2,11)                                HP 4077 A186 D216 G 587 Y16 B1 R0
+F46 open yellow door (3,11)                              HP 4077 A186 D216 G 587 Y15 B1 R0
+F46 open yellow door (5,11)                              HP 4077 A186 D216 G 587 Y14 B1 R0
+F46 open yellow door (8,11)                              HP 4077 A186 D216 G 587 Y13 B1 R0
+F46   magic hit at (9,11) -100                           HP 3977 A186 D216 G 587 Y13 B1 R0
+F47 == up, arrive (10,11)                                HP 3977 A186 D216 G 587 Y13 B1 R0
+F8  == fly, arrive (2,6)                                 HP 3977 A186 D216 G 587 Y13 B1 R0
+F8  open yellow door (3,1)                               HP 3977 A186 D216 G 587 Y12 B1 R0
+F8    take red potion +50 (5,1)                          HP 4027 A186 D216 G 587 Y12 B1 R0
+F8  at (5,1)                                             HP 4027 A186 D216 G 587 Y12 B1 R0
+F8  FREE (0 damage, anytime): kill Red Slime (6,2) +2g  HP 4027 A186 D216 G 589 Y12 B1 R0
+F8  FREE (0 damage, anytime): kill Green Slime (6,3) +1gHP 4027 A186 D216 G 590 Y12 B1 R0
+F8  FREE (0 damage, anytime): kill Red Slime (6,4) +2g  HP 4027 A186 D216 G 592 Y12 B1 R0
+F47 == fly, arrive (10,11)                               HP 4027 A186 D216 G 592 Y12 B1 R0
+F47 open yellow door (11,7)                              HP 4027 A186 D216 G 592 Y11 B1 R0
+F47   magic hit at (11,6) -100                           HP 3927 A186 D216 G 592 Y11 B1 R0
+F47 kill Magician B (11,5) -308 +80g                     HP 3619 A186 D216 G 672 Y11 B1 R0
+F47 open yellow door (11,3)                              HP 3619 A186 D216 G 672 Y10 B1 R0
+F47   magic hit at (10,1) -200                           HP 3419 A186 D216 G 672 Y10 B1 R0
+F47   Magician A retreats (9,1) -> (8,1)                 HP 3419 A186 D216 G 672 Y10 B1 R0
+F47   magic hit at (9,1) -200                            HP 3219 A186 D216 G 672 Y10 B1 R0
+F47   Magician A retreats (8,1) -> (7,1)                 HP 3219 A186 D216 G 672 Y10 B1 R0
+F47   magic hit at (8,1) -200                            HP 3019 A186 D216 G 672 Y10 B1 R0
+F47   Magician A retreats (7,1) -> (6,1)                 HP 3019 A186 D216 G 672 Y10 B1 R0
+F47   magic hit at (7,1) -200                            HP 2819 A186 D216 G 672 Y10 B1 R0
+F47   Magician A retreats (6,1) -> (5,1)                 HP 2819 A186 D216 G 672 Y10 B1 R0
+F47   magic hit at (6,1) -200                            HP 2619 A186 D216 G 672 Y10 B1 R0
+F47   Magician A retreats (5,1) -> (4,1)                 HP 2619 A186 D216 G 672 Y10 B1 R0
+F47   magic hit at (5,1) -200                            HP 2419 A186 D216 G 672 Y10 B1 R0
+F47   Magician A retreats (4,1) -> (3,1)                 HP 2419 A186 D216 G 672 Y10 B1 R0
+F47   magic hit at (4,1) -200                            HP 2219 A186 D216 G 672 Y10 B1 R0
+F47   Magician A retreats (3,1) -> (2,1)                 HP 2219 A186 D216 G 672 Y10 B1 R0
+F47   magic hit at (3,1) -200                            HP 2019 A186 D216 G 672 Y10 B1 R0
+F47 kill Magician A (2,1) -492 +90g                      HP 1527 A186 D216 G 762 Y10 B1 R0
+F47   take red potion +250 (10,4)                        HP 1777 A186 D216 G 762 Y10 B1 R0
+F47   take red crystal +5 (10,6)                         HP 1777 A191 D216 G 762 Y10 B1 R0
+F47 at (10,6)                                            HP 1777 A191 D216 G 762 Y10 B1 R0
+F47 open yellow door (6,2)                               HP 1777 A191 D216 G 762 Y9 B1 R0
+F47 open blue door (8,4)                                 HP 1777 A191 D216 G 762 Y9 B0 R0
+F47   take red crystal +5 (8,5)                          HP 1777 A196 D216 G 762 Y9 B0 R0
+F47   take Bkey (7,5)                                    HP 1777 A196 D216 G 762 Y9 B1 R0
+F47   take Ykey (7,6)                                    HP 1777 A196 D216 G 762 Y10 B1 R0
+F47 at (7,6)                                             HP 1777 A196 D216 G 762 Y10 B1 R0
+F47   take blue crystal +5 (8,6)                         HP 1777 A196 D221 G 762 Y10 B1 R0
+F47 at (8,6)                                             HP 1777 A196 D221 G 762 Y10 B1 R0
+F42 == fly, arrive (2,1)                                 HP 1777 A196 D221 G 762 Y10 B1 R0
+F42 open yellow door (6,1)                               HP 1777 A196 D221 G 762 Y9 B1 R0
+F42 kill Vampire Bat (8,3) -169 +50g                     HP 1608 A196 D221 G 812 Y9 B1 R0
+F42   take Ykey (9,3)                                    HP 1608 A196 D221 G 812 Y10 B1 R0
+F42   take Ykey (9,2)                                    HP 1608 A196 D221 G 812 Y11 B1 R0
+F42   take blue potion +1000 (9,1)                       HP 2608 A196 D221 G 812 Y11 B1 R0
+F42 kill Vampire Bat (10,1) -169 +50g                    HP 2439 A196 D221 G 862 Y11 B1 R0
+F42   take Ykey (11,1)                                   HP 2439 A196 D221 G 862 Y12 B1 R0
+F42   take Ykey (11,2)                                   HP 2439 A196 D221 G 862 Y13 B1 R0
+F42   take blue crystal +5 (11,3)                        HP 2439 A196 D226 G 862 Y13 B1 R0
+F42 at (11,3)                                            HP 2439 A196 D226 G 862 Y13 B1 R0
+F47 == fly, arrive (10,11)                               HP 2439 A196 D226 G 862 Y13 B1 R0
+F48 == up, arrive (10,11)                                HP 2439 A196 D226 G 862 Y13 B1 R0
+F46 == fly, arrive (10,11)                               HP 2439 A196 D226 G 862 Y13 B1 R0
+F46   magic hit at (10,10) -100                          HP 2339 A196 D226 G 862 Y13 B1 R0
+F46 open yellow door (11,9)                              HP 2339 A196 D226 G 862 Y12 B1 R0
+F46 open blue door (11,6)                                HP 2339 A196 D226 G 862 Y12 B0 R0
+F46 kill Red Slime (11,4) -0 +2g                         HP 2339 A196 D226 G 864 Y12 B0 R0
+F46 kill Skeleton C (11,2) -0 +6g                        HP 2339 A196 D226 G 870 Y12 B0 R0
+F46 kill Big Bat (10,1) -0 +12g                          HP 2339 A196 D226 G 882 Y12 B0 R0
+F46 kill Zombie (8,1) -0 +18g                            HP 2339 A196 D226 G 900 Y12 B0 R0
+F46 kill Soldier (6,1) -0 +45g                           HP 2339 A196 D226 G 945 Y12 B0 R0
+F46 kill Swordsman (6,3) -0 +55g                         HP 2339 A196 D226 G1000 Y12 B0 R0
+F46 kill Knight (6,5) -4 +65g                            HP 2335 A196 D226 G1065 Y12 B0 R0
+F46 kill SlimeLord (8,5) -168 +40g                       HP 2167 A196 D226 G1105 Y12 B0 R0
+F46   magic hit at (9,5) -100                            HP 2067 A196 D226 G1105 Y12 B0 R0
+F46 kill Magician B (9,4) -288 +80g                      HP 1779 A196 D226 G1185 Y12 B0 R0
+F46   take Magic Key (8,3)                               HP 1779 A196 D226 G1185 Y12 B0 R0
+F46 at (8,3)                                             HP 1779 A196 D226 G1185 Y12 B0 R0
+F42 == fly, arrive (2,1)                                 HP 1779 A196 D226 G1185 Y12 B0 R0
+F42   magic hit at (5,9) -100                            HP 1679 A196 D226 G1185 Y12 B0 R0
+F42   magic hit at (6,10) -100                           HP 1579 A196 D226 G1185 Y12 B0 R0
+F42   HALVED at (8,10)                                   HP  789 A196 D226 G1185 Y12 B0 R0
+F42   take Ykey (10,10)                                  HP  789 A196 D226 G1185 Y13 B0 R0
+F42   take Ykey (10,9)                                   HP  789 A196 D226 G1185 Y14 B0 R0
+F42   take Ykey (11,9)                                   HP  789 A196 D226 G1185 Y15 B0 R0
+F42 at (11,9)                                            HP  789 A196 D226 G1185 Y15 B0 R0
+F42   take Bkey (11,10)                                  HP  789 A196 D226 G1185 Y15 B1 R0
+F42   take Ykey (11,11)                                  HP  789 A196 D226 G1185 Y16 B1 R0
+F42 at (11,11)                                           HP  789 A196 D226 G1185 Y16 B1 R0
+F42   take Ykey (10,11)                                  HP  789 A196 D226 G1185 Y17 B1 R0
+F42   HALVED at (8,10)                                   HP  394 A196 D226 G1185 Y17 B1 R0
+F42   magic hit at (6,10) -100                           HP  294 A196 D226 G1185 Y17 B1 R0
+F42   magic hit at (5,9) -100                            HP  194 A196 D226 G1185 Y17 B1 R0
+F41 == fly, arrive (10,6)                                HP  194 A196 D226 G1185 Y17 B1 R0
+F41 use Magic Key: 19 yellow doors open                  HP  194 A196 D226 G1185 Y17 B1 R0
+F41 open blue door (6,7)                                 HP  194 A196 D226 G1185 Y17 B0 R0
+F41 kill SlimeLord (7,8) -168 +40g                       HP   26 A196 D226 G1225 Y17 B0 R0
+F41   take red potion +250 (9,9)                         HP  276 A196 D226 G1225 Y17 B0 R0
+F41 at (9,9)                                             HP  276 A196 D226 G1225 Y17 B0 R0
+F41   take Ykey (10,8)                                   HP  276 A196 D226 G1225 Y18 B0 R0
+F41 at (10,8)                                            HP  276 A196 D226 G1225 Y18 B0 R0
+F41   take Ykey (10,9)                                   HP  276 A196 D226 G1225 Y19 B0 R0
+F41 at (10,9)                                            HP  276 A196 D226 G1225 Y19 B0 R0
+F41   take Ykey (11,9)                                   HP  276 A196 D226 G1225 Y20 B0 R0
+F41 at (11,9)                                            HP  276 A196 D226 G1225 Y20 B0 R0
+F41   take blue crystal +5 (11,8)                        HP  276 A196 D231 G1225 Y20 B0 R0
+F41 at (11,8)                                            HP  276 A196 D231 G1225 Y20 B0 R0
+F41 kill Vampire Bat (7,10) -159 +50g                    HP  117 A196 D231 G1275 Y20 B0 R0
+F41   take blue potion +1000 (11,11)                     HP 1117 A196 D231 G1275 Y20 B0 R0
+F41 at (11,11)                                           HP 1117 A196 D231 G1275 Y20 B0 R0
+F41   magic hit at (5,10) -100                           HP 1017 A196 D231 G1275 Y20 B0 R0
+F41 kill Magician B (5,9) -278 +80g                      HP  739 A196 D231 G1355 Y20 B0 R0
+F41   take Bkey (1,8)                                    HP  739 A196 D231 G1355 Y20 B1 R0
+F41 at (1,8)                                             HP  739 A196 D231 G1355 Y20 B1 R0
+F41 kill Vampire Bat (6,11) -159 +50g                    HP  580 A196 D231 G1405 Y20 B1 R0
+F41 open blue door (6,5)                                 HP  580 A196 D231 G1405 Y20 B0 R0
+F41 kill SlimeLord (7,4) -158 +40g                       HP  422 A196 D231 G1445 Y20 B0 R0
+F41   take Ykey (10,4)                                   HP  422 A196 D231 G1445 Y21 B0 R0
+F41   take red crystal +5 (11,4)                         HP  422 A201 D231 G1445 Y21 B0 R0
+F41 at (11,4)                                            HP  422 A201 D231 G1445 Y21 B0 R0
+F41 kill Vampire Bat (7,2) -159 +50g                     HP  263 A201 D231 G1495 Y21 B0 R0
+F41   take blue potion +1000 (11,1)                      HP 1263 A201 D231 G1495 Y21 B0 R0
+F41 at (11,1)                                            HP 1263 A201 D231 G1495 Y21 B0 R0
+F41   take red potion +250 (9,3)                         HP 1513 A201 D231 G1495 Y21 B0 R0
+F41   take Ykey (10,3)                                   HP 1513 A201 D231 G1495 Y22 B0 R0
+F41   take Ykey (11,3)                                   HP 1513 A201 D231 G1495 Y23 B0 R0
+F41 at (11,3)                                            HP 1513 A201 D231 G1495 Y23 B0 R0
+F41 kill Vampire Bat (6,1) -159 +50g                     HP 1354 A201 D231 G1545 Y23 B0 R0
+F41 at (11,9)                                            HP 1354 A201 D231 G1545 Y23 B0 R0
+F41   magic hit at (2,1) -200                            HP 1154 A201 D231 G1545 Y23 B0 R0
+F41 kill Magician A (2,2) -298 +90g                      HP  856 A201 D231 G1635 Y23 B0 R0
+F41   magic hit at (4,3) -100                            HP  756 A201 D231 G1635 Y23 B0 R0
+F41 kill Magician B (5,3) -278 +80g                      HP  478 A201 D231 G1715 Y23 B0 R0
+F41   take Bkey (1,4)                                    HP  478 A201 D231 G1715 Y23 B1 R0
+F41 at (1,4)                                             HP  478 A201 D231 G1715 Y23 B1 R0
+F41   take red potion +250 (1,1)                         HP  728 A201 D231 G1715 Y23 B1 R0
+F41 at (1,1)                                             HP  728 A201 D231 G1715 Y23 B1 R0
+F41   take red potion +250 (1,11)                        HP  978 A201 D231 G1715 Y23 B1 R0
+F41 at (1,11)                                            HP  978 A201 D231 G1715 Y23 B1 R0
+F41 at (10,8)                                            HP  978 A201 D231 G1715 Y23 B1 R0
+F47 == fly, arrive (10,11)                               HP  978 A201 D231 G1715 Y23 B1 R0
+F47 kill SlimeLord (9,8) -79 +40g                        HP  899 A201 D231 G1755 Y23 B1 R0
+F41 == fly, arrive (10,6)                                HP  899 A201 D231 G1755 Y23 B1 R0
+F41 touch (2,10): a Magician A appears there             HP  899 A201 D231 G1755 Y23 B1 R0
+F41 kill Magician A (2,10) -298 +90g                     HP  601 A201 D231 G1845 Y23 B1 R0
+F41   F41 walls close (6,5..7); Wing to fly down appears at (5,6) HP  601 A201 D231 G1845 Y23 B1 R0
+F40 == fly, arrive (2,6)                                 HP  601 A201 D231 G1845 Y23 B1 R0
+F41 == fly, arrive (2,6)                                 HP  601 A201 D231 G1845 Y23 B1 R0
+F41   HALVED at (4,6)                                    HP  300 A201 D231 G1845 Y23 B1 R0
+F41   take Wing to fly down (5,6)                        HP  300 A201 D231 G1845 Y23 B1 R0
+F41 at (5,6)                                             HP  300 A201 D231 G1845 Y23 B1 R0
+F41   got Wing to fly down                               HP  300 A201 D231 G1845 Y23 B1 R0
+F41   HALVED at (4,6)                                    HP  150 A201 D231 G1845 Y23 B1 R0
+F32 == fly, arrive (2,11)                                HP  150 A201 D231 G1845 Y23 B1 R0
+F32 altar life (-1580g)                                  HP 1450 A201 D231 G 265 Y23 B1 R0
+F1  == fly, arrive (1,2)                                 HP 1450 A201 D231 G 265 Y23 B1 R0
+F0  == wing down to floor 0                              HP 1450 A201 D231 G 265 Y23 B1 R0
+F0    take Lucky Gold (6,6)                              HP 1450 A201 D231 G 265 Y23 B1 R0
+F1  == back to F1 (1,2)                                  HP 1450 A201 D231 G 265 Y23 B1 R0
+F36 FREE (0 damage, anytime): kill Knight (1,9) +130g   HP 1450 A201 D231 G 395 Y23 B1 R0
+F36 FREE (0 damage, anytime): kill Knight (7,11) +130g  HP 1450 A201 D231 G 525 Y23 B1 R0
+F38 FREE (0 damage, anytime): kill Knight (10,10) +130g HP 1450 A201 D231 G 655 Y23 B1 R0
+F39 FREE (0 damage, anytime): kill Knight (9,7) +130g   HP 1450 A201 D231 G 785 Y23 B1 R0
+F38 == fly, arrive (2,1)                                 HP 1450 A201 D231 G 785 Y23 B1 R0
+F38 open yellow door (11,8)                              HP 1450 A201 D231 G 785 Y22 B1 R0
+F38 kill Zombie (11,7) -0 +18g                           HP 1450 A201 D231 G 821 Y22 B1 R0
+F38 kill Swordsman (11,5) -0 +55g                        HP 1450 A201 D231 G 931 Y22 B1 R0
+F38 open yellow door (11,4)                              HP 1450 A201 D231 G 931 Y21 B1 R0
+F38 kill Gate-Keeper B (10,3) -0 +100g                   HP 1450 A201 D231 G1131 Y21 B1 R0
+F38 FREE (0 damage, anytime): kill Gate-Keeper B (10,1) +200gHP 1450 A201 D231 G1331 Y21 B1 R0
+F36 == fly, arrive (10,11)                               HP 1450 A201 D231 G1331 Y21 B1 R0
+F36 open yellow door (2,6)                               HP 1450 A201 D231 G1331 Y20 B1 R0
+F36 kill Ghost Soldier (5,6) -0 +35g                     HP 1450 A201 D231 G1401 Y20 B1 R0
+F36 kill Knight (7,6) -0 +65g                            HP 1450 A201 D231 G1531 Y20 B1 R0
+F36 FREE (0 damage, anytime): kill Slime Man (6,7) +60g HP 1450 A201 D231 G1591 Y20 B1 R0
+F36 FREE (0 damage, anytime): kill Slime Man (6,5) +60g HP 1450 A201 D231 G1651 Y20 B1 R0
+F46 == fly, arrive (2,11)                                HP 1450 A201 D231 G1651 Y20 B1 R0
+F46 kill Vampire Bat (4,9) -159 +50g                     HP 1291 A201 D231 G1751 Y20 B1 R0
+F46 open yellow door (4,3)                               HP 1291 A201 D231 G1751 Y19 B1 R0
+F46   magic hit at (4,3) -100                            HP 1191 A201 D231 G1751 Y19 B1 R0
+F46 kill Magician B (4,2) -278 +80g                      HP  913 A201 D231 G1911 Y19 B1 R0
+F46   take red crystal +5 (3,1)                          HP  913 A206 D231 G1911 Y19 B1 R0
+F46   take red potion +250 (2,1)                         HP 1163 A206 D231 G1911 Y19 B1 R0
+F46 at (2,1)                                             HP 1163 A206 D231 G1911 Y19 B1 R0
+F46 kill SlimeLord (6,10) -79 +40g                       HP 1084 A206 D231 G1991 Y19 B1 R0
+F34 == fly, arrive (10,6)                                HP 1084 A206 D231 G1991 Y19 B1 R0
+F34 open yellow door (7,9)                               HP 1084 A206 D231 G1991 Y18 B1 R0
+F34 kill Knight (8,9) -0 +65g                            HP 1084 A206 D231 G2121 Y18 B1 R0
+F34 open yellow door (5,7)                               HP 1084 A206 D231 G2121 Y17 B1 R0
+F34 kill Swordsman (4,7) -0 +55g                         HP 1084 A206 D231 G2231 Y17 B1 R0
+F43 == fly, arrive (2,1)                                 HP 1084 A206 D231 G2231 Y17 B1 R0
+F43 kill Vampire Bat (9,2) -159 +50g                     HP  925 A206 D231 G2331 Y17 B1 R0
+F28 == fly, arrive (10,1)                                HP  925 A206 D231 G2331 Y17 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G2431 Y16 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G2531 Y15 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G2631 Y14 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G2731 Y13 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G2831 Y12 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G2931 Y11 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3031 Y10 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3131 Y9 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3231 Y8 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3331 Y7 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3431 Y6 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3531 Y5 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3631 Y4 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3731 Y3 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3831 Y2 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G3931 Y1 B1 R0
+F28 shop sell28                                          HP  925 A206 D231 G4031 Y0 B1 R0
+F47 == fly, arrive (10,11)                               HP  925 A206 D231 G4031 Y0 B1 R0
+F47 open blue door (1,3)                                 HP  925 A206 D231 G4031 Y0 B0 R0
+F47 shop mattock47                                       HP  925 A206 D231 G  31 Y0 B0 R0
+F37 == fly, arrive (2,1)                                 HP  925 A206 D231 G  31 Y0 B0 R0
+F37 Super Magic Mattock: all walls fall                  HP  925 A206 D231 G  31 Y0 B0 R0
+F37   take blue crystal +4 (8,7)                         HP  925 A206 D235 G  31 Y0 B0 R0
+F37   take blue crystal +4 (8,8)                         HP  925 A206 D239 G  31 Y0 B0 R0
+F37   take blue crystal +4 (8,9)                         HP  925 A206 D243 G  31 Y0 B0 R0
+F37   take red potion +200 (4,3)                         HP 1125 A206 D243 G  31 Y0 B0 R0
+F37   take red potion +200 (4,4)                         HP 1325 A206 D243 G  31 Y0 B0 R0
+F37   take Ykey (4,5)                                    HP 1325 A206 D243 G  31 Y1 B0 R0
+F37   take red potion +200 (4,7)                         HP 1525 A206 D243 G  31 Y1 B0 R0
+F37   take red potion +200 (4,8)                         HP 1725 A206 D243 G  31 Y1 B0 R0
+F37   take red potion +200 (4,9)                         HP 1925 A206 D243 G  31 Y1 B0 R0
+F37   take red potion +200 (3,8)                         HP 2125 A206 D243 G  31 Y1 B0 R0
+F37   take red potion +200 (3,7)                         HP 2325 A206 D243 G  31 Y1 B0 R0
+F37   take red potion +200 (3,5)                         HP 2525 A206 D243 G  31 Y1 B0 R0
+F37   take red potion +200 (3,4)                         HP 2725 A206 D243 G  31 Y1 B0 R0
+F37   take Ykey (5,3)                                    HP 2725 A206 D243 G  31 Y2 B0 R0
+F37   take Ykey (5,4)                                    HP 2725 A206 D243 G  31 Y3 B0 R0
+F37   take Destructible Ball (5,5)                       HP 2725 A206 D243 G  31 Y3 B0 R0
+F37   take Rkey (5,7)                                    HP 2725 A206 D243 G  31 Y3 B0 R1
+F37   take Ykey (5,8)                                    HP 2725 A206 D243 G  31 Y4 B0 R1
+F37   take Ykey (5,9)                                    HP 2725 A206 D243 G  31 Y5 B0 R1
+F37   take red crystal +4 (7,9)                          HP 2725 A210 D243 G  31 Y5 B0 R1
+F37   take Ykey (9,8)                                    HP 2725 A210 D243 G  31 Y6 B0 R1
+F37   take red crystal +4 (7,8)                          HP 2725 A214 D243 G  31 Y6 B0 R1
+F37   take blue potion +800 (9,7)                        HP 3525 A214 D243 G  31 Y6 B0 R1
+F37   take red crystal +4 (7,7)                          HP 3525 A218 D243 G  31 Y6 B0 R1
+F47 == fly, arrive (10,11)                               HP 3525 A218 D243 G  31 Y6 B0 R1
+F47 open yellow door (7,11)                              HP 3525 A218 D243 G  31 Y5 B0 R1
+F47 kill Vampire Bat (6,11) -147 +50g                    HP 3378 A218 D243 G 131 Y5 B0 R1
+F47   magic hit at (6,9) -100                            HP 3278 A218 D243 G 131 Y5 B0 R1
+F47   take Ykey (6,8)                                    HP 3278 A218 D243 G 131 Y6 B0 R1
+F47 at (6,8)                                             HP 3278 A218 D243 G 131 Y6 B0 R1
+F47   magic hit at (5,8) -100                            HP 3178 A218 D243 G 131 Y6 B0 R1
+F47 kill Magician B (5,9) -254 +80g                      HP 2924 A218 D243 G 291 Y6 B0 R1
+F47 open yellow door (4,8)                               HP 2924 A218 D243 G 291 Y5 B0 R1
+F47   magic hit at (3,8) -200                            HP 2724 A218 D243 G 291 Y5 B0 R1
+F47 kill SlimeLord (3,9) -67 +40g                        HP 2657 A218 D243 G 371 Y5 B0 R1
+F47   take Ykey (3,11)                                   HP 2657 A218 D243 G 371 Y6 B0 R1
+F47   take blue crystal +5 (2,11)                        HP 2657 A218 D248 G 371 Y6 B0 R1
+F47   take Ykey (1,11)                                   HP 2657 A218 D248 G 371 Y7 B0 R1
+F47 at (1,11)                                            HP 2657 A218 D248 G 371 Y7 B0 R1
+F47   magic hit at (3,8) -200                            HP 2457 A218 D248 G 371 Y7 B0 R1
+F48 == fly, arrive (10,11)                               HP 2457 A218 D248 G 371 Y7 B0 R1
+F48   magic hit at (7,11) -100                           HP 2357 A218 D248 G 371 Y7 B0 R1
+F48 kill Vampire Bat (5,11) -142 +50g                    HP 2215 A218 D248 G 471 Y7 B0 R1
+F48   magic hit at (7,11) -100                           HP 2115 A218 D248 G 471 Y7 B0 R1
+F28 == fly, arrive (10,1)                                HP 2115 A218 D248 G 471 Y7 B0 R1
+F28 shop sell28                                          HP 2115 A218 D248 G 571 Y6 B0 R1
+F28 shop sell28                                          HP 2115 A218 D248 G 671 Y5 B0 R1
+F28 shop sell28                                          HP 2115 A218 D248 G 771 Y4 B0 R1
+F45 == fly, arrive (1,2)                                 HP 2115 A218 D248 G 771 Y4 B0 R1
+F45 open yellow door (2,6)                               HP 2115 A218 D248 G 771 Y3 B0 R1
+F45   magic hit at (3,6) -300                            HP 1815 A218 D248 G 771 Y3 B0 R1
+F45   magic hit at (5,6) -300                            HP 1515 A218 D248 G 771 Y3 B0 R1
+F45 open yellow door (6,6)                               HP 1515 A218 D248 G 771 Y2 B0 R1
+F45 kill Vampire Bat (7,7) -142 +50g                     HP 1373 A218 D248 G 871 Y2 B0 R1
+F45   magic hit at (7,10) -200                           HP 1173 A218 D248 G 871 Y2 B0 R1
+F45 kill Magician A (8,10) -264 +90g                     HP  909 A218 D248 G1051 Y2 B0 R1
+F45 open yellow door (5,11)                              HP  909 A218 D248 G1051 Y1 B0 R1
+F45 kill SlimeLord (4,11) -62 +40g                       HP  847 A218 D248 G1131 Y1 B0 R1
+F45 shop life45                                          HP 2847 A218 D248 G 131 Y1 B0 R1
+F45   take Ykey (7,11)                                   HP 2847 A218 D248 G 131 Y2 B0 R1
+F45 open yellow door (9,11)                              HP 2847 A218 D248 G 131 Y1 B0 R1
+F45   take blue potion +1000 (11,11)                     HP 3847 A218 D248 G 131 Y1 B0 R1
+F45 at (11,11)                                           HP 3847 A218 D248 G 131 Y1 B0 R1
+F45 open yellow door (7,4)                               HP 3847 A218 D248 G 131 Y0 B0 R1
+F45 open red door (8,2)                                  HP 3847 A218 D248 G 131 Y0 B0 R0
+F45   take Wing to fly up (10,2)                         HP 3847 A218 D248 G 131 Y0 B0 R0
+F45 at (10,2)                                            HP 3847 A218 D248 G 131 Y0 B0 R0
+F45   magic hit at (5,6) -300                            HP 3547 A218 D248 G 131 Y0 B0 R0
+F45   magic hit at (3,6) -300                            HP 3247 A218 D248 G 131 Y0 B0 R0
+F43 == fly, arrive (10,1)                                HP 3247 A218 D248 G 131 Y0 B0 R0
+F44 == wing up to F44 (10,1)                             HP 3247 A218 D248 G 131 Y0 B0 R0
+F44 Destructible Ball at (9,6): 2 monsters die           HP 3247 A218 D248 G 531 Y0 B0 R0
+F44   F44 gate opens (8,6)                               HP 3247 A218 D248 G 531 Y0 B0 R0
+F44   take red potion +250 (7,6)                         HP 3497 A218 D248 G 531 Y0 B0 R0
+F44   take SHIELD +100 (6,6)                             HP 3497 A218 D348 G 531 Y0 B0 R0
+F44   take red potion +250 (5,6)                         HP 3747 A218 D348 G 531 Y0 B0 R0
+F44 at (5,6)                                             HP 3747 A218 D348 G 531 Y0 B0 R0
+F44   take red potion +250 (6,5)                         HP 3997 A218 D348 G 531 Y0 B0 R0
+F44 at (6,5)                                             HP 3997 A218 D348 G 531 Y0 B0 R0
+F44   take red potion +250 (6,7)                         HP 4247 A218 D348 G 531 Y0 B0 R0
+F44 at (6,7)                                             HP 4247 A218 D348 G 531 Y0 B0 R0
+F48 == fly, arrive (10,11)                               HP 4247 A218 D348 G 531 Y0 B0 R0
+F48 kill The Magic Sergeant (3,7) -102 +100g             HP 4145 A218 D348 G 731 Y0 B0 R0
+F48 kill The Magic Sergeant (3,9) -102 +100g             HP 4043 A218 D348 G 931 Y0 B0 R0
+F48 kill The Magic Sergeant (5,7) -102 +100g             HP 3941 A218 D348 G1131 Y0 B0 R0
+F48 kill The Magic Sergeant (5,9) -102 +100g             HP 3839 A218 D348 G1331 Y0 B0 R0
+F12 == fly, arrive (11,2)                                HP 3839 A218 D348 G1331 Y0 B0 R0
+F12 shop keys12                                          HP 3839 A218 D348 G 331 Y1 B0 R0
+F48 == fly, arrive (10,11)                               HP 3839 A218 D348 G 331 Y1 B0 R0
+F48 open yellow door (6,4)                               HP 3839 A218 D348 G 331 Y0 B0 R0
+F48 kill Magician B (7,4) -44 +80g                       HP 3795 A218 D348 G 491 Y0 B0 R0
+F48   take red crystal +5 (8,3)                          HP 3795 A223 D348 G 491 Y0 B0 R0
+F48 at (8,3)                                             HP 3795 A223 D348 G 491 Y0 B0 R0
+F48 kill Magician B (7,10) -22 +80g                      HP 3773 A223 D348 G 651 Y0 B0 R0
+F48   take red potion +250 (8,5)                         HP 4023 A223 D348 G 651 Y0 B0 R0
+F48 at (8,5)                                             HP 4023 A223 D348 G 651 Y0 B0 R0
+F48 kill SlimeLord (5,3) -0 +40g                         HP 4023 A223 D348 G 731 Y0 B0 R0
+F48 kill Vampire Bat (7,1) -42 +50g                      HP 3981 A223 D348 G 831 Y0 B0 R0
+F48 kill Magician B (9,1) -22 +80g                       HP 3959 A223 D348 G 991 Y0 B0 R0
+F49 == up, arrive (11,2)                                 HP 3959 A223 D348 G 991 Y0 B0 R0
+F45 == fly, arrive (1,10)                                HP 3959 A223 D348 G 991 Y0 B0 R0
+F45 kill Magician B (3,5) -22 +80g                       HP 3937 A223 D348 G1151 Y0 B0 R0
+F45 kill Magician A (5,5) -64 +90g                       HP 3873 A223 D348 G1331 Y0 B0 R0
+F42 == fly, arrive (2,1)                                 HP 3873 A223 D348 G1331 Y0 B0 R0
+F42 kill Magician B (4,9) -22 +80g                       HP 3851 A223 D348 G1491 Y0 B0 R0
+F42 kill Magician B (6,11) -22 +80g                      HP 3829 A223 D348 G1651 Y0 B0 R0
+F42 kill Magician A (4,11) -64 +90g                      HP 3765 A223 D348 G1831 Y0 B0 R0
+F42 kill The Magic Sergeant (8,9) -102 +100g             HP 3663 A223 D348 G2031 Y0 B0 R0
+F42 kill The Magic Sergeant (8,11) -102 +100g            HP 3561 A223 D348 G2231 Y0 B0 R0
+F39 == fly, arrive (10,11)                               HP 3561 A223 D348 G2231 Y0 B0 R0
+F39 shop m39                                             HP 3561 A223 D348 G 231 Y0 B3 R0
+F48 == fly, arrive (10,11)                               HP 3561 A223 D348 G 231 Y0 B3 R0
+F48 open blue door (4,2)                                 HP 3561 A223 D348 G 231 Y0 B2 R0
+F48 kill Magician A (3,2) -64 +90g                       HP 3497 A223 D348 G 411 Y0 B2 R0
+F48   take blue potion +1000 (1,2)                       HP 4497 A223 D348 G 411 Y0 B2 R0
+F48 at (1,2)                                             HP 4497 A223 D348 G 411 Y0 B2 R0
+F48 event (1,1): a Magic Sergeant appears (gate keeper)  HP 4497 A223 D348 G 411 Y0 B2 R0
+F48 kill The Magic Sergeant (1,1) -102 +100g             HP 4395 A223 D348 G 611 Y0 B2 R0
+F48   F48 gate opens (8,8)                               HP 4395 A223 D348 G 611 Y0 B2 R0
+F48   take SWORD +50 (10,8)                              HP 4395 A273 D348 G 611 Y0 B2 R0
+F48 at (10,8)                                            HP 4395 A273 D348 G 611 Y0 B2 R0
+F45 == fly, arrive (1,10)                                HP 4395 A273 D348 G 611 Y0 B2 R0
+F45 kill Dark Knight (6,3) -164 +120g                    HP 4231 A273 D348 G 851 Y0 B2 R0
+F45   take blue crystal +5 (5,2)                         HP 4231 A273 D353 G 851 Y0 B2 R0
+F45   take blue crystal +5 (5,1)                         HP 4231 A273 D358 G 851 Y0 B2 R0
+F45 at (5,1)                                             HP 4231 A273 D358 G 851 Y0 B2 R0
+F42 == fly, arrive (2,1)                                 HP 4231 A273 D358 G 851 Y0 B2 R0
+F42 kill Dark Knight (4,6) -144 +120g                    HP 4087 A273 D358 G1091 Y0 B2 R0
+F42   take Rkey (2,6)                                    HP 4087 A273 D358 G1091 Y0 B2 R1
+F42 at (2,6)                                             HP 4087 A273 D358 G1091 Y0 B2 R1
+F49 == fly, arrive (11,2)                                HP 4087 A273 D358 G1091 Y0 B2 R1
+F49 open red door (11,3)                                 HP 4087 A273 D358 G1091 Y0 B2 R0
+F49 kill Magician A (10,5) -22 +90g                      HP 4065 A273 D358 G1271 Y0 B2 R0
+F49 kill Magician A (10,7) -22 +90g                      HP 4043 A273 D358 G1451 Y0 B2 R0
+F49   F49 gate opens (9,6)                               HP 4043 A273 D358 G1451 Y0 B2 R0
+F49 kill Dark Knight (8,5) -144 +120g                    HP 3899 A273 D358 G1691 Y0 B2 R0
+F49 kill Dark Knight (8,7) -144 +120g                    HP 3755 A273 D358 G1931 Y0 B2 R0
+F49   F49 gate opens (7,6)                               HP 3755 A273 D358 G1931 Y0 B2 R0
+F49 F49 event (6,6): Zeno appears at (3,6) with 8 clones; gate (7,6) closes HP 3755 A273 D358 G1931 Y0 B2 R0
+F49 kill The Magic Sergeant (4,6) -92 +100g              HP 3663 A273 D358 G2131 Y0 B2 R0
+F49 kill The Magic Sergeant (3,5) -92 +100g              HP 3571 A273 D358 G2331 Y0 B2 R0
+F49 kill The Magic Sergeant (3,7) -92 +100g              HP 3479 A273 D358 G2531 Y0 B2 R0
+F49 kill The Magic Sergeant (2,6) -92 +100g              HP 3387 A273 D358 G2731 Y0 B2 R0
+F49 kill The Magic Sergeant (2,5) -92 +100g              HP 3295 A273 D358 G2931 Y0 B2 R0
+F49 kill The Magic Sergeant (2,7) -92 +100g              HP 3203 A273 D358 G3131 Y0 B2 R0
+F49 kill The Magic Sergeant (4,5) -92 +100g              HP 3111 A273 D358 G3331 Y0 B2 R0
+F49 kill The Magic Sergeant (4,7) -92 +100g              HP 3019 A273 D358 G3531 Y0 B2 R0
+F49 kill Zeno (sealed, 1/10 stats) -568 +500g; loot appears, gate (7,6) opens HP 2451 A273 D358 G4531 Y0 B2 R0
+F49   take Rkey (2,5)                                    HP 2451 A273 D358 G4531 Y0 B2 R1
+F49 at (2,5)                                             HP 2451 A273 D358 G4531 Y0 B2 R1
+F49   take Dragon Slayer (2,7)                           HP 2451 A273 D358 G4531 Y0 B2 R1
+F49 at (2,7)                                             HP 2451 A273 D358 G4531 Y0 B2 R1
+F49   take red crystal +5 (4,2)                          HP 2451 A278 D358 G4531 Y0 B2 R1
+F49 at (4,2)                                             HP 2451 A278 D358 G4531 Y0 B2 R1
+F49   take red crystal +5 (4,3)                          HP 2451 A283 D358 G4531 Y0 B2 R1
+F49 at (4,3)                                             HP 2451 A283 D358 G4531 Y0 B2 R1
+F49   take red crystal +5 (4,4)                          HP 2451 A288 D358 G4531 Y0 B2 R1
+F49 at (4,4)                                             HP 2451 A288 D358 G4531 Y0 B2 R1
+F49   take blue crystal +5 (4,8)                         HP 2451 A288 D363 G4531 Y0 B2 R1
+F49 at (4,8)                                             HP 2451 A288 D363 G4531 Y0 B2 R1
+F49   take blue crystal +5 (4,9)                         HP 2451 A288 D368 G4531 Y0 B2 R1
+F49 at (4,9)                                             HP 2451 A288 D368 G4531 Y0 B2 R1
+F49   take blue crystal +5 (4,10)                        HP 2451 A288 D373 G4531 Y0 B2 R1
+F49 at (4,10)                                            HP 2451 A288 D373 G4531 Y0 B2 R1
+F49   take blue potion +1000 (5,5)                       HP 3451 A288 D373 G4531 Y0 B2 R1
+F49 at (5,5)                                             HP 3451 A288 D373 G4531 Y0 B2 R1
+F49   take blue potion +1000 (5,6)                       HP 4451 A288 D373 G4531 Y0 B2 R1
+F49 at (5,6)                                             HP 4451 A288 D373 G4531 Y0 B2 R1
+F49   take blue potion +1000 (5,7)                       HP 5451 A288 D373 G4531 Y0 B2 R1
+F49 at (5,7)                                             HP 5451 A288 D373 G4531 Y0 B2 R1
+F32 == fly, arrive (2,11)                                HP 5451 A288 D373 G4531 Y0 B2 R1
+F32 altar life (-1840g)                                  HP 6851 A288 D373 G2691 Y0 B2 R1
+F43 == fly, arrive (2,1)                                 HP 6851 A288 D373 G2691 Y0 B2 R1
+F43 kill Magician B (7,9) -0 +80g                        HP 6851 A288 D373 G2851 Y0 B2 R1
+F34 == fly, arrive (10,6)                                HP 6851 A288 D373 G2851 Y0 B2 R1
+F35 == fly, arrive (10,6)                                HP 6851 A288 D373 G2851 Y0 B2 R1
+F35 kill Dragon -908 +800g; Snow Crystal, 3 blue potions (+2400), gate (3,6) opens HP 8343 A288 D373 G4451 Y0 B2 R1
+F33 == fly, arrive (2,1)                                 HP 8343 A288 D373 G4451 Y0 B2 R1
+F33 open blue door (11,4)                                HP 8343 A288 D373 G4451 Y0 B1 R1
+F33   take Ykey (10,5)                                   HP 8343 A288 D373 G4451 Y1 B1 R1
+F33 at (10,5)                                            HP 8343 A288 D373 G4451 Y1 B1 R1
+F33 FREE (0 damage, anytime): kill Soldier (9,6) +90g   HP 8343 A288 D373 G4541 Y1 B1 R1
+F33 FREE (0 damage, anytime): kill Slime Man (10,7) +60gHP 8343 A288 D373 G4601 Y1 B1 R1
+F32 == fly, arrive (2,11)                                HP 8343 A288 D373 G4601 Y1 B1 R1
+F32 altar life (-2120g)                                  HP 9843 A288 D373 G2481 Y1 B1 R1
+F13 == fly, arrive (11,10)                               HP 9843 A288 D373 G2481 Y1 B1 R1
+F13 Snow Crystal: the lava cooled and turned to stone    HP 9843 A288 D373 G2481 Y1 B1 R1
+F13 open yellow door (10,6)                              HP 9843 A288 D373 G2481 Y0 B1 R1
+F13   take SWORD +100 (5,6)                              HP 9843 A388 D373 G2481 Y0 B1 R1
+F13 at (5,6)                                             HP 9843 A388 D373 G2481 Y0 B1 R1
+F45 == fly, arrive (1,2)                                 HP 9843 A388 D373 G2481 Y0 B1 R1
+F45 kill Dark Knight (4,3) -57 +120g                     HP 9786 A388 D373 G2721 Y0 B1 R1
+F45   take red crystal +5 (3,2)                          HP 9786 A393 D373 G2721 Y0 B1 R1
+F45   take red crystal +5 (3,1)                          HP 9786 A398 D373 G2721 Y0 B1 R1
+F45 at (3,1)                                             HP 9786 A398 D373 G2721 Y0 B1 R1
+F32 == fly, arrive (2,11)                                HP 9786 A398 D373 G2721 Y0 B1 R1
+F32 altar life (-2420g)                                  HP11386 A398 D373 G 301 Y0 B1 R1
+F25 == fly, arrive (10,1)                                HP11386 A398 D373 G 301 Y0 B1 R1
+F25 open red door (10,6)                                 HP11386 A398 D373 G 301 Y0 B1 R0
+F25 event (9,6)                                          HP11386 A398 D373 G 301 Y0 B1 R0
+F25 kill Great Magic Master (6,6) -9537 +1000g           HP 1849 A398 D373 G2301 Y0 B1 R0
+F25   Great Magic Master defeated: 5 red keys            HP 1849 A398 D373 G2301 Y0 B1 R5
+F12 == fly, arrive (11,2)                                HP 1849 A398 D373 G2301 Y0 B1 R5
+F12 shop keys12                                          HP 1849 A398 D373 G1301 Y1 B1 R5
+F48 == fly, arrive (10,11)                               HP 1849 A398 D373 G1301 Y1 B1 R5
+F48 open yellow door (9,4)                               HP 1849 A398 D373 G1301 Y0 B1 R5
+F48 kill Dark Knight (10,4) -0 +120g                     HP 1849 A398 D373 G1541 Y0 B1 R5
+F48   take blue potion +1000 (11,5)                      HP 2849 A398 D373 G1541 Y0 B1 R5
+F48 at (11,5)                                            HP 2849 A398 D373 G1541 Y0 B1 R5
+F43 == fly, arrive (10,1)                                HP 2849 A398 D373 G1541 Y0 B1 R5
+F43 kill Dark Knight (4,7) -0 +120g                      HP 2849 A398 D373 G1781 Y0 B1 R5
+F43 kill Dark Knight (3,6) -0 +120g                      HP 2849 A398 D373 G2021 Y0 B1 R5
+F43 kill SlimeLord (1,5) -0 +40g                         HP 2849 A398 D373 G2101 Y0 B1 R5
+F43 kill Magician A (4,4) -0 +90g                        HP 2849 A398 D373 G2281 Y0 B1 R5
+F43 kill Dark Knight (9,6) -0 +120g                      HP 2849 A398 D373 G2521 Y0 B1 R5
+F43 kill Vampire Bat (10,10) -0 +50g                     HP 2849 A398 D373 G2621 Y0 B1 R5
+F48 == fly, arrive (10,11)                               HP 2849 A398 D373 G2621 Y0 B1 R5
+F48   take blue crystal +5 (11,3)                        HP 2849 A398 D378 G2621 Y0 B1 R5
+F48 at (11,3)                                            HP 2849 A398 D378 G2621 Y0 B1 R5
+F45 == fly, arrive (1,10)                                HP 2849 A398 D378 G2621 Y0 B1 R5
+F45 kill Magician A (3,7) -0 +90g                        HP 2849 A398 D378 G2801 Y0 B1 R5
+F45 kill Magician B (5,7) -0 +80g                        HP 2849 A398 D378 G2961 Y0 B1 R5
+F46 == fly, arrive (2,11)                                HP 2849 A398 D378 G2961 Y0 B1 R5
+F46 kill Magician A (1,2) -0 +90g                        HP 2849 A398 D378 G3141 Y0 B1 R5
+F47 == fly, arrive (10,11)                               HP 2849 A398 D378 G3141 Y0 B1 R5
+F47   Magician A retreats (2,8) -> (3,8)                 HP 2849 A398 D378 G3141 Y0 B1 R5
+F47   Magician A retreats (3,8) -> (4,8)                 HP 2849 A398 D378 G3141 Y0 B1 R5
+F47   Magician A retreats (4,8) -> (5,8)                 HP 2849 A398 D378 G3141 Y0 B1 R5
+F47   Magician A retreats (5,8) -> (6,8)                 HP 2849 A398 D378 G3141 Y0 B1 R5
+F47 kill Magician A (6,8) -0 +90g                        HP 2849 A398 D378 G3321 Y0 B1 R5
+F47 kill Magician A (4,5) -0 +90g                        HP 2849 A398 D378 G3501 Y0 B1 R5
+F46 == fly, arrive (10,11)                               HP 2849 A398 D378 G3501 Y0 B1 R5
+F46 kill Magician B (9,10) -0 +80g                       HP 2849 A398 D378 G3661 Y0 B1 R5
+F47 == fly, arrive (10,11)                               HP 2849 A398 D378 G3661 Y0 B1 R5
+F47 kill Magician B (5,6) -0 +80g                        HP 2849 A398 D378 G3821 Y0 B1 R5
+F47 kill Vampire Bat (5,3) -0 +50g                       HP 2849 A398 D378 G3921 Y0 B1 R5
+F12 == fly, arrive (11,2)                                HP 2849 A398 D378 G3921 Y0 B1 R5
+F12 shop keys12                                          HP 2849 A398 D378 G2921 Y1 B1 R5
+F41 == fly, arrive (2,6)                                 HP 2849 A398 D378 G2921 Y1 B1 R5
+F41 kill The Magic Sergeant (4,5) -0 +100g               HP 2849 A398 D378 G3121 Y1 B1 R5
+F41 kill The Magic Sergeant (4,7) -0 +100g               HP 2849 A398 D378 G3321 Y1 B1 R5
+F46 == fly, arrive (2,11)                                HP 2849 A398 D378 G3321 Y1 B1 R5
+F46 open yellow door (6,9)                               HP 2849 A398 D378 G3321 Y0 B1 R5
+F46   take red potion +250 (6,7)                         HP 3099 A398 D378 G3321 Y0 B1 R5
+F46 at (6,7)                                             HP 3099 A398 D378 G3321 Y0 B1 R5
+F46 kill Magician A (7,8) -0 +90g                        HP 3099 A398 D378 G3501 Y0 B1 R5
+F12 == fly, arrive (11,2)                                HP 3099 A398 D378 G3501 Y0 B1 R5
+F12 shop keys12                                          HP 3099 A398 D378 G2501 Y1 B1 R5
+F45 == fly, arrive (1,2)                                 HP 3099 A398 D378 G2501 Y1 B1 R5
+F45 open yellow door (10,9)                              HP 3099 A398 D378 G2501 Y0 B1 R5
+F45 kill The Magic Sergeant (9,8) -0 +100g               HP 3099 A398 D378 G2701 Y0 B1 R5
+F45 kill The Magic Sergeant (11,8) -0 +100g              HP 3099 A398 D378 G2901 Y0 B1 R5
+F32 == fly, arrive (2,11)                                HP 3099 A398 D378 G2901 Y0 B1 R5
+F32 altar life (-2740g)                                  HP 4799 A398 D378 G 161 Y0 B1 R5
+F48 == fly, arrive (10,11)                               HP 4799 A398 D378 G 161 Y0 B1 R5
+F48 open blue door (2,5)                                 HP 4799 A398 D378 G 161 Y0 B0 R5
+F48   take red potion +250 (1,7)                         HP 5049 A398 D378 G 161 Y0 B0 R5
+F48   take red potion +250 (1,8)                         HP 5299 A398 D378 G 161 Y0 B0 R5
+F48   take red potion +250 (1,9)                         HP 5549 A398 D378 G 161 Y0 B0 R5
+F48 at (1,9)                                             HP 5549 A398 D378 G 161 Y0 B0 R5
+F26 == fly, arrive (9,2)                                 HP 5549 A398 D378 G 161 Y0 B0 R5
+F26 open red door (10,6)                                 HP 5549 A398 D378 G 161 Y0 B0 R4
+F26 open red door (9,6)                                  HP 5549 A398 D378 G 161 Y0 B0 R3
+F26 open red door (8,6)                                  HP 5549 A398 D378 G 161 Y0 B0 R2
+F26 open red door (7,6)                                  HP 5549 A398 D378 G 161 Y0 B0 R1
+F26 talk to the princess: F26 lava clears, F24 corridor opens HP 5549 A398 D378 G 161 Y0 B0 R1
+F24 == fly, arrive (11,2)                                HP 5549 A398 D378 G 161 Y0 B0 R1
+F24 open red door (8,6)                                  HP 5549 A398 D378 G 161 Y0 B0 R0
+F50 gate of time and space -> F50: bump Zeno to see the ending HP 5549 A398 D378 G 161 Y0 B0 R0

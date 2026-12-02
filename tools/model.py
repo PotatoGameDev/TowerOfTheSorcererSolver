@@ -18,6 +18,10 @@ Extra route commands (on top of sim.py's):
   snow          F13: use the Snow Crystal, all lava turns to floor
   princess      F26 (after its 4 red doors): talk to the princess -> F26 lava clears, F24 corridor opens
   ending        F24 (after its red door (8,6)): walk the corridor to the gate of time and space -> F50, game over
+  event 5,6     F10 boss (9 skeletons) | event 8,6 F20 boss (Vampire) | event 6,6 F30 slimes
+  hidden R,C    touch a hidden square: F12 (1,11) key merchant, F16 (11,11) Magic Elixir, F19 (3,6) Cross
+  elixir        drink the Magic Elixir: +10 x ATK + 5 x DEF (measured once on the first run)
+  shop m6|m7|m15  F6 blue key 50g, F7 five keys 50g, F15 blue key 200g (each once)
 Late-game rules (all verified against before/after save pairs from the 2026-11-30 run):
   Lucky Gold x2 gold. Sacred Shield (F44) = immune to magic and Sergeant halving (IMMUNE=2, verified; IMMUNE=1 = magic only).
   F25 Great Magic Master (4500/560/310) behind red door (10,6) + event (9,6): his death gives 5 red keys.
@@ -43,7 +47,10 @@ OCTO = set(range(0x61, 0x6a))
 SHOPS = {  # name: (floor, merchant square, once)
     'red12': (12, 0, True), 'keys12': (12, 10, False), 'sell28': (28, 3 * 11 + 7, False),
     'm31': (31, 10 * 11 + 0, True), 'm38': (38, 1 * 11 + 4, True), 'm39': (39, 1 * 11 + 8, True),
-    'life45': (45, 2 * 11 + 8, os.environ.get('LIFE45', 'once') == 'once'), 'mattock47': (47, 1 * 11 + 4, True)}
+    'life45': (45, 2 * 11 + 8, os.environ.get('LIFE45', 'once') == 'once'), 'mattock47': (47, 1 * 11 + 4, True),
+    'm6': (6, 3 * 11 + 7, True), 'm7': (7, 0 * 11 + 5, True), 'm15': (15, 10 * 11 + 10, True)}
+# one-time deals are remembered in inventory slots (merchants stay on the map): slot -> shop flag (verified on old saves)
+SHOPSLOT = {30: 'gifts2', 31: 'm6', 32: 'm7', 33: 'red12', 35: 'm15', 37: 'm31', 38: 'm38'}
 IMMUNE = int(os.environ.get('IMMUNE', '2'))
 GATES = {44: ([7 * 11 + 5], [8 * 11 + 4, 8 * 11 + 6]), 32: ([8 * 11 + 1], [9 * 11 + 0, 9 * 11 + 2])}
 # F48 gate (8,8): its keeper is a Magic Sergeant that appears when you touch the event square (1,1)
@@ -56,6 +63,32 @@ MIRROR41, LEFT41 = 1 * 11 + 9, 1 * 11 + 1
 # ---- endgame (all from before/after save pairs of the 2026-11-30 run) ----
 # F49: gate (9,6) <- Magician A (10,5),(10,7); gate (7,6) <- Dark Knights (8,5),(8,7), but it closes again while Zeno lives.
 GATES[49] = ([8 * 11 + 5], [9 * 11 + 4, 9 * 11 + 6])
+
+# ---- floors 1-30 (from the 2026-11-19/20 run's save pairs and the new-game save of 2026-11-30) ----
+# Gates guarded by monsters. F17's pairs are grouped (you have to pass both pairs of a column anyway).
+EARLYGATES = [(8, [3 * 11 + 9], [4 * 11 + 8, 4 * 11 + 10]),        # F8 (4,10) <- Gate-Keeper C (5,9),(5,11)
+              (11, [3 * 11 + 1], [4 * 11 + 0, 4 * 11 + 2]),        # F11 (4,2) <- Superion Priests (5,1),(5,3)
+              # F17: each gate opens when the two guards right below it die (like F8/F11; first-run saves)
+              (17, [6 * 11 + 1], [77, 79]), (17, [3 * 11 + 1], [44, 46]),     # left: (7,2) <- (8,1),(8,3); (4,2) <- (5,1),(5,3)
+              (17, [6 * 11 + 9], [85, 87]), (17, [3 * 11 + 9], [52, 54])]     # right: (7,10) <- (8,9),(8,11); (4,10) <- (5,9),(5,11)
+GATELIST = [(f, g, k) for f, (g, k) in GATES.items()] + EARLYGATES
+# F10 boss: red door (9,6), event (5,6): Skeleton A (4,6) + 2 B + 6 C fought one by one, you strike first (real: 396 HP,
+# 82 gold at A28 D35). Then loot, gates (4,4),(4,8) + walls (6,5),(6,7) open, upstairs appears at (11,6).
+EVENT10 = 4 * 11 + 5
+SKEL10 = [3 * 11 + 5, 3 * 11 + 1, 3 * 11 + 9] + [2 * 11 + c for c in (0, 1, 2, 8, 9, 10)]
+LOOT10 = {**{2 * 11 + c: 0x22 for c in (0, 1, 2)}, **{2 * 11 + c: 0x23 for c in (8, 9, 10)},
+          **{3 * 11 + c: 0x21 for c in (0, 1, 2)}, **{3 * 11 + c: 0x1d for c in (8, 9, 10)}}
+# F20 boss: red door (9,6), event (8,6): the 8 Big Bats vanish (no gold), a Vampire fights you (normal fight, the Cross
+# doubles ATK; real: 615 HP, 144 gold at A74 D76). Loot, gate (3,6) opens, upstairs appears at (1,6).
+EVENT20 = 7 * 11 + 5
+LOOT20 = {**{3 * 11 + c: 0x1d for c in (4, 5, 6)}, **{r * 11 + 3: 0x22 for r in (4, 5, 6)},
+          **{r * 11 + 7: 0x23 for r in (4, 5, 6)}, **{7 * 11 + c: 0x21 for c in (4, 5, 6)}}
+# F30 event (6,6): the 6 slimes of row 5 attack (normal fights), then the upstairs appears at (1,6).
+EVENT30 = 5 * 11 + 5
+# Hidden squares (0a) reveal something when touched: F12 (1,11) key merchant, F16 (11,11) old man -> Magic Elixir,
+# F19 (3,6) the Cross. Magic Elixir: +10 x ATK + 5 x DEF. Measured once (first run 1120-0140 -> 0145: F11 Big Bat (free),
+# F16 Slime Man -396, Elixir at A68 D74: HP 844 -> 1498, i.e. +1050 = 10*68 + 5*74). One data point: re-check when used.
+ELIXIR_A = float(os.environ.get('ELIXIR_A', '10')); ELIXIR_D = float(os.environ.get('ELIXIR_D', '5'))
 GATE49B, DK49, EVENT49 = 6 * 11 + 5, (7 * 11 + 4, 7 * 11 + 6), 5 * 11 + 5
 # Stepping on (6,6) summons Zeno (tile 0x5b) at (3,6) with 8 clones (Magic Sergeants, 230/450/100) around him.
 # He cannot be hurt until the 4 orthogonal clones are dead (dice-5 seal); then he has 1/10 stats (800/500/100) and pays
@@ -78,9 +111,10 @@ PRINCESS26, F24GATE = 5 * 11 + 5, 0 * 11 + 5
 def rc(t): return (int(t.split(',')[0]) - 1) * 11 + int(t.split(',')[1]) - 1
 
 class G(sim.G):
-    def __init__(s, path, used_shops=('m6', 'm7', 'm15')):
+    def __init__(s, path, used_shops=()):
         super().__init__(path)
-        s.flags = set(used_shops); s.mattock = 0
+        s.flags = set(used_shops) | {nm for k, nm in SHOPSLOT.items() if s.inv[k]}; s.mattock = 0
+        s.elixir = s.inv[9]
         s.gmul = 1; s.immune = 0; s.ball = 0; s.smattock = 0; s.wingup = 0; s.wingdown = 0
         # infer events that already happened in this save
         if 0x4b not in s.maps[2]: s.flags.add('prison')
@@ -102,6 +136,7 @@ class G(sim.G):
         if s.maps[25][GMM25] != 0x91: s.flags.add('gmm')
         if s.maps[24][1 * 11 + 5] == 6: s.flags.add('princess')
         if s.f == 50: s.flags.add('ending')
+        if s.f == 29 and s.maps[29][3 * 11 + 5] == 0x15: s.trap(1 * 11 + 5)
     def clone(s):
         n = super().clone(); n.flags = set(s.flags); return n
     def arrive(s, f, code):
@@ -109,6 +144,10 @@ class G(sim.G):
         # After the princess event the F24 corridor walls split the floor; the player reached the red door (8,6),
         # so the game must put you on the bottom-row side of the stairs (11,2) (exact landing square not recorded).
         if f == 24 and 'princess' in s.flags and s.m()[10 * 11 + 1] == 6: s.p = 10 * 11 + 1
+        # F29 thief digs (3,6) for you (the floor has no monsters, so when exactly does not matter); F15 thief: landing on (1,7)
+        m = s.m()
+        if f == 29 and m[3 * 11 + 5] == 0x15: s.trap(1 * 11 + 5)
+        if f == 15: s.trap(s.p)
     def fight(s, p):
         """Zeno on F49 is special: sealed (unhittable) until the 4 orthogonal clones die, then 1/10 stats."""
         m = s.m()
@@ -129,9 +168,19 @@ class G(sim.G):
         s.log(f'kill Zeno (sealed, 1/10 stats) -{dmg} +{g}g; loot appears, gate (7,6) opens')
     def fcost(s, name, first=False):
         mh, ma, md, g = M[name]
-        a = s.a * (2 if name in ('Zombie', 'Zombie Knight', 'Vampire') else 1)
+        a = s.a * (2 if s.cross and name in ('Zombie', 'Zombie Knight', 'Vampire') else 1)
         if a <= md: return None
         return (-(-mh // (a - md)) - (0 if first else 1)) * max(0, ma - s.d), g * s.gmul
+    def forced(s, names, what):
+        '''a row of scripted fights (you strike first): pay them all or die'''
+        tot = 0
+        for nm in names:
+            c = s.fcost(nm)
+            if c is None: raise Dead(f'{what}: cannot hurt {nm}')
+            tot += c[0]; s.g += c[1]
+        s.hp -= tot
+        if s.hp <= 0: raise Dead(f'{what} kills ({tot})')
+        return tot
     def pick(s, q):
         x = s.m()[q]
         if x == 0x29:
@@ -145,20 +194,39 @@ class G(sim.G):
         super().pick(q)
     def trap(s, q):
         super().trap(q)
+        m = s.m()
+        # thieves dig through a wall when you come next to it
+        # F15: he digs (1,8) when you come next to him (first run: from the right, (1,10)); also from the left (1,7)
+        if s.f == 15 and q in (0 * 11 + 6, 0 * 11 + 9, 1 * 11 + 8) and m[0 * 11 + 8] == 0x15:
+            m[0 * 11 + 7] = 6; m[0 * 11 + 8] = 6; s.log('  F15 thief opens the wall (1,8) and leaves')
+        if s.f == 29 and m[3 * 11 + 5] == 0x15:
+            m[2 * 11 + 5] = 6; m[3 * 11 + 5] = 6; m[1 * 11 + 6] = 0x15; s.log('  F29 thief digs through (3,6)')
     def after(s):
         """automatic consequences after any action"""
         m2 = s.maps[2]
+        # the F29 thief (after digging, at (2,7)) waits at F2 (11,11) once you have reached F32 (both runs: first F32 save)
+        if s.top >= 32 and s.maps[29][1 * 11 + 6] == 0x15 and 'prison' not in s.flags:
+            s.maps[29][1 * 11 + 6] = 6; m2[10 * 11 + 10] = 0x15
         if 'prison' not in s.flags and 0x4b not in m2:
             s.flags.add('prison')
             for p in range(121):
                 if m2[p] in (4, 5): m2[p] = 6
             s.maps[35] = bytearray(F35T); s.log('  F2 prison opens -> thief digs the F35 tunnel')
+        # first run: still at F2 (11,11) right after the prison opened (1130-0111, tunnel already there), gone by F36
+        if 'prison' in s.flags and s.top >= 36 and m2[10 * 11 + 10] == 0x15: m2[10 * 11 + 10] = 6
+        if s.f == 15 and s.maps[15][0 * 11 + 8] == 0x15:     # thief's neighbour reachable for free -> you walk there
+            pt = s.path({0 * 11 + 9, 1 * 11 + 8})
+            if pt is not None and sum(s.stepcost(q, s.hp) for q in pt) == 0: s.trap(0 * 11 + 9)
+        m14 = s.maps[14]   # F14 top-left pocket: the 3 Zombie Knights die -> wall (3,1) opens and you get a red key
+        if m14[2 * 11 + 0] == 8 and all(m14[q] not in MON for q in (0, 2, 12)) and m14[3 * 11 + 1] != 2:
+            m14[2 * 11 + 0] = 6; s.r += 1; s.log('  F14 pocket cleared: wall (3,1) opens, red key')
         m39 = s.maps[39]
         if 'staff' not in s.flags and m39[1 * 11 + 3] == 6 and m39[3 * 11 + 5] == 6:
             s.flags.add('staff'); s.staff += 3; s.log('  F39 riddle solved -> Warp Staff (3 uses)')
+            if m39[3 * 11 + 3] == 1: m39[3 * 11 + 3] = 6   # the door (4,4) opens by itself (seen in the 2nd run)
         if s.f == 42 and s.maps[42][7 * 11 + 5] == 0x85:   # cutscene: Zeno kills the Golden Knight (no gold)
             s.maps[42][7 * 11 + 5] = 6; s.log('  F42 Zeno kills the Golden Knight')
-        for f, (gates, guards) in GATES.items():
+        for f, gates, guards in GATELIST:
             m = s.maps[f]
             if all(m[q] not in MON for q in guards) and any(m[q] == 4 for q in gates):
                 for q in gates: m[q] = 6
@@ -198,18 +266,47 @@ class G(sim.G):
                     for r in RING49: m[r] = sim.SERG
                     m[ZENO49] = ZENO; m[GATE49B] = 4; s.flags.add('zeno49')
                     s.log('F49 event (6,6): Zeno appears at (3,6) with 8 clones; gate (7,6) closes'); s.after(); continue
-                if s.f == 33 and q == 4 * 11 + 9:      # sword trap: 2 Ghost Soldiers + 2 Soldiers forced
+                if s.f == 10 and q == EVENT10:
+                    tot = s.forced(['Skeleton A'] + ['Skeleton B'] * 2 + ['Skeleton C'] * 6, 'F10 skeletons')
+                    for p2 in SKEL10: m[p2] = 6
+                    for p2, it in LOOT10.items(): m[p2] = it
+                    for p2 in (3 * 11 + 3, 3 * 11 + 7, 5 * 11 + 4, 5 * 11 + 6, 8 * 11 + 5): m[p2] = 6
+                    m[10 * 11 + 5] = 0x0b; s.log(f'F10 boss: 9 skeletons -{tot}; loot, gates open, upstairs (11,6)')
+                elif s.f == 20 and q == EVENT20:
+                    tot = s.forced(['Vampire'], 'F20 Vampire')
+                    for r in (4, 5, 6):
+                        for c in (4, 5, 6): m[r * 11 + c] = 6
+                    for p2, it in LOOT20.items(): m[p2] = it
+                    m[2 * 11 + 5] = 6; m[0 * 11 + 5] = 0x0b; s.p = 5 * 11 + 5
+                    s.log(f'F20 boss: Vampire -{tot}; loot, gate (3,6) opens, upstairs (1,6)')
+                elif s.f == 30 and q == EVENT30:
+                    ps = [4 * 11 + c for c in (2, 3, 4, 6, 7, 8) if m[4 * 11 + c] in MON]
+                    tot = s.forced([MON[m[p2]] for p2 in ps], 'F30 slimes')
+                    for p2 in ps: m[p2] = 6
+                    m[0 * 11 + 5] = 0x0b; s.log(f'F30 event: {len(ps)} slimes -{tot}; upstairs (1,6)')
+                elif s.f == 33 and q == 4 * 11 + 9:      # sword trap: 2 Ghost Soldiers + 2 Soldiers forced
                     tot = 0
                     for p2 in (4 * 11 + 8, 4 * 11 + 10, 6 * 11 + 8, 6 * 11 + 10):
                         c = s.fcost(MON[m[p2]])
                         if c is None: raise Dead('cannot hurt trap monster')
                         tot += c[0]; s.g += c[1]; m[p2] = 6
-                    s.hp -= tot; m[9 * 11 + 8] = 8
+                    s.hp -= tot; m[9 * 11 + 7] = 8; m[9 * 11 + 8] = 6   # real save: (10,8) walls up, event (10,9) clears
                     s.log(f'F33 sword trap: 2 Ghost Soldiers + 2 Soldiers -{tot}')
                     if s.hp <= 0: raise Dead('sword trap kills')
                 elif s.f == 38 and q == 5 * 11 + 1:    # shield pocket closes
                     m[4 * 11 + 1] = 8; m[4 * 11 + 0] = 8; s.log('F38 shield trap: walls close (5,1),(5,2)')
                 else: s.log(f'event {pos(q)}')
+            elif cmd == 'hidden':
+                q = rc(w[1]); m = s.m()
+                if m[q] != 0x0a: raise Dead(f'no hidden square at {pos(q)}')
+                s.walk(s.adj_of(q), f'hidden {pos(q)}')
+                if s.f == 19: m[q] = 6; s.cross = True; s.items.append('Cross'); s.log('hidden (3,6): the Cross')
+                elif s.f == 16: m[q] = 0x19; s.elixir += 1; s.log('hidden (11,11): old man gives the Magic Elixir')
+                else: m[q] = 0x13; s.log(f'hidden {pos(q)}: a merchant appears')
+            elif cmd == 'elixir':
+                if s.elixir <= 0: raise Dead('no Magic Elixir')
+                s.elixir -= 1; gain = int(ELIXIR_A * s.a + ELIXIR_D * s.d); s.hp += gain
+                s.log(f'Magic Elixir +{gain} ({ELIXIR_A:g} x ATK + {ELIXIR_D:g} x DEF, measured once)')
             elif cmd == 'lucky':
                 if s.wingdown <= 0 or s.gmul > 1: raise Dead('lucky not possible')
                 super().run(['fly 1'])
@@ -297,7 +394,9 @@ class G(sim.G):
             elif cmd == 'talk2':
                 if s.f != 2 or 'prison' not in s.flags or 'gifts2' in s.flags: raise Dead('talk2 not possible')
                 s.walk(s.adj_of(3 * 11 + 10), 'merchant F2'); s.walk(s.adj_of(6 * 11 + 10), 'old man F2')
-                s.flags.add('gifts2'); s.g += 1000; s.a += 4; s.d += 2; s.log('F2 merchant +1000g, old man +4 ATK +2 DEF')
+                da, dd = s.a * 3 // 100, s.d * 3 // 100     # "+3%" (real: A138 D88 -> +4 +2, A146 D88 -> +4 +2)
+                s.flags.add('gifts2'); s.g += 1000; s.a += da; s.d += dd
+                s.log(f'F2 merchant +1000g, old man +{da} ATK +{dd} DEF')
             elif cmd == 'shop':
                 nm = w[1]; f, p, once = SHOPS[nm]
                 if s.f != f: raise Dead(f'shop {nm} is on F{f}')
@@ -309,6 +408,13 @@ class G(sim.G):
                 elif nm == 'keys12':
                     if s.g < 1000: raise Dead('gold')
                     s.g -= 1000; s.y += 1
+                elif nm in ('m6', 'm15'):
+                    pr = 50 if nm == 'm6' else 200
+                    if s.g < pr: raise Dead('gold')
+                    s.g -= pr; s.b += 1
+                elif nm == 'm7':
+                    if s.g < 50: raise Dead('gold')
+                    s.g -= 50; s.y += 5
                 elif nm == 'sell28':
                     if s.y <= 0: raise Dead('no key to sell')
                     s.y -= 1; s.g += 100
@@ -355,6 +461,8 @@ class G(sim.G):
                 for c in (6, 7, 8): m[3 * 11 + c] = 0x1d
                 m[7 * 11 + 5] = 6; m[5 * 11 + 5] = 6; m[0 * 11 + 5] = 0x0b    # upstairs to F41 appears at (1,6)
                 s.flags.add('boss40'); s.log(f'F40 boss ambush (monsters first) -{tot}')
+            elif cmd == 'latefree':   # route marker: from here on free kills wait for Lucky Gold (1) or are taken at once (0)
+                s.latefree = w[1] == '1'
             elif cmd in ('up', 'fly'):
                 before = s.top
                 super().run([ln])

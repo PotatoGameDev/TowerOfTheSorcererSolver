@@ -13,7 +13,7 @@ import model, sim
 from sim import Dead, pos, MON, M
 
 W = dict(threat=0.3, hp=1.0, a=60, d=40, y=180, b=450, r=900, g=0.4, staff=500, mattock=1200, mk=900, top=700, wing=500,
-         AMB=1.0, access=2000, prep=400, tollA=400, tollB=200, tollS=0.15, ball=1500, smattock=3000, lucky=1500, immune=2500, wingdown=800, clear41=300, shopg=0, gate48=600)
+         cross=2500, elixir=1500, AMB=1.0, access=2000, prep=400, tollA=400, tollB=200, tollS=0.15, ball=1500, smattock=3000, lucky=1500, immune=2500, wingdown=800, clear41=300, shopg=0, gate48=600)
 for kv in os.environ.get('W', '').split(','):
     if '=' in kv: k, v = kv.split('='); W[k] = float(v)
 DOORW = {1: W['y'] * 0.9, 2: W['b'] * 0.9, 3: W['r'] * 0.9}
@@ -27,7 +27,22 @@ def item_value(x, f):
             0x29: W['mattock'], 0x30: W['mk'], 0x2c: W['wing'], 0x2a: W['ball'], 0x3c: W['d'] * 100 + W['immune'],
             **{k: W['a'] * v for k, v in sim.SWORD.items()}, **{k: W['d'] * v for k, v in sim.SHIELD.items()}}.get(x)
 
-EVENTS = {(33, 4 * 11 + 9), (15, 7 * 11 + 5)}   # F38 shield trap only via specials (needs an exit)
+EVENTS = {(33, 4 * 11 + 9), (15, 7 * 11 + 5), (10, model.EVENT10), (20, model.EVENT20), (30, model.EVENT30)}
+HIDDEN = {(19, 2 * 11 + 5): 'cross', (16, 10 * 11 + 10): 'elixir'}   # F12 (1,11) key merchant: the shop works without it
+
+def boss_value(g, f):
+    '''value of triggering an early boss event: its loot + the way up - the forced fights (None if it kills)'''
+    if f == 10: names, loot = ['Skeleton A'] + ['Skeleton B'] * 2 + ['Skeleton C'] * 6, model.LOOT10
+    elif f == 20: names, loot = ['Vampire'], model.LOOT20
+    else:
+        m = g.maps[30]; names, loot = [MON[m[4 * 11 + c]] for c in (2, 3, 4, 6, 7, 8) if m[4 * 11 + c] in MON], {}
+    cost = gold = 0
+    for nm in names:
+        c = g.fcost(nm)
+        if c is None: return None
+        cost += c[0]; gold += c[1]
+    if cost >= g.hp: return None
+    return sum(item_value(x, f) or 0 for x in loot.values()) + W['top'] + W['g'] * gold - cost   # F38 shield trap only via specials (needs an exit)
 
 def arrival(g, f):
     m = g.maps[f]; code = 0x0c if f > g.f else 0x0b
@@ -39,6 +54,12 @@ def arrival(g, f):
     return cand[0] if cand else None
 
 SHOPAT = {(f, p): nm for nm, (f, p, once) in model.SHOPS.items()}
+# ALTARSEQ="7:atk,atk,life" = the altar choices to use from use number 8 on (e.g. to imitate a real run); later uses are free
+_aq = os.environ.get('ALTARSEQ', '')
+ALTAR0, ALTARSEQ = (int(_aq.split(':')[0]), _aq.split(':')[1].split(',')) if _aq else (0, [])
+def altar_kinds(g):
+    i = g.altar - ALTAR0
+    return (ALTARSEQ[i],) if 0 <= i < len(ALTARSEQ) else ('life', 'atk', 'def')
 
 def deals(g, f, q):
     """merchant / altar at (f, q) -> list of (value, command)"""
@@ -48,15 +69,15 @@ def deals(g, f, q):
         G = W['g']
         v = {'life45': (1000, 2000 * W['hp']), 'm39': (2000, 3 * W['b']), 'mattock47': (4000, W['smattock']),
              'keys12': (1000, W['y']), 'red12': (800, W['r']), 'm31': (1000, 4 * W['y'] + W['b']), 'm38': (200, 3 * W['y']),
-             'sell28': (-100, -W['y'])}.get(nm)
+             'sell28': (-100, -W['y']), 'm6': (50, W['b']), 'm7': (50, 5 * W['y']), 'm15': (200, W['b'])}.get(nm)
         if v and g.g >= v[0] and not (nm == 'sell28' and g.y <= 0): out.append((v[1] - G * v[0], f'shop {nm}'))
         elif v and nm in PREP: out.append((W['prep'], None))   # open the way now, buy later
-    if x in sim.ALTAR and f in (32, 46):
+    if x in sim.ALTAR and f in (4, 12, 32, 46):
         pr = 20 + 10 * g.altar * (g.altar + 1)
         if g.g >= pr:
-            big = f >= 41
-            for k, v in (('life', 100 * (g.altar + 1) * W['hp']), ('atk', (10 if big else 8) * W['a']), ('def', (20 if big else 16) * W['d'])):
-                out.append((v - W['g'] * pr + 150, f'altar {k}'))
+            ka = 2 if f <= 10 else 4 if f <= 20 else 8 if f <= 40 else 10
+            for k, v in (('life', 100 * (g.altar + 1) * W['hp']), ('atk', ka * W['a']), ('def', 2 * ka * W['d'])):
+                if k in altar_kinds(g): out.append((v - W['g'] * pr + 150, f'altar {k}'))
     return out
 
 def chains(g, f, K=int(os.environ.get('K', '8'))):
@@ -71,6 +92,10 @@ def chains(g, f, K=int(os.environ.get('K', '8'))):
         if c > dist.get(p, 1e18) or p in term: continue
         for q in g.nb(p):
             x = m[q]
+            if x == 0x0a and (f, q) in HIDDEN:
+                if c < dist.get(q, 1e18):
+                    dist[q] = c; prev[q] = p; term[q] = [(W[HIDDEN[(f, q)]], f'hidden {q // 11 + 1},{q % 11 + 1}')]
+                continue
             if x in (0x13, 0x0f, 0x10, 0x11):
                 d = deals(g, f, q)
                 if d and c < dist.get(q, 1e18): dist[q] = c; prev[q] = p; term[q] = d
@@ -111,6 +136,9 @@ def chains(g, f, K=int(os.environ.get('K', '8'))):
                 else: out.append((v - c, base + [cmd]))
             continue
         if x == 0x0b and f == g.top: v = W['top'] * (2 if f == 43 else 1)
+        elif x == 7 and f in (10, 20, 30) and q in (model.EVENT10, model.EVENT20, model.EVENT30):
+            v = boss_value(g, f)
+            if v is None: continue
         elif x in MON and q != start:
             if x == sim.SERG and f == 48 and q == model.EVENT48: v = W['gate48']   # the F48 gate keeper
             elif f == 41 and 'wingdown' not in g.flags and q in (model.LEFT41, model.MIRROR41): v = W['wingdown']
@@ -135,7 +163,8 @@ def chains(g, f, K=int(os.environ.get('K', '8'))):
             elif y == 7: cmds.append(f'event {p // 11 + 1},{p % 11 + 1}')
             elif y in model.OCTO:
                 if 'octo' not in cmds: cmds.append('octo')
-        cmds.append('up' if x == 0x0b else f'kill {q // 11 + 1},{q % 11 + 1}' if x in MON else f'go {q // 11 + 1},{q % 11 + 1}')
+        cmds.append('up' if x == 0x0b else f'kill {q // 11 + 1},{q % 11 + 1}' if x in MON
+                    else f'event {q // 11 + 1},{q % 11 + 1}' if x == 7 else f'go {q // 11 + 1},{q % 11 + 1}')
         out.append((v - c, cmds))
     g.f = old
     out.sort(key=lambda t: -t[0])
@@ -153,11 +182,11 @@ def specials(g):
         L.append(f'fly {f};shop {nm}')
     pr = 20 + 10 * g.altar * (g.altar + 1)
     if g.g >= pr:
-        for f in (32, 46):
+        for f in (4, 12, 32, 46):
             if vis(f):
-                for k in ('life', 'atk', 'def'): L.append(f'fly {f};altar {k}')
+                for k in altar_kinds(g): L.append(f'fly {f};altar {k}')
     if g.mattock > 0 and vis(37): L.append('fly 37;mattock 10,4')
-    for gf, (gates, guards) in model.GATES.items():   # gate guards: loot behind the gate is invisible to chains
+    for gf, gates, guards in model.GATELIST:   # gate guards: loot behind the gate is invisible to chains
         if vis(gf) and gf != 44 and any(g.maps[gf][q] in MON for q in guards):
             L.append(';'.join([f'fly {gf}'] + [f'kill {q // 11 + 1},{q % 11 + 1}' for q in guards if g.maps[gf][q] in MON]))
     if vis(15) and any(x in model.OCTO for x in g.maps[15]):
@@ -205,6 +234,7 @@ def specials(g):
         pre = (['open 4,2'] if m48[3 * 11 + 1] == 2 else []) + (['kill 3,2'] if m48[2 * 11 + 1] in MON else [])
         L.append(';'.join(['fly 48'] + pre + ['event 1,1', 'kill 1,1']))
     if g.wingdown > 0 and g.gmul == 1: L.append('lucky')
+    if g.elixir > 0: L.append('elixir')
     if g.wingup > 0 and vis(43): L.append('fly 43;wingup')
     if g.f == 44 and g.ball > 0 and g.maps[44][8 * 11 + 4] in MON: L.append('ball 9,6')
     if g.smattock > 0 and 8 in g.maps[37]: L.append('fly 37;smattock')
@@ -262,7 +292,9 @@ def closure(g):
         for f in range(1, min(g.top, 40) + 1):
             g.f = f; m = g.m()
             seen = set(); st = []
-            for s0 in [p for p in range(121) if m[p] in (0x0b, 0x0c)]:
+            # the top floor's upstairs is no entry point (you can only arrive there from above)
+            ent = (0x0b, 0x0c) if f < g.top else (0x0c,)
+            for s0 in [p for p in range(121) if m[p] in ent]:
                 for q in g.nb(s0):
                     if q not in seen: seen.add(q); st.append(q)
             while st:
@@ -273,7 +305,8 @@ def closure(g):
                 elif x in MON:
                     cc = g.fcost(MON[x])
                     if cc is None or cc[0] > 0: continue
-                    if os.environ.get('LATEFREE', '1') == '1' and g.gmul == 1 and g.maps[0][5 * 11 + 5] == 0x32: continue   # wait for Lucky Gold
+                    lf = getattr(g, 'latefree', None)   # a 'latefree 0/1' route command overrides env LATEFREE
+                    if (os.environ.get('LATEFREE', '1') == '1' if lf is None else lf) and g.gmul == 1 and g.maps[0][5 * 11 + 5] == 0x32: continue   # wait for Lucky Gold
                     g.g += cc[1]; m[p] = 6; changed = True
                     g.out.append(f'F{f:<2d} FREE (0 damage, anytime): kill {MON[x]} {sim.pos(p)} +{cc[1]}g'.ljust(56) + g.st())
                 else: continue
@@ -329,17 +362,18 @@ def val0(g):
     return (pot - W['shopg'] * ('mattock47' not in g.flags) * 0 +-W['threat'] * threat(g.a, g.d) + g.hp * W['hp'] + W['a'] * g.a + W['d'] * g.d + W['y'] * g.y + W['b'] * g.b + W['r'] * g.r + W['g'] * g.g
             + W['staff'] * g.staff + W['mattock'] * g.mattock + W['mk'] * g.magickey + W['top'] * g.top
             + W['wing'] * g.wingup + W['ball'] * g.ball + W['smattock'] * g.smattock + W['lucky'] * (g.gmul - 1)
-            + W['immune'] * (g.immune > 0) + W['wingdown'] * g.wingdown)
+            + W['immune'] * (g.immune > 0) + W['wingdown'] * g.wingdown + W['cross'] * g.cross + W['elixir'] * g.elixir)
 
 def key(g):
     return (hash(b''.join(bytes(x) for x in g.maps[1:50])), g.hp, g.a, g.d, g.g, g.y, g.b, g.r, g.staff, g.f, g.p, g.top, g.mattock, g.magickey)
 
 def skey(g):
     """structural key: what has been taken/opened + items + flags (resources compared by dominance)"""
-    return (hash(b''.join(bytes(x) for x in g.maps[1:50])), g.f, g.top, frozenset(g.flags), g.gmul, g.immune)
+    return (hash(b''.join(bytes(x) for x in g.maps[1:50])), g.f, g.top, frozenset(g.flags), g.gmul, g.immune, g.cross)
 
 def rvec(g):
-    return (g.hp, g.a, g.d, g.g, g.y, g.b, g.r, g.staff, g.mattock, g.magickey, g.ball, g.smattock, g.wingup, g.wingdown, -g.altar)
+    return (g.hp, g.a, g.d, g.g, g.y, g.b, g.r, g.staff, g.mattock, g.magickey, g.ball, g.smattock, g.wingup, g.wingdown, -g.altar,
+            g.cross, g.elixir)
 
 def dominated(v, others):
     return any(all(x >= y for x, y in zip(o, v)) for o in others)
@@ -373,7 +407,8 @@ def main():
     BEAM = int(sys.argv[2]) if len(sys.argv) > 2 else 60
     DEPTH = int(sys.argv[3]) if len(sys.argv) > 3 else 400
     closure(start)
-    for f in range(31, 49):
+    lo, hi = (int(x) for x in os.environ.get('THREATF', '31-48').split('-'))   # floors whose monsters drive ATK/DEF value
+    for f in range(lo, hi + 1):
         for x in start.maps[f]:
             if x in MON and MON[x] not in ('Dark Knight', 'Gate-Keeper A', 'Dragon', 'The Magic Sergeant, Zeno', 'Great Magic Master'):
                 THREAT.append(M[MON[x]][:3])
@@ -394,7 +429,7 @@ def main():
         pool.sort(key=val, reverse=True)
         per = {}; beam = []
         for n in pool:
-            bk = (n.top, n.a // 10, n.d // 10, n.y // 3, n.b, n.r, n.staff, n.hp // 1000, n.gmul, n.immune, n.ball, n.smattock, n.wingup, n.g // 1000)
+            bk = (n.top, n.a // (10 if n.top > 20 else 3), n.d // 10, n.y // 3, n.b, n.r, n.staff, n.hp // 1000, n.gmul, n.immune, n.ball, n.smattock, n.wingup, n.g // 1000)
             if per.get(bk, 0) < 3:
                 per[bk] = per.get(bk, 0) + 1; beam.append(n)
                 if len(beam) >= BEAM: break

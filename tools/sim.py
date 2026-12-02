@@ -47,6 +47,7 @@ class G:
         s.p = v[7] * 11 + v[6]
         s.y, s.r, s.b, s.altar = v[8], v[9], v[10], v[11]
         s.staff = 0; s.items = []; s.out = []; s.magickey = 0; s.top = v[5]
+        s.inv = v[12:60]; s.cross = v[12 + 8] > 0     # inventory slot 8 = Cross (doubles ATK vs Zombies/Vampires)
     def clone(s):
         n = type(s).__new__(type(s)); n.__dict__.update(s.__dict__)
         n.maps = [bytearray(x) for x in s.maps]; n.items = list(s.items); n.out = []
@@ -120,6 +121,7 @@ class G:
             s.items.append(SPECIAL[x]); e = SPECIAL[x]
             if x == 0x30: s.magickey += 1
             if x == 0x2b: s.staff += 3
+            if x == 0x27: s.cross = True
         if e: m[q] = 6; s.log(f'  take {e} {pos(q)}')
     def trap(s, q):
         m = s.m()
@@ -157,7 +159,7 @@ class G:
             finally: s.noretreat = 0
         s.walk(s.adj_targets(p) | ({s.p} if p in set(s.nb(s.p)) else set()), f'monster {pos(p)}')
         mh, ma, md, g = M[MON[x]]
-        a = s.a * (2 if MON[x] in ('Zombie', 'Zombie Knight', 'Vampire') else 1)
+        a = s.a * (2 if s.cross and MON[x] in ('Zombie', 'Zombie Knight', 'Vampire') else 1)
         if a <= md: raise Dead(f'cannot hurt {MON[x]} {pos(p)}')
         dmg = (-(-mh // (a - md)) - 1) * max(0, ma - s.d)
         if dmg >= s.hp: raise Dead(f'{MON[x]} {pos(p)} costs {dmg} >= HP {s.hp}')
@@ -214,11 +216,12 @@ class G:
             elif cmd == 'altar':
                 pr = 20 + 10 * s.altar * (s.altar + 1)
                 if s.g < pr: raise Dead(f'altar costs {pr}, have {s.g}')
-                big = s.f >= 41
+                # F4 altar +2/+4, F12 +4/+8, F32 +8/+16, F46 +10/+20 (life is +100 x uses on every altar)
+                ka = 2 if s.f <= 10 else 4 if s.f <= 20 else 8 if s.f <= 40 else 10
                 s.g -= pr; s.altar += 1
                 if w[1] == 'life': s.hp += 100 * s.altar
-                elif w[1] == 'atk': s.a += 10 if big else 8
-                else: s.d += 20 if big else 16
+                elif w[1] == 'atk': s.a += ka
+                else: s.d += 2 * ka
                 s.log(f'altar {w[1]} (-{pr}g)')
             elif cmd == 'buy12':
                 n = int(w[1])
