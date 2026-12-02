@@ -27,7 +27,8 @@ SERG = 0x5d
 FREE = {0x06, 0x09}
 SWORD = {0x33: 10, 0x34: 20, 0x35: 40, 0x36: 50, 0x37: 100}
 SHIELD = {0x38: 10, 0x39: 20, 0x3a: 40, 0x3b: 50, 0x3c: 100}
-SPECIAL = {0x24: 'Orb of Flying', 0x25: 'Orb of Wisdom', 0x26: 'Orb of the Hero', 0x27: 'Cross', 0x28: 'Magic Elixir',
+SPECIAL = {0x24: 'Orb of the Hero', 0x25: 'Orb of Wisdom', 0x26: 'Orb of Flying',   # 0x26 = Flying (readme: F1 behind Skeleton B)
+           0x27: 'Cross', 0x28: 'Magic Elixir',
            0x29: 'Magic Mattock', 0x2a: 'Destructible Ball', 0x2b: 'Warp Staff', 0x2c: 'Wing to fly up',
            0x2d: 'Wing to fly down', 0x2e: 'Dragon Slayer', 0x2f: 'Snow Crystal', 0x30: 'Magic Key',
            0x31: 'Super Magic Mattock', 0x32: 'Lucky Gold'}

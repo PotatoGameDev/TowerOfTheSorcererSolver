@@ -1,0 +1,471 @@
+SECOND RUN, full route from the F3 new-game save (2157_save0) to the ending
+-
+kill 10,8
+open 11,9
+up
+open 7,10
+kill 7,3
+kill 7,1
+open 8,1
+up
+kill 8,6
+kill 6,7
+kill 2,11
+open 1,10
+kill 2,8
+kill 2,9
+kill 7,11
+open 9,8
+kill 4,6
+fly 1 ; open 6,6
+kill 6,7
+kill 6,8
+kill 6,9
+open 5,9
+fly 4 ; open 5,4
+open 8,4
+open 8,8
+kill 5,6
+open 4,6
+altar def
+kill 9,8
+kill 9,4
+kill 10,3
+kill 11,4
+fly 3 ; kill 5,3
+open 4,1
+open 6,1
+kill 3,1
+kill 7,1
+fly 4
+kill 11,8
+fly 1
+open 9,10
+kill 10,10
+fly 4 ; altar def
+fly 5 ; open 1,5
+kill 3,3
+open 3,2
+up
+kill 6,4
+open 4,5
+open 8,7
+open 8,8
+open 8,10
+kill 11,5
+open 10,1
+kill 9,2
+up
+open 7,11
+kill 7,9
+kill 5,9
+open 7,5
+kill 9,5
+kill 6,4
+open 5,3
+kill 3,3
+kill 6,2
+open 5,1
+up
+open 1,3
+open 1,4
+open 3,6
+up
+open 1,8
+open 4,9
+open 4,8
+open 5,4
+kill 5,3
+fly 4 ; altar atk
+open 4,2
+kill 5,9
+open 4,10
+kill 3,10
+fly 1 ; open 3,4
+kill 4,2
+open 5,2
+kill 7,2
+open 8,2
+fly 5 ; open 4,4
+kill 7,2
+fly 8 ; kill 7,7
+open 7,10
+open 9,11
+kill 8,6
+kill 8,4
+open 9,1
+kill 11,2
+open 11,3
+kill 10,11
+kill 11,10
+open 11,9
+kill 5,9
+kill 5,11
+fly 9 ; kill 10,7
+open 11,6
+open 11,3
+up
+open 9,1
+open 9,3
+open 9,6
+event 5,6
+up
+open 9,5
+kill 9,10
+kill 9,4
+fly 7 ; open 7,7
+fly 11 ; up ; kill 11,8
+altar def
+open 10,3
+kill 9,9
+kill 9,3
+open 8,9
+fly 10 ; open 9,9
+open 9,11
+fly 11 ; open 10,9
+kill 11,9
+fly 12 ; up
+up
+open 9,9
+kill 8,8
+open 8,6
+up
+open 11,8
+open 9,9
+open 6,9
+kill 4,9
+open 3,11
+kill 2,11
+up
+open 2,4
+kill 1,2
+fly 15 ; open 1,4
+open 4,1
+kill 7,1
+open 9,2
+fly 16 ; open 4,6
+open 8,6
+open 10,4
+kill 9,2
+up
+fly 12 ; altar atk
+fly 17 ; kill 11,4
+open 10,2
+kill 5,1
+go 2,2
+fly 12
+kill 5,11
+kill 3,10
+hidden 1,11
+fly 15 ; kill 6,11
+kill 2,1
+fly 16 ; open 10,8
+kill 9,10
+open 8,10
+fly 11 ; kill 8,11
+kill 4,11
+fly 14 ; kill 8,4
+open 7,3
+open 7,1
+kill 5,4
+open 4,5
+kill 2,5
+kill 9,1
+fly 17 ; kill 9,6
+kill 7,7
+open 5,7
+kill 3,7
+up ; open 1,8
+kill 1,9
+open 1,4
+up ; open 3,1
+open 6,1
+kill 7,1
+open 9,1
+kill 11,1
+kill 11,3
+open 10,4
+up ; kill 11,4
+kill 11,8
+fly 6 ; open 2,11
+fly 15
+fly 6 ; shop m6
+fly 15 ; shop m15
+fly 12 ; open 6,8
+fly 19 ; open 11,8
+kill 10,11
+kill 8,11
+open 7,11
+kill 5,10
+open 3,10
+kill 2,10
+fly 12 ; kill 6,7
+kill 5,6
+open 4,6
+kill 3,5
+fly 18 ; open 3,1
+fly 17 ; kill 11,8
+fly 7 ; open 5,5
+shop m7
+fly 11 ; open 3,9
+kill 2,8
+open 1,7
+fly 16 ; open 2,8
+kill 2,9
+fly 19
+kill 5,11
+kill 8,3
+fly 12 ; altar atk
+fly 12
+fly 20
+fly 11 ; open 3,5
+open 5,7
+kill 5,8
+kill 7,8
+open 7,7
+kill 5,1
+kill 5,3
+fly 12 ; kill 3,7
+kill 9,11
+fly 14 ; kill 9,3
+fly 15 ; kill 11,2
+fly 16 ; kill 2,2
+kill 3,5
+kill 5,10
+kill 11,9
+hidden 11,11
+fly 17 ; kill 7,5
+fly 12 ; altar atk
+elixir
+fly 12
+fly 19 ; open 7,6
+kill 6,5
+hidden 3,6
+kill 3,4
+kill 1,6
+fly 14 ; open 4,2
+kill 1,3
+kill 1,1
+kill 2,2
+fly 17 ; open 10,10
+kill 8,9
+kill 8,11
+kill 5,9
+kill 5,11
+fly 3
+open 8,9
+fly 9 ; open 11,8
+open 9,5
+open 7,3
+fly 14 ; open 7,11
+kill 6,11
+fly 20 ; open 9,6
+event 8,6
+up ; up ; up ; up ; up ; up ; up ; up ; up
+up
+event 6,6
+up
+fly 31 ; kill 8,6 ; kill 9,6 ; up
+up
+fly 32 ; kill 11,8 ; altar atk
+fly 31 ; kill 6,2 ; open 5,1 ; open 4,3 ; go 4,4
+fly 32 ; open 1,3 ; go 2,2
+open 3,7 ; kill 4,8 ; open 5,9 ; go 4,11
+fly 33 ; open 2,8 ; go 3,11
+fly 31 ; kill 6,10 ; open 7,11 ; open 8,9 ; go 8,8
+fly 33 ; event 5,10 ; go 10,10
+fly 31 ; kill 9,10 ; go 10,9
+fly 33 ; open 1,7 ; kill 1,6 ; kill 1,4 ; open 1,3 ; up
+fly 14 ; kill 4,10 ; open 3,10 ; go 1,10
+fly 32 ; altar atk
+fly 12 ; open 5,4 ; kill 5,2 ; open 4,1 ; kill 2,3
+fly 34 ; kill 3,2 ; open 4,2 ; open 8,2 ; kill 9,3 ; kill 11,2 ; go 11,1
+fly 32 ; kill 10,1 ; kill 10,3
+fly 18 ; open 6,6 ; kill 7,2 ; open 8,1 ; kill 9,1 ; go 10,2
+open 8,11 ; kill 9,11 ; go 10,10
+fly 31 ; open 5,11 ; kill 3,10 ; go 1,10
+fly 19 ; kill 3,8 ; kill 9,6 ; kill 8,8
+fly 34 ; open 10,4 ; up
+fly 34 ; open 10,8 ; kill 10,9 ; go 11,10
+fly 31 ; kill 3,2 ; go 2,3
+fly 18 ; open 8,4 ; kill 9,4 ; kill 9,5 ; kill 10,5 ; go 11,5
+open 8,8 ; kill 9,8 ; kill 9,7 ; kill 10,7 ; go 11,7
+fly 14 ; kill 2,7
+fly 15 ; kill 1,2
+fly 17 ; kill 3,5
+fly 28 ; shop sell28
+fly 4 ; altar life
+fly 32 ; kill 7,8 ; open 8,9 ; go 7,11
+fly 2 ; open 1,3 ; kill 2,6 ; kill 2,8
+fly 2 ; talk2
+fly 35 ; up
+kill 3,11 ; kill 1,7 ; kill 5,1 ; kill 11,7 ; up
+fly 32 ; altar atk
+fly 31 ; kill 2,8 ; open 3,8 ; go 4,8
+fly 37 ; kill 9,11 ; kill 6,11 ; kill 3,11 ; go 1,11
+fly 12 ; shop red12
+fly 15 ; event 8,6 ; octo ; go 5,6
+fly 37 ; kill 11,9
+fly 37 ; mattock 10,4
+kill 1,9 ; open 1,3 ; up
+open 1,3 ; kill 1,4 ; shop m38
+kill 1,8 ; open 1,9 ; up
+open 4,10 ; kill 6,9 ; open 8,10 ; kill 9,10 ; up
+fly 39 ; open 10,8 ; kill 11,6 ; kill 9,5 ; go 9,6
+fly 40 ; open 11,8 ; open 11,4 ; kill 11,3 ; go 10,1
+fly 37 ; kill 11,3 ; kill 9,1 ; go 6,1
+fly 39 ; open 10,4 ; kill 10,2 ; open 8,2 ; open 2,4 ; open 4,6
+fly 38 ; open 3,11 ; kill 6,11 ; open 8,11 ; kill 9,11 ; go 11,11
+kill 3,1
+fly 38 ; event 6,2 ; go 7,2 ; go 6,1 ; warp
+fly 38 ; open 3,7 ; kill 6,7 ; kill 7,7 ; go 8,6
+fly 39 ; kill 9,3
+kill 7,11 ; go 6,11
+fly 33 ; open 4,5 ; kill 6,4 ; kill 7,6
+open 7,3 ; kill 7,2 ; open 8,1 ; kill 9,3 ; kill 11,2 ; go 11,1
+fly 38 ; kill 4,3 ; kill 4,4
+kill 7,10 ; go 6,9
+fly 31 ; kill 3,11
+fly 4 ; altar life
+fly 34 ; open 2,4 ; kill 2,5 ; go 1,6
+kill 2,7 ; open 2,8 ; go 1,9
+fly 36 ; kill 11,3
+fly 31 ; open 7,1 ; kill 9,1
+fly 32 ; open 3,5 ; kill 4,3 ; go 5,2
+kill 4,1
+fly 40 ; go 9,6 ; warp ; boss40
+up
+fly 31 ; shop m31
+fly 40 ; fly 41 ; go 2,6 ; warp
+up
+open 5,4 ; kill 5,3 ; open 3,3 ; kill 2,3 ; up
+fly 42 ; open 5,8 ; go 1,9
+go 2,11
+go 2,9
+fly 43 ; open 4,1 ; open 8,1 ; up
+up
+fly 43 ; kill 5,2 ; open 6,3 ; kill 7,5 ; open 6,8 ; go 8,10
+open 5,11 ; kill 1,9 ; go 4,9
+open 9,11 ; open 10,8 ; open 11,6 ; go 9,4
+fly 31 ; kill 10,4 ; open 9,4 ; go 8,4
+fly 46 ; open 3,11 ; open 5,11 ; open 8,11 ; up
+fly 8 ; open 3,1 ; go 5,1
+fly 47 ; open 11,7 ; kill 11,5
+open 11,3 ; kill 9,1
+go 10,6
+fly 47 ; open 6,2 ; open 8,4 ; go 7,6
+go 8,6
+fly 42 ; open 6,1 ; kill 8,3 ; kill 10,1 ; go 11,3
+fly 47 ; up
+fly 46 ; open 11,9 ; open 11,6 ; kill 11,4 ; kill 11,2 ; kill 10,1 ; kill 8,1 ; kill 6,1 ; kill 6,3 ; kill 6,5 ; kill 8,5 ; kill 9,4 ; go 8,3
+latefree 1
+fly 42 ; go 11,9
+go 11,11
+fly 41 ; magickey
+open 6,7 ; kill 7,8 ; go 9,9
+fly 41 ; go 10,8 ; go 10,9 ; go 11,9 ; go 11,8
+kill 7,10 ; go 11,11
+kill 5,9 ; go 1,8
+kill 6,11
+open 6,5 ; kill 7,4 ; go 11,4
+kill 7,2 ; go 11,1
+go 11,3
+kill 6,1
+go 11,9
+kill 2,2
+kill 5,3 ; go 1,4
+go 1,1 ; go 1,11
+go 10,8
+fly 47 ; kill 9,8
+fly 41 ; mirror41 ; kill 2,10
+fly 40 ; fly 41 ; go 5,6
+fly 32 ; altar life
+lucky
+fly 38 ; open 11,8 ; kill 11,7 ; kill 11,5 ; open 11,4 ; kill 10,3
+fly 36 ; open 2,6 ; kill 5,6 ; kill 7,6
+fly 46 ; kill 4,9 ; open 4,3 ; kill 4,2 ; go 2,1
+kill 6,10
+fly 34 ; open 7,9 ; kill 8,9
+open 5,7 ; kill 4,7
+fly 43 ; kill 9,2
+fly 28 ; shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+shop sell28
+fly 47 ; open 1,3 ; shop mattock47
+fly 37 ; smattock
+fly 47 ; open 7,11 ; kill 6,11 ; go 6,8
+kill 5,9
+open 4,8 ; kill 3,9 ; go 1,11
+fly 48 ; kill 5,11
+fly 28 ; shop sell28
+shop sell28
+shop sell28
+fly 45 ; open 2,6 ; open 6,6 ; kill 7,7 ; kill 8,10
+open 5,11 ; kill 4,11 ; shop life45
+open 9,11 ; go 11,11
+open 7,4 ; open 8,2 ; go 10,2
+fly 43 ; wingup
+ball 9,6
+go 5,6
+go 6,5 ; go 6,7
+fly 48 ; kill 3,7 ; kill 3,9 ; kill 5,7 ; kill 5,9
+fly 12 ; shop keys12
+fly 48 ; open 6,4 ; kill 7,4 ; go 8,3
+fly 48 ; kill 7,10
+go 8,5
+fly 48 ; kill 5,3 ; kill 7,1 ; kill 9,1 ; up
+fly 45 ; kill 3,5 ; kill 5,5
+fly 42 ; kill 4,9 ; kill 6,11 ; kill 4,11 ; kill 8,9 ; kill 8,11
+fly 39 ; shop m39
+fly 48 ; open 4,2 ; kill 3,2 ; go 1,2 ; event 1,1 ; kill 1,1 ; go 10,8
+fly 45 ; kill 6,3 ; go 5,1
+fly 42 ; kill 4,6 ; go 2,6
+fly 49 ; open 11,3 ; kill 10,5 ; kill 10,7
+fly 49 ; kill 8,5 ; kill 8,7 ; event 6,6 ; kill 4,6 ; kill 3,5 ; kill 3,7 ; kill 2,6
+kill 2,5 ; kill 2,7 ; kill 4,5 ; kill 4,7 ; kill 3,6
+go 2,5 ; go 2,7 ; go 4,2 ; go 4,3 ; go 4,4 ; go 4,8 ; go 4,9 ; go 4,10 ; go 5,5 ; go 5,6 ; go 5,7
+fly 32 ; altar life
+fly 43 ; kill 7,9
+fly 34 ; fly 35 ; dragon
+fly 33 ; open 11,4 ; go 10,5
+fly 32 ; altar life
+fly 13 ; snow ; open 10,6 ; go 5,6
+fly 45 ; kill 4,3 ; go 3,1
+fly 32 ; altar life
+fly 25 ; open 10,6 ; event 9,6 ; kill 6,6
+fly 12 ; shop keys12
+fly 48 ; open 9,4 ; kill 10,4 ; go 11,5
+fly 43 ; kill 4,7 ; kill 3,6 ; kill 1,5 ; kill 4,4 ; kill 9,6 ; kill 10,10
+fly 48 ; go 11,3
+fly 45 ; kill 3,7 ; kill 5,7
+fly 46 ; kill 1,2
+fly 47 ; kill 2,8
+kill 4,5
+fly 46 ; kill 9,10
+fly 47 ; kill 5,6
+kill 5,3
+fly 12 ; shop keys12
+fly 41 ; kill 4,5 ; kill 4,7
+fly 46 ; open 6,9 ; go 6,7
+kill 7,8
+fly 12 ; shop keys12
+fly 45 ; open 10,9 ; kill 9,8
+fly 45 ; kill 11,8
+fly 32 ; altar life
+fly 48 ; open 2,5 ; go 1,9
+fly 26 ; open 10,6 ; open 9,6 ; open 8,6 ; open 7,6 ; princess
+fly 24 ; open 8,6 ; ending

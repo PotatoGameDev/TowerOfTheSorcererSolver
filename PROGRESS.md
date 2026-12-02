@@ -619,3 +619,37 @@ early merchants; validate with check.py), floor 1 only if the F12 start also fai
 - 2026-12-02: SECOND RUN FINISHED (ending reached, HP 5849 A398 D378 G161 as simulated; first run 4115).
   After the ending the game offers a new game with a RED background: starts on the early floors with the endgame stats,
   but monsters are much stronger (green slime hits hard, red slime killed the user) -> a New Game+ mode. Not modelled.
+- NG+ experiment: slots 7 and 8 overwritten with copies of slot 6 (F50 before Zeno) with boosted stats:
+  slot 7 HP 999999 A/D 9999, slot 8 HP 99999999 A/D 999999 (originals backed up: 1202-1314_save7, 1202-1239_save8).
+- SAVE CHECKSUM (from TSW.exe load code, file 0x7dc87..): stats block v[0..170] (int32 at 6273). Load fails with
+  "Donot use this save data." unless v[157] == -4, v[164] == sum(v[0..163]) and v[165] == sum(+v[even] - v[odd], i<164)
+  (int32 wrap). Verified on real saves. Slots 7/8 rewritten with valid checksums for the NG+ experiment.
+- NEW GAME+ decoded (TSW.exe): save field v[159] (int32 at 6273+4*159) is the round multiplier m-1. Normal game = 0.
+  At the ending (code 0x5281d) the game sets v[159]=43 if it was 0 -> NG+ uses m = 44. Every monster's HP, ATK and DEF
+  from the table at file 0x88d10 is multiplied by (v[159]+1) (fight code 0x7ecbe, 0x7ee34, 0x7f69f ...); many item/shop
+  values also use (v[159]+1) (0x44af9.., 0x45...). The hero keeps the ending stats; keys reset to 0, inventory cleared
+  except the Orb of Flying slot. NG+ slot-1 save = 1202-1511_save1_F3 (made from the boosted slot-8 save).
+- NG+ feasibility (model in normal units = real/44; gold and prices unscaled, items x44 confirmed by user: red potion +2200,
+  crystal +44 ATK, slime 1 gold). NG+ F3 map = normal map + 5Y,1B,3 blue potions on the floor (normal intro hands them out).
+  solve2 (beam 100, THREATF=3-20) from the NG+ map: A9 D8 (= real 398/378) stalls at F10 for any start HP 132..532;
+  A9 D10 and A10 D8 stall at F20; A10 D10 HP376 (= normal start 976 incl. the 3 potions) reaches F30 like a normal game,
+  and ng_replay_polished replays identically (F11 HP784). => real NG+ start HP 16544 A440 D440 = our 2nd run x44
+  (proven beatable, ending ~HP 257k). Real 398/378 lies between; ATK/DEF matter far more than HP.
+- NG+ loops: user beat NG+ twice more with the boosted save (slots 4,5); v[159] stays 43 (x44 every loop, set only if 0).
+  inv[5]=1 is NOT the Orb of Flying (user has no flying orb in NG+). HP 100M -> 50M = Sergeant halving squares.
+- Altar trade for NG+: replacing the last 3 'altar life' (F32) uses of the 2nd-run route by def,atk,def ends at
+  HP 2436 A406 D410 (all 4: GMM fails, 7353 >= 6943). Earlier life uses (F4 920/1340, F32 1580) are further candidates.
+- TSW.exe texts: Zeno's last line at F50 "I'll be looking forward to fighting with you again" (-> NG+ loop). No other
+  ending text found ("Thank you for playing!" is a plain form caption at 0x83a5b). Fairy scoring at area bosses (score
+  files option1..5 = F10/20/25/40/49) gives text tiers ("below average" .. "GREAT!") and SPECIAL RANKS: FIGHTER,
+  BRAVE MAN, HERO, SWORD EMPEROR, FIGHTER GOD (thresholds in code, not decoded yet).
+- Readme: Orb of Flying is on F1 behind Skeleton B -> it is tile 0x26 at F1 (11,2); Orb of the Hero comes from the F3
+  old man. sim.SPECIAL names 0x24-0x26 are therefore wrong (0x26 = Flying).
+- Full second-run route rebuilt: routes/run2_full_F3_to_ending.txt = replaydiff of the played saves F3 -> F12 (2157 ..
+  1201-2328, ALTAR=def,def,atk,def,atk, SPLIT=1) + ng3_polished (F12 -> F31) + newrun_F31_to_ending. Replays from
+  saves/19_run2_start_F3.dat with no failure, ending HP 5552 A398 D378 (played: 5849 thanks to own improvements).
+- guide/TSW_run2_walkthrough.pdf (16 pages) built by tools/make_guide.py from routes/run2_full_trace.txt -> HTML -> Edge
+  headless --print-to-pdf. sim.SPECIAL fixed: 0x26 = Orb of Flying, 0x24 = Orb of the Hero.
+- Better solution on YouTube: https://www.youtube.com/watch?v=pxF2GwxAI1U (HP 38161 ATK 440 DEF 582 before the last
+  Zeno fight; 49 gold) and the NG+ round https://www.youtube.com/watch?v=XKY2Lgx1ygY (ends: Zeno attacks first, "Little
+  did I expect to be beaten", then the loop). User may send that run's per-area stats later.
